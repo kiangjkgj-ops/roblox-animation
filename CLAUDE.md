@@ -25,6 +25,7 @@ Most people using this folder are beginners: often young, often new to coding an
 | wants a video, has an idea or a script, says "make a video" | `make-town-video` |
 | wants ideas, a script, a hook or a title | `town-story-scripts` |
 | wants a new character, different clothes, their own avatar | `new-character` |
+| wants to build or film a scene in Roblox Studio, or connect Claude to Studio | `roblox-studio-scene` |
 
 If `settings.json` does not exist yet, the user has not been set up: start with the `setup` skill before anything else.
 
