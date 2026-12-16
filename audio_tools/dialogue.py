@@ -1,4 +1,5 @@
-"""Multi-voice dialogue: every line spoken by its own character voice (free, offline Kokoro), with exact word timings.
+"""Multi-voice dialogue: every line spoken by its own character voice (Kokoro, Edge, an open model or ElevenLabs;
+see "voice providers" below), with exact word timings.
 
     python audio_tools/dialogue.py <clip_dir> [--target 120]
 
@@ -43,25 +44,123 @@ def effect(a, kind):
     return a
 
 
+# ------------------------------------------------------------------ voice providers
+# A character's voice in lines.json is [voice, speed] or [voice, speed, {options}]. The voice names its provider:
+#   "am_michael"                         Kokoro (free, offline; the default)
+#   "edge:en-US-BrianNeural"            Microsoft Edge neural voices (free, online). options: {"pitch": "+10Hz"}
+#   "chatterbox:<ref.wav>"              open expressive model (free, offline after download; slow on CPU). The
+#                                        reference clip sets the voice; options: {"exaggeration": 0.6}
+#   "elevenlabs:<voice id>"             ElevenLabs (needs ELEVENLABS_API_KEY in keys.env; free tier ~10k chars/month)
+# A line may add "rate" (e.g. 1.1), "pitch" ("+8Hz", Edge only) and "exaggeration" (chatterbox) for its delivery.
+_KOKORO = None
+
+
+def _decode(path):
+    """Any audio file -> float32 mono at SR."""
+    import subprocess
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.float32).copy()
+
+
+def say_kokoro(text, voice, speed, opt, tmp):
+    global _KOKORO
+    if _KOKORO is None:
+        from kokoro_onnx import Kokoro
+        cache = os.path.join(os.path.expanduser("~"), ".cache", "kokoro")
+        _KOKORO = Kokoro(os.path.join(cache, "kokoro-v1.0.onnx"), os.path.join(cache, "voices-v1.0.bin"))
+    lang = "en-gb" if voice[:1] == "b" else "en-us"
+    samples, sr = _KOKORO.create(text, voice=voice, speed=float(speed), lang=lang)
+    assert sr == SR
+    return np.asarray(samples, dtype=np.float32)
+
+
+def say_edge(text, voice, speed, opt, tmp):
+    import asyncio
+    import certifi
+    ca = "/root/.ccr/ca-bundle.crt"                 # behind an inspecting proxy (cloud sessions) use its CA
+    if os.path.exists(ca):
+        certifi.where = lambda: ca
+    import edge_tts
+    rate = "%+d%%" % round((float(speed) - 1.0) * 100)
+    proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or None
+    path = os.path.join(tmp, "edge_line.mp3")
+    for attempt in range(3):
+        try:
+            asyncio.run(edge_tts.Communicate(text, voice, rate=rate, pitch=opt.get("pitch", "+0Hz"),
+                                             proxy=proxy).save(path))
+            break
+        except Exception:  # noqa: BLE001
+            if attempt == 2:
+                raise
+    return _decode(path)
+
+
+def say_chatterbox(text, voice, speed, opt, tmp):
+    """Runs in its own Python (torch is large): CHATTERBOX_PY, default ~/venv_cb/bin/python."""
+    import subprocess
+    py = os.environ.get("CHATTERBOX_PY", os.path.join(os.path.expanduser("~"), "venv_cb", "bin", "python"))
+    out = os.path.join(tmp, "cb_line.wav")
+    code = ("import sys,torchaudio as ta\nfrom chatterbox.tts import ChatterboxTTS\n"
+            "m=ChatterboxTTS.from_pretrained(device='cpu')\n"
+            "w=m.generate(sys.argv[1],audio_prompt_path=sys.argv[2],exaggeration=float(sys.argv[3]),cfg_weight=0.4)\n"
+            "ta.save(sys.argv[4],w,m.sr)\n")
+    subprocess.run([py, "-c", code, text, voice, str(opt.get("exaggeration", 0.55)), out], check=True,
+                   env=dict(os.environ, HF_HUB_OFFLINE=os.environ.get("HF_HUB_OFFLINE", "0")))
+    a = _decode(out)
+    if abs(float(speed) - 1.0) > 0.02:                 # chatterbox has no speed control: time-stretch
+        import subprocess as sp
+        p2 = os.path.join(tmp, "cb_line_s.wav")
+        sp.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-af", "atempo=%.3f" % float(speed), p2], check=True)
+        a = _decode(p2)
+    return a
+
+
+def say_elevenlabs(text, voice, speed, opt, tmp):
+    import make_voice
+    path = make_voice.elevenlabs(text, voice, speed, tmp)
+    return _decode(path)
+
+
+SAY = {"kokoro": say_kokoro, "edge": say_edge, "chatterbox": say_chatterbox, "elevenlabs": say_elevenlabs}
+
+
+def speak(text, spec, ln, tmp):
+    voice, speed = spec[0], float(spec[1])
+    opt = dict(spec[2]) if len(spec) > 2 else {}
+    for k in ("pitch", "exaggeration"):
+        if k in ln:
+            opt[k] = ln[k]
+    speed *= float(ln.get("rate", 1.0))
+    prov, _, name = voice.partition(":") if ":" in voice else ("kokoro", "", voice)
+    return SAY[prov](text, name, speed, opt, tmp)
+
+
+def level(a):
+    """Same loudness for every character: scale the voiced part to one RMS, then keep peaks under 0.95."""
+    v = a[np.abs(a) > 0.02]
+    r = float(np.sqrt((v ** 2).mean())) if len(v) else 0.0
+    if r > 0:
+        a = a * (0.12 / r)
+    pk = float(np.abs(a).max() or 1)
+    return a * (0.95 / pk) if pk > 0.95 else a
+
+
 def main():
     clip = os.path.abspath(sys.argv[1])
     target = float(sys.argv[sys.argv.index("--target") + 1]) if "--target" in sys.argv else None
     cfg = json.load(open(os.path.join(clip, "lines.json"), encoding="utf8"))
-    from kokoro_onnx import Kokoro
-    cache = os.path.join(os.path.expanduser("~"), ".cache", "kokoro")
-    tts = Kokoro(os.path.join(cache, "kokoro-v1.0.onnx"), os.path.join(cache, "voices-v1.0.bin"))
     align = aligner()
     fx = cfg.get("fx", {})
+    tmp = os.path.join(clip, "audio", "_lines")
+    os.makedirs(tmp, exist_ok=True)
 
     takes = []
     for ln in cfg["lines"]:
-        voice, speed = cfg["voices"][ln["who"]]
-        lang = "en-gb" if voice[:1] == "b" else "en-us"
-        samples, sr = tts.create(ln.get("say", ln["text"]), voice=voice, speed=float(speed), lang=lang)
-        assert sr == SR
-        a = tidy(np.asarray(samples, dtype=np.float32), SR, max_pause=0.3)
+        a = speak(ln.get("say", ln["text"]), cfg["voices"][ln["who"]], ln, tmp)
+        a = tidy(np.asarray(a, dtype=np.float32), SR, max_pause=0.45)
         a = effect(a, fx.get(ln["who"]))
-        a = a / (np.abs(a).max() or 1) * 0.9          # every character equally loud
+        a = level(a)                                   # every character equally loud (RMS, not peak)
         fade = int(0.004 * SR)
         a[:fade] *= np.linspace(0, 1, fade); a[-fade:] *= np.linspace(1, 0, fade)
         takes.append(a)
