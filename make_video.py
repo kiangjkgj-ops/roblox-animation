@@ -231,7 +231,7 @@ def cmd_cast():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["new", "voice", "check", "preview", "final", "post", "dub", "cast", "demo"])
+    ap.add_argument("cmd", choices=["new", "voice", "check", "preview", "final", "post", "qc", "dub", "cast", "demo"])
     ap.add_argument("name", nargs="?")
     ap.add_argument("--script")
     ap.add_argument("--text")
@@ -265,6 +265,8 @@ def main():
         cmd_dub(a)
     elif a.cmd == "post":
         _render(a, ["--only-post"])
+    elif a.cmd == "qc":                       # automated quality report on the rendered video (also runs after renders)
+        subprocess.run([sys.executable, os.path.join(B, "tools", "qc.py"), clip_dir(a.name)])
 
 
 if __name__ == "__main__":

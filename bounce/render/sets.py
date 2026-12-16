@@ -100,7 +100,13 @@ LOOKS["lab"] = dict(          # secret control room: dark, cyan screen glow, str
     bloom=0.9, bloom_threshold=0.75, bloom_size=0.65, haze=None,
     dof=((16.0, 1.0), (10.0, 4.0), (5.5, 7.0)),
     sun=dict(energy=0.0, elev=60.0, az=0.0, color="#bfe9ff", angle=6.0, shadow=False),
-    ambient=dict(color="#4a7fb8", strength=0.8), lights=1.0, night=True)
+    # ambient was "#4a7fb8" at 0.8: everyone turned blue and Emma's purple hoodie read as blue (QC audit 1:05-1:32).
+    # A paler ambient keeps the cyan mood from the screens while clothes keep their own colours.
+    ambient=dict(color="#7d8cb4", strength=0.75), lights=1.0, night=True)
+LOOKS["night_plaza"] = dict(LOOKS["night"],   # night on pale paving (town square): the moon key is softer and
+    exposure=-0.25,                              # bluer, or the near-white plaza glows like day (QC audit 1:33)
+    sun=dict(energy=2.4, elev=50.0, az=35.0, color="#b9c6ff", angle=2.0),
+    ambient=dict(color="#4a5296", strength=0.3))
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",
@@ -117,6 +123,9 @@ def look_for(set_name, override=None):
         base = json.load(open(jp, encoding="utf8")).get("look", base)
     if isinstance(override, str):
         base, override = override, None
+        if os.path.exists(jp):                     # a saved set can name its own version of a look, e.g. the
+            import json                            # town square's pale paving needs a darker "night_plaza" night
+            base = json.load(open(jp, encoding="utf8")).get("looks", {}).get(base, base)
     lk = {k: (dict(v) if isinstance(v, dict) else v) for k, v in LOOKS[base].items()}
     lk["name"] = base
     for k, v in (override or {}).items():

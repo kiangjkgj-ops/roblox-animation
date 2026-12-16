@@ -1,0 +1,122 @@
+{
+ "angry": {
+  "blink": true,
+  "mouth": true,
+  "open": false
+ },
+ "blank": {
+  "blink": false,
+  "mouth": true,
+  "open": false
+ },
+ "blushing": {
+  "blink": true,
+  "mouth": true,
+  "open": true
+ },
+ "cry": {
+  "blink": false,
+  "mouth": true,
+  "open": false
+ },
+ "dizzy": {
+  "blink": false,
+  "mouth": true,
+  "open": false
+ },
+ "evil": {
+  "blink": true,
+  "mouth": true,
+  "open": true
+ },
+ "furious": {
+  "blink": true,
+  "mouth": true,
+  "open": true
+ },
+ "grin": {
+  "blink": true,
+  "mouth": true,
+  "open": true
+ },
+ "happy": {
+  "blink": true,
+  "mouth": true,
+  "open": false
+ },
+ "joy": {
+  "blink": false,
+  "mouth": true,
+  "open": true
+ },
+ "love": {
+  "blink": false,
+  "mouth": true,
+  "open": true
+ },
+ "neutral": {
+  "blink": true,
+  "mouth": true,
+  "open": false
+ },
+ "pain": {
+  "blink": true,
+  "mouth": true,
+  "open": true
+ },
+ "sad": {
+  "blink": true,
+  "mouth": true,
+  "open": false
+ },
+ "scream": {
+  "blink": true,
+  "mouth": true,
+  "open": true
+ },
+ "shock": {
+  "blink": true,
+  "mouth": true,
+  "open": true
+ },
+ "sleep": {
+  "blink": false,
+  "mouth": false,
+  "open": false
+ },
+ "smug": {
+  "blink": true,
+  "mouth": true,
+  "open": false
+ },
+ "sob": {
+  "blink": false,
+  "mouth": true,
+  "open": true
+ },
+ "sus": {
+  "blink": true,
+  "mouth": true,
+  "open": false
+ },
+ "talk": {
+  "blink": true,
+  "mouth": true,
+  "open": true
+ },
+ "teary": {
+  "blink": false,
+  "mouth": true,
+  "open": false
+ },
+ "terror": {
+  "blink": true,
+  "mouth": true,
+  "open": false
+ },
+ "worried": {
+  "blink": true,
+  "mouth": true,
+  "open": false
+ }
+}

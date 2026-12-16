@@ -372,7 +372,8 @@ class Actor:
         for tt, n in self.face_keys:
             if tt <= t:
                 cur = n
-        return cur
+        f = getattr(self, "face_filter", None)          # blinking + lip-sync (tools/plan_story.py _alive_faces)
+        return f(t, cur) if f else cur
 
     def visible_at(self, t):
         cur = True

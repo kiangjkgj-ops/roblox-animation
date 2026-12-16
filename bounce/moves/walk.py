@@ -45,8 +45,9 @@ P = dict(
     grid_fps=24,
     toe_off=0.15,               # double support: trailing foot stays planted for this fraction of each step                # contacts are snapped onto this frame grid (the final render fps); 0 = off
     # ---------------------------------------------------------------- turning (STYLE: 180 in 3 fr, feet lead)
-    turn_time_180=2.0 * F,      # keyed yaw travel for 180 deg (scaled by sqrt(angle/180), min 1 fr)
-    whip_time=1.0 * F,          # whip turn (Mom 6B f204.5-205.5: 90 deg in ~1 fr); used for turns into a walk
+    turn_time_180=4.5 * F,      # keyed yaw travel for 180 deg (scaled by sqrt(angle/180), min 1 fr). Was 2 fr: at
+                                # 24 fps a 1-2 fr turn landed inside one frame and read as a snap (QC audit 2026-12)
+    whip_time=2.5 * F,          # whip turn into a walk (was 1 fr = 90 deg in one frame: read as a snap, QC audit)
     turn_spring=(4.0 * F, 0.62),  # root.yaw spring set on actors that use turn(): ~8 % overshoot
     turn_body_lag=0.7 * F,      # torso trails the legs (the legs counter-twist, so the feet visibly lead)
     turn_head_lag=0.8 * F,      # head trails the torso by a further ~1 fr
@@ -212,7 +213,7 @@ def turn(a, t, yaw, scene=None, into_walk=False, side=None, whip=None):
         return t
     mag = abs(delta)
     whip = into_walk if whip is None else whip
-    dur = P["whip_time"] if whip else max(1.0 * F, P["turn_time_180"] * math.sqrt(mag / 180.0))
+    dur = P["whip_time"] if whip else max(2.0 * F, P["turn_time_180"] * math.sqrt(mag / 180.0))
     left = delta > 0                       # yaw + = turn left
     lead, trail = ("lleg", "rleg") if left else ("rleg", "lleg")
     arm_out, arm_in = ("rarm", "larm") if left else ("larm", "rarm")

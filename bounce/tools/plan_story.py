@@ -36,6 +36,7 @@ Actors with no actions in a beat stay alive (breathing). Shots: omitted -> autom
 """
 import json
 import math
+import random
 import os
 import re
 import sys
@@ -447,6 +448,95 @@ def _depth_at(a, t):
 
 
 # ------------------------------------------------------------------ build one beat
+
+
+# ------------------------------------------------------------------ alive faces: blinking + voice lip-sync
+_VOICE = {}
+FACE_META_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "generated", "faces",
+                              "variants.json")
+
+
+def _voice_data(clip):
+    """(speaker windows [(who, start, end)], loudness envelope at 100 Hz) for a clip, cached."""
+    if clip in _VOICE:
+        return _VOICE[clip]
+    lines, env = [], None
+    lp = os.path.join(clip, "audio", "lines_timing.json")
+    if os.path.exists(lp):
+        lines = [(l["who"], l["start"], l["end"]) for l in json.load(open(lp))]
+    vp = os.path.join(clip, "audio", "vo.wav")
+    if os.path.exists(vp):
+        try:
+            import wave
+            import numpy as np
+            w = wave.open(vp)
+            sr, n, ch, sw = w.getframerate(), w.getnframes(), w.getnchannels(), w.getsampwidth()
+            raw = np.frombuffer(w.readframes(n), dtype={2: np.int16, 4: np.int32}.get(sw, np.int16)).astype(np.float32)
+            if ch > 1:
+                raw = raw.reshape(-1, ch).mean(1)
+            hop = sr // 100
+            k = len(raw) // hop
+            env = np.sqrt((raw[: k * hop].reshape(k, hop) ** 2).mean(1))
+            env = np.convolve(env, np.ones(3) / 3, mode="same")
+        except Exception as e:  # noqa: BLE001
+            print("lip-sync: could not read", vp, e)
+    _VOICE[clip] = (lines, env)
+    return _VOICE[clip]
+
+
+def _alive_faces(plan, S, actors, T0, i):
+    """Every character blinks every 2-5 s; whoever is speaking moves their mouth with the loudness of the voice,
+    keeping their current expression (assets/generated/faces/<face>_m / _blink, made by tools/make_face_variants.py).
+    Turn off per plan with "alive_faces": false."""
+    if plan.p.get("alive_faces", True) is False or not os.path.exists(FACE_META_PATH):
+        return
+    meta = json.load(open(FACE_META_PATH))
+    lines, env = _voice_data(plan.clip)
+    names = set(actors)
+
+    def speaker_of(who):
+        if who in names:
+            return who
+        alts = sorted(n for n in names if n.startswith(who + "_"))
+        return alts[0] if alts else None
+
+    talk = {}
+    for who, a, b in lines:
+        sp = speaker_of(who)
+        if sp:
+            talk.setdefault(sp, []).append((a, b))
+    for name, act in actors.items():
+        rng = random.Random("%s-%d" % (name, i))
+        blinks, t = [], rng.uniform(0.3, 2.5)
+        while t < S.duration + 1:
+            blinks.append(t)
+            t += rng.uniform(2.2, 4.8) if rng.random() > 0.15 else 0.35      # sometimes a double blink
+        spans = [(a - T0, b - T0) for a, b in talk.get(name, []) if b - T0 > 0 and a - T0 < S.duration]
+        ref = {}
+        if env is not None:
+            for a, b in spans:
+                seg = env[max(0, int((a + T0) * 100)): max(1, int((b + T0) * 100))]
+                ref[(a, b)] = float(sorted(seg)[int(len(seg) * 0.9)]) if len(seg) else 0.0
+
+        def filt(t, cur, blinks=blinks, spans=spans, ref=ref):
+            if not cur or cur not in meta:
+                return cur
+            m = meta[cur]
+            out = cur
+            if m["mouth"] and env is not None:
+                for a, b in spans:
+                    if a <= t <= b and ref[(a, b)] > 0:
+                        k = int((t + T0) * 100)
+                        lvl = float(env[min(len(env) - 1, max(0, k))]) / ref[(a, b)]
+                        # flap: open on loud syllables, and never hold one shape longer than ~0.16 s
+                        opened = lvl > 0.32 and (int((t - a) / 0.16) % 2 == 0 or lvl > 0.75)
+                        if opened != m["open"]:
+                            out = cur + "_m"
+                        break
+            if m["blink"] and any(0 <= t - bt < 0.13 for bt in blinks):
+                out = out + "_blink"
+            return out
+        act.face_filter = filt
 
 def build_beat(plan, i):
     global BELLY
@@ -896,6 +986,7 @@ def build_beat(plan, i):
                 C.punch(c, at(sh["punch"]), sh.get("punch_amount", 0.13))
     else:
         _auto_shots(S, i, group, falls, walkers, reactions, dur)
+    _alive_faces(plan, S, actors, T0, i)
     return S
 
 
@@ -965,7 +1056,11 @@ def _auto_shots(S, i, group, falls, walkers, reactions, dur):
 # ------------------------------------------------------------------ module interface for story_render / run.py
 
 def load(clip):
+    global FPS
     plan = Plan(clip)
+    # frame rate: plan "fps" (e.g. 30 for Shorts), else STORY_FPS, else 24
+    FPS = int(plan.p.get("fps") or os.environ.get("STORY_FPS") or FPS)
+    W.P["grid_fps"] = FPS          # walk contacts land on the real frame grid (they were fixed at 24)
     segs = plan.segments()
 
     def build(index=None):

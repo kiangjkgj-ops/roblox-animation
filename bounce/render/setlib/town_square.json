@@ -1,4 +1,5 @@
 {
+ "looks": {"night": "night_plaza"},
   "use": "town square, plaza, downtown, town hall, clock tower, midnight, fountain, bank, shops, celebration",
   "look": "day",
   "surface": "concrete",

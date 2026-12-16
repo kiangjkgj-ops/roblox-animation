@@ -522,6 +522,63 @@ cam.data.dof.use_dof = use_dof
 if DOF > 0:
     cam.data.dof.aperture_fstop = DOF
 
+# ------------------------------------------------------------------ camera collision (set geometry)
+# The planner cannot see set geometry, so a camera could sit inside a wall, a monitor bank or a lamp post and show a
+# flat colour (million 0:52, 1:12, 1:16). Ray from the subject to the camera; if solid set geometry is in the way,
+# pull the camera in front of it. One factor per shot (the closest any frame needs), so the move stays smooth.
+# Characters, held props, cutaway walls and occluders that hide themselves are ignored.
+def _cam_collision():
+    if os.environ.get("CAM_COLLIDE", "1") == "0":
+        return
+    dg = bpy.context.evaluated_depsgraph_get()
+    skip = {o.name for r in rigs.values() for o in r["collection"].objects}
+    for g in list(getattr(bsets, "CUTAWAYS", [])) + list(getattr(bsets, "OCCLUDERS", [])):
+        for o in g["objs"]:
+            for oo in [o] + list(o.children_recursive):
+                skip.add(oo.name)
+
+    def blocked(a, b):
+        a, b = Vector(a), Vector(b)
+        d = b - a
+        L = d.length
+        if L < 1e-3:
+            return None
+        d.normalize()
+        start, gone = a + d * 0.9, 0.9          # start clear of the subject's own body
+        while gone < L:
+            ok, loc, _n, _i, ob, _m = scene.ray_cast(dg, start, d, distance=L - gone)
+            if not ok:
+                return None
+            if ob is not None and ob.name not in skip and not ob.name.startswith(("sign", "fx_", "pit", "chunk")):
+                return (loc - a).length
+            step = (loc - start).length + 0.02
+            start, gone = start + d * step, gone + step
+        return None
+
+    shots = {}
+    for i, fr in enumerate(frames):
+        shots.setdefault(fr.get("cut", 0), []).append(i)
+    moved = []
+    for cut, idx in shots.items():
+        need = 1.0
+        for i in idx[::2] + [idx[-1]]:
+            c = frames[i]["cam"]
+            L = (Vector(c["pos"]) - Vector(c["target"])).length
+            h = blocked(c["target"], c["pos"])
+            if h is not None and L > 0:
+                need = min(need, max(1.2, h - 0.45) / L)
+        if need < 0.999:
+            for i in idx:
+                c = frames[i]["cam"]
+                t, p = Vector(c["target"]), Vector(c["pos"])
+                c["pos"] = list(t + (p - t) * need)
+            moved.append((cut, round(idx[0] / data["fps"], 2), round(need, 2)))
+    if moved:
+        print("CAMERA COLLISION: pulled in (shot, t, factor):", moved)
+
+
+_cam_collision()
+
 # ------------------------------------------------------------------ keyframes (one per frame for everything)
 dof_log = []
 for i, fr in enumerate(frames):

@@ -129,6 +129,14 @@ for k, w in enumerate(words):
         if len(raw.strip("$.,'")) > 1 and raw.isupper():
             style = "word_shout"
         caps.append([t0, t1, text, style])
+# keep each word clear of faces and inside the Shorts / Reels / TikTok safe zone (tools/caption_place.py)
+import caption_place  # noqa: E402
+FACES = caption_place.face_boxes(clip, story)
+for c in caps:
+    f0, f1 = int(round(c[0] * FPS)), int(round(c[1] * FPS))
+    c.append(caption_place.pick_baseline(FACES, f0, f1, width=0.06 * len(c[2]) + 0.04))
+json.dump([[round(c[0], 3), round(c[1], 3), c[2], c[3], c[4]] for c in caps],
+          open(os.path.join(clip, "captions_placed.json"), "w"))
 data = dict(fps=FPS, captions=caps, effects=[])
 post.captions(fdir, data)
 
@@ -142,3 +150,8 @@ out = os.path.join(clip, "out.mp4")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", silent, "-i", os.path.join(clip, "audio", "final_audio.wav"),
                 "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", out], check=True)
 print("done ->", out)
+
+# ------------------------------------------------------------------ 5. automated quality control (tools/qc.py)
+import qc  # noqa: E402
+if qc.run(clip):
+    print("QC found errors: see qc_report.json before publishing")

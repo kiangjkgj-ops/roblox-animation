@@ -123,6 +123,7 @@ def build(rng, lk):
     for x in (-8.0, 0.0, 8.0):
         C.box((x, 0.0, H - 0.1), (0.3, 18.0, 0.1), neon)
     cutaway(C.build(shadows=False), (0, 0, H), (0, 0, -1))
-    K.area_light((0.0, -Y + 2.5, 7.0), (24.0, 8.0), 700.0, "#5fb6ff", shadow=False, rot=(math.radians(90), 0, 0))
-    K.area_light((0.0, 2.0, H - 0.5), (14.0, 14.0), 500.0, "#cfe8ff", shadow=True, square=False)
+    # screen glow (cyan) + a neutral top key, so faces and clothes keep their colours (QC audit: all-blue cast)
+    K.area_light((0.0, -Y + 2.5, 7.0), (24.0, 8.0), 480.0, "#5fb6ff", shadow=False, rot=(math.radians(90), 0, 0))
+    K.area_light((0.0, 2.0, H - 0.5), (14.0, 14.0), 650.0, "#f4f6ff", shadow=True, square=False)
     S.point((0.0, -2.0, 4.0), "#ff4040", 60.0, 0.4)

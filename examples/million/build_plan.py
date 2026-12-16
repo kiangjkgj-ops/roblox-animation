@@ -22,14 +22,9 @@ def words(text):
 
 
 def talk(who, text, base="neutral", start=0, end=None):
-    """Mouth flaps on every word the speaker says (talk face on the word, back to `base` after)."""
-    ev = []
-    ws = words(text)
-    end = len(ws) if end is None else end
-    for k in range(start, end):
-        ev.append({"who": who, "do": "face", "face": "talk", "at": "w%d" % k})
-        ev.append({"who": who, "do": "face", "face": base, "at": "w%d+0.14" % k})
-    return ev
+    """The speaker's expression for the line. The engine now moves the mouth with the voice itself
+    (plan_story._alive_faces), keeping this expression, so no per-word "talk" face swaps are needed."""
+    return [{"who": who, "do": "face", "face": base, "at": "w%d" % start}]
 
 
 def beat(text, set_, place, do=(), **kw):
@@ -292,7 +287,7 @@ beat(T, "old_house",
      [{"who": "emma", "do": "walk", "to": [-2.6, -1.0], "at": 0},
       {"who": "noah", "do": "walk", "to": [2.6, -1.0], "at": 0},
       {"who": "emma", "do": "turn", "yaw": 0, "at": "w4"},
-      {"who": "noah", "do": "turn", "yaw": 0, "at": "w4+0.2"},
+      {"who": "noah", "do": "turn", "yaw": 0, "at": "w4"},
       {"who": "emma", "do": "pose", "pose": "hips", "face": "sus", "at": "w5"},
       {"who": "noah", "do": "hold", "item": "golden_key", "at": 0}]
      + talk("emma", T, "sus"),

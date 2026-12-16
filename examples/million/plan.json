@@ -367,26 +367,8 @@
     {
      "who": "noah",
      "do": "face",
-     "face": "talk",
+     "face": "shock",
      "at": "w0"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "shock",
-     "at": "w0+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w1"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "shock",
-     "at": "w1+0.14"
     },
     {
      "who": "noah",
@@ -398,62 +380,8 @@
     {
      "who": "noah",
      "do": "face",
-     "face": "talk",
+     "face": "angry",
      "at": "w2"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "angry",
-     "at": "w2+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w3"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "angry",
-     "at": "w3+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w4"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "angry",
-     "at": "w4+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w5"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "angry",
-     "at": "w5+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w6"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "angry",
-     "at": "w6+0.14"
     },
     {
      "who": "noah",
@@ -465,38 +393,8 @@
     {
      "who": "noah",
      "do": "face",
-     "face": "talk",
+     "face": "sad",
      "at": "w7"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "sad",
-     "at": "w7+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w8"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "sad",
-     "at": "w8+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w9"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "sad",
-     "at": "w9+0.14"
     },
     {
      "who": "noah",
@@ -606,122 +504,8 @@
     {
      "who": "tyler",
      "do": "face",
-     "face": "talk",
+     "face": "smug",
      "at": "w1"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "smug",
-     "at": "w1+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w2"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "smug",
-     "at": "w2+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w3"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "smug",
-     "at": "w3+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w4"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "smug",
-     "at": "w4+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w5"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "smug",
-     "at": "w5+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w6"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "smug",
-     "at": "w6+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w7"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "smug",
-     "at": "w7+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w8"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "smug",
-     "at": "w8+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w9"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "smug",
-     "at": "w9+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w10"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "smug",
-     "at": "w10+0.14"
     }
    ],
    "props": [
@@ -852,122 +636,8 @@
     {
      "who": "noah",
      "do": "face",
-     "face": "talk",
+     "face": "smug",
      "at": "w0"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "smug",
-     "at": "w0+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w1"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "smug",
-     "at": "w1+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w2"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "smug",
-     "at": "w2+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w3"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "smug",
-     "at": "w3+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w4"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "smug",
-     "at": "w4+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w5"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "smug",
-     "at": "w5+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w6"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "smug",
-     "at": "w6+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w7"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "smug",
-     "at": "w7+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w8"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "smug",
-     "at": "w8+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w9"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "smug",
-     "at": "w9+0.14"
     }
    ],
    "props": [
@@ -1063,86 +733,8 @@
     {
      "who": "tyler",
      "do": "face",
-     "face": "talk",
+     "face": "smug",
      "at": "w0"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "smug",
-     "at": "w0+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w1"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "smug",
-     "at": "w1+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w2"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "smug",
-     "at": "w2+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w3"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "smug",
-     "at": "w3+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w4"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "smug",
-     "at": "w4+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w5"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "smug",
-     "at": "w5+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w6"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "smug",
-     "at": "w6+0.14"
     }
    ],
    "props": [
@@ -1285,86 +877,8 @@
     {
      "who": "emma",
      "do": "face",
-     "face": "talk",
+     "face": "happy",
      "at": "w0"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "happy",
-     "at": "w0+0.14"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "talk",
-     "at": "w1"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "happy",
-     "at": "w1+0.14"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "talk",
-     "at": "w2"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "happy",
-     "at": "w2+0.14"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "talk",
-     "at": "w3"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "happy",
-     "at": "w3+0.14"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "talk",
-     "at": "w4"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "happy",
-     "at": "w4+0.14"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "talk",
-     "at": "w5"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "happy",
-     "at": "w5+0.14"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "talk",
-     "at": "w6"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "happy",
-     "at": "w6+0.14"
     }
    ],
    "props": [
@@ -1454,86 +968,8 @@
     {
      "who": "noah",
      "do": "face",
-     "face": "talk",
+     "face": "sad",
      "at": "w0"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "sad",
-     "at": "w0+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w1"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "sad",
-     "at": "w1+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w2"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "sad",
-     "at": "w2+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w3"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "sad",
-     "at": "w3+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w4"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "sad",
-     "at": "w4+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w5"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "sad",
-     "at": "w5+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w6"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "sad",
-     "at": "w6+0.14"
     }
    ],
    "props": [
@@ -1688,122 +1124,8 @@
     {
      "who": "wilson",
      "do": "face",
-     "face": "talk",
+     "face": "sad",
      "at": "w0"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "sad",
-     "at": "w0+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w1"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "sad",
-     "at": "w1+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w2"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "sad",
-     "at": "w2+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w3"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "sad",
-     "at": "w3+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w4"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "sad",
-     "at": "w4+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w5"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "sad",
-     "at": "w5+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w6"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "sad",
-     "at": "w6+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w7"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "sad",
-     "at": "w7+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w8"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "sad",
-     "at": "w8+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w9"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "sad",
-     "at": "w9+0.14"
     }
    ],
    "life": [
@@ -1895,62 +1217,8 @@
     {
      "who": "noah",
      "do": "face",
-     "face": "talk",
+     "face": "happy",
      "at": "w1"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "happy",
-     "at": "w1+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w2"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "happy",
-     "at": "w2+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w3"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "happy",
-     "at": "w3+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w4"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "happy",
-     "at": "w4+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w5"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "happy",
-     "at": "w5+0.14"
     }
    ],
    "sfx": [
@@ -2029,158 +1297,8 @@
     {
      "who": "wilson",
      "do": "face",
-     "face": "talk",
+     "face": "happy",
      "at": "w0"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "happy",
-     "at": "w0+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w1"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "happy",
-     "at": "w1+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w2"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "happy",
-     "at": "w2+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w3"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "happy",
-     "at": "w3+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w4"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "happy",
-     "at": "w4+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w5"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "happy",
-     "at": "w5+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w6"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "happy",
-     "at": "w6+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w7"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "happy",
-     "at": "w7+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w8"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "happy",
-     "at": "w8+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w9"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "happy",
-     "at": "w9+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w10"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "happy",
-     "at": "w10+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w11"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "happy",
-     "at": "w11+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w12"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "happy",
-     "at": "w12+0.14"
     }
    ],
    "life": [
@@ -2278,206 +1396,8 @@
     {
      "who": "wilson",
      "do": "face",
-     "face": "talk",
+     "face": "sus",
      "at": "w0"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "sus",
-     "at": "w0+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w1"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "sus",
-     "at": "w1+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w2"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "sus",
-     "at": "w2+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w3"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "sus",
-     "at": "w3+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w4"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "sus",
-     "at": "w4+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w5"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "sus",
-     "at": "w5+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w6"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "sus",
-     "at": "w6+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w7"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "sus",
-     "at": "w7+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w8"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "sus",
-     "at": "w8+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w9"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "sus",
-     "at": "w9+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w10"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "sus",
-     "at": "w10+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w11"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "sus",
-     "at": "w11+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w12"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "sus",
-     "at": "w12+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w13"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "sus",
-     "at": "w13+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "sus",
-     "at": "w14+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w15"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "sus",
-     "at": "w15+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w16"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "sus",
-     "at": "w16+0.14"
     }
    ],
    "sfx": [
@@ -2571,98 +1491,8 @@
     {
      "who": "noah",
      "do": "face",
-     "face": "talk",
+     "face": "worried",
      "at": "w0"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "worried",
-     "at": "w0+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w1"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "worried",
-     "at": "w1+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w2"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "worried",
-     "at": "w2+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w3"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "worried",
-     "at": "w3+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w4"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "worried",
-     "at": "w4+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w5"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "worried",
-     "at": "w5+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w6"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "worried",
-     "at": "w6+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w7"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "worried",
-     "at": "w7+0.14"
     }
    ],
    "life": [
@@ -2750,26 +1580,8 @@
     {
      "who": "wilson",
      "do": "face",
-     "face": "talk",
+     "face": "smug",
      "at": "w0"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "smug",
-     "at": "w0+0.14"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "talk",
-     "at": "w1"
-    },
-    {
-     "who": "wilson",
-     "do": "face",
-     "face": "smug",
-     "at": "w1+0.14"
     }
    ],
    "sfx": [
@@ -2863,7 +1675,7 @@
      "who": "noah",
      "do": "turn",
      "yaw": 0,
-     "at": "w4+0.2"
+     "at": "w4"
     },
     {
      "who": "emma",
@@ -2881,110 +1693,8 @@
     {
      "who": "emma",
      "do": "face",
-     "face": "talk",
+     "face": "sus",
      "at": "w0"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "sus",
-     "at": "w0+0.14"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "talk",
-     "at": "w1"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "sus",
-     "at": "w1+0.14"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "talk",
-     "at": "w2"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "sus",
-     "at": "w2+0.14"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "talk",
-     "at": "w3"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "sus",
-     "at": "w3+0.14"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "talk",
-     "at": "w4"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "sus",
-     "at": "w4+0.14"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "talk",
-     "at": "w5"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "sus",
-     "at": "w5+0.14"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "talk",
-     "at": "w6"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "sus",
-     "at": "w6+0.14"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "talk",
-     "at": "w7"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "sus",
-     "at": "w7+0.14"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "talk",
-     "at": "w8"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "sus",
-     "at": "w8+0.14"
     }
    ],
    "sfx": [
@@ -3062,74 +1772,8 @@
     {
      "who": "noah",
      "do": "face",
-     "face": "talk",
+     "face": "grin",
      "at": "w0"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "grin",
-     "at": "w0+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w1"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "grin",
-     "at": "w1+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w2"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "grin",
-     "at": "w2+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w3"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "grin",
-     "at": "w3+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w4"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "grin",
-     "at": "w4+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w5"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "grin",
-     "at": "w5+0.14"
     }
    ],
    "life": [
@@ -3228,62 +1872,8 @@
     {
      "who": "noah",
      "do": "face",
-     "face": "talk",
+     "face": "grin",
      "at": "w0"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "grin",
-     "at": "w0+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w1"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "grin",
-     "at": "w1+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w2"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "grin",
-     "at": "w2+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w3"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "grin",
-     "at": "w3+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w4"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "grin",
-     "at": "w4+0.14"
     }
    ],
    "props": [
@@ -3472,50 +2062,8 @@
     {
      "who": "emma",
      "do": "face",
-     "face": "talk",
+     "face": "smug",
      "at": "w0"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "smug",
-     "at": "w0+0.14"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "talk",
-     "at": "w1"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "smug",
-     "at": "w1+0.14"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "talk",
-     "at": "w2"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "smug",
-     "at": "w2+0.14"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "talk",
-     "at": "w3"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "smug",
-     "at": "w3+0.14"
     }
    ],
    "props": [
@@ -3649,50 +2197,8 @@
     {
      "who": "emma",
      "do": "face",
-     "face": "talk",
+     "face": "shock",
      "at": "w0"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "shock",
-     "at": "w0+0.14"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "talk",
-     "at": "w1"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "shock",
-     "at": "w1+0.14"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "talk",
-     "at": "w2"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "shock",
-     "at": "w2+0.14"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "talk",
-     "at": "w3"
-    },
-    {
-     "who": "emma",
-     "do": "face",
-     "face": "shock",
-     "at": "w3+0.14"
     }
    ],
    "sfx": [
@@ -3814,182 +2320,8 @@
     {
      "who": "mayor",
      "do": "face",
-     "face": "talk",
+     "face": "smug",
      "at": "w0"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "smug",
-     "at": "w0+0.14"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "talk",
-     "at": "w1"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "smug",
-     "at": "w1+0.14"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "talk",
-     "at": "w2"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "smug",
-     "at": "w2+0.14"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "talk",
-     "at": "w3"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "smug",
-     "at": "w3+0.14"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "talk",
-     "at": "w4"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "smug",
-     "at": "w4+0.14"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "talk",
-     "at": "w5"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "smug",
-     "at": "w5+0.14"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "talk",
-     "at": "w6"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "smug",
-     "at": "w6+0.14"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "talk",
-     "at": "w7"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "smug",
-     "at": "w7+0.14"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "talk",
-     "at": "w8"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "smug",
-     "at": "w8+0.14"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "talk",
-     "at": "w9"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "smug",
-     "at": "w9+0.14"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "talk",
-     "at": "w10"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "smug",
-     "at": "w10+0.14"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "talk",
-     "at": "w11"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "smug",
-     "at": "w11+0.14"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "talk",
-     "at": "w12"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "smug",
-     "at": "w12+0.14"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "talk",
-     "at": "w13"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "smug",
-     "at": "w13+0.14"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "talk",
-     "at": "w14"
-    },
-    {
-     "who": "mayor",
-     "do": "face",
-     "face": "smug",
-     "at": "w14+0.14"
     }
    ],
    "sfx": [
@@ -4087,26 +2419,8 @@
     {
      "who": "noah",
      "do": "face",
-     "face": "talk",
+     "face": "shock",
      "at": "w0"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "shock",
-     "at": "w0+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w1"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "shock",
-     "at": "w1+0.14"
     }
    ],
    "sfx": [
@@ -4197,26 +2511,8 @@
     {
      "who": "noah",
      "do": "face",
-     "face": "talk",
+     "face": "shock",
      "at": "w0"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "shock",
-     "at": "w0+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w1"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "shock",
-     "at": "w1+0.14"
     }
    ],
    "sfx": [
@@ -4319,302 +2615,8 @@
     {
      "who": "wilson_suit",
      "do": "face",
-     "face": "talk",
+     "face": "happy",
      "at": "w0"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w0+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w1"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w1+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w2"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w2+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w3"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w3+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w4"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w4+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w5"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w5+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w6"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w6+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w7"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w7+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w8"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w8+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w9"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w9+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w10"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w10+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w11"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w11+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w12"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w12+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w13"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w13+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w14+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w15"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w15+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w16"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w16+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w17"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w17+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w18"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w18+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w19"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w19+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w20"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w20+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w21"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w21+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w22"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w22+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w23"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w23+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w24"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w24+0.14"
     }
    ],
    "life": [
@@ -4745,98 +2747,8 @@
     {
      "who": "wilson_suit",
      "do": "face",
-     "face": "talk",
+     "face": "happy",
      "at": "w0"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w0+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w1"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w1+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w2"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w2+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w3"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w3+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w4"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w4+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w5"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w5+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w6"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w6+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w7"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "happy",
-     "at": "w7+0.14"
     }
    ],
    "signs": [
@@ -4939,14 +2851,8 @@
     {
      "who": "emma",
      "do": "face",
-     "face": "talk",
-     "at": "w0"
-    },
-    {
-     "who": "emma",
-     "do": "face",
      "face": "shock",
-     "at": "w0+0.14"
+     "at": "w0"
     }
    ],
    "life": [
@@ -5130,110 +3036,8 @@
     {
      "who": "tyler",
      "do": "face",
-     "face": "talk",
+     "face": "cry",
      "at": "w0"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "cry",
-     "at": "w0+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w1"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "cry",
-     "at": "w1+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w2"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "cry",
-     "at": "w2+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w3"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "cry",
-     "at": "w3+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w4"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "cry",
-     "at": "w4+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w5"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "cry",
-     "at": "w5+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w6"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "cry",
-     "at": "w6+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w7"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "cry",
-     "at": "w7+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w8"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "cry",
-     "at": "w8+0.14"
     }
    ],
    "props": [
@@ -5402,98 +3206,8 @@
     {
      "who": "tyler",
      "do": "face",
-     "face": "talk",
+     "face": "grin",
      "at": "w0"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "grin",
-     "at": "w0+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w1"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "grin",
-     "at": "w1+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w2"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "grin",
-     "at": "w2+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w3"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "grin",
-     "at": "w3+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w4"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "grin",
-     "at": "w4+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w5"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "grin",
-     "at": "w5+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w6"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "grin",
-     "at": "w6+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w7"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "grin",
-     "at": "w7+0.14"
     }
    ],
    "look": "night",
@@ -5587,14 +3301,8 @@
     {
      "who": "noah",
      "do": "face",
-     "face": "talk",
-     "at": "w0"
-    },
-    {
-     "who": "noah",
-     "do": "face",
      "face": "smug",
-     "at": "w0+0.14"
+     "at": "w0"
     }
    ],
    "look": "night",
@@ -5831,86 +3539,8 @@
     {
      "who": "tyler",
      "do": "face",
-     "face": "talk",
+     "face": "blushing",
      "at": "w0"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "blushing",
-     "at": "w0+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w1"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "blushing",
-     "at": "w1+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w2"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "blushing",
-     "at": "w2+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w3"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "blushing",
-     "at": "w3+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w4"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "blushing",
-     "at": "w4+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w5"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "blushing",
-     "at": "w5+0.14"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "talk",
-     "at": "w6"
-    },
-    {
-     "who": "tyler",
-     "do": "face",
-     "face": "blushing",
-     "at": "w6+0.14"
     }
    ],
    "life": [
@@ -6010,50 +3640,8 @@
     {
      "who": "noah",
      "do": "face",
-     "face": "talk",
+     "face": "happy",
      "at": "w0"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "happy",
-     "at": "w0+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w1"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "happy",
-     "at": "w1+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w2"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "happy",
-     "at": "w2+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w3"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "happy",
-     "at": "w3+0.14"
     }
    ],
    "sfx": [
@@ -6179,74 +3767,8 @@
     {
      "who": "wilson_suit",
      "do": "face",
-     "face": "talk",
+     "face": "smug",
      "at": "w0"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "smug",
-     "at": "w0+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w1"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "smug",
-     "at": "w1+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w2"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "smug",
-     "at": "w2+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w3"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "smug",
-     "at": "w3+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w4"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "smug",
-     "at": "w4+0.14"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "talk",
-     "at": "w5"
-    },
-    {
-     "who": "wilson_suit",
-     "do": "face",
-     "face": "smug",
-     "at": "w5+0.14"
     }
    ],
    "sfx": [
@@ -6311,38 +3833,8 @@
     {
      "who": "noah",
      "do": "face",
-     "face": "talk",
+     "face": "sad",
      "at": "w0"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "sad",
-     "at": "w0+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w1"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "sad",
-     "at": "w1+0.14"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "talk",
-     "at": "w2"
-    },
-    {
-     "who": "noah",
-     "do": "face",
-     "face": "sad",
-     "at": "w2+0.14"
     }
    ],
    "sfx": [

@@ -148,7 +148,9 @@ def _draw_caps(img, live, t, fps):
     """live: [(t0, t1, text, style)] -> draws title(s) first, then subs under the last title line."""
     last_title_base = None
     order = {"title": 0, "big": 1, "voice": 2, "scream": 2, "word": 2, "word_hi": 2, "word_shout": 2, "sub": 3}
-    for t0, t1, text, style in sorted(live, key=lambda c: order.get(c[3], 9)):
+    for cap in sorted(live, key=lambda c: order.get(c[3], 9)):
+        t0, t1, text, style = cap[:4]
+        place = cap[4] if len(cap) > 4 else None          # baseline fraction from tools/caption_place.py
         style = style if style in STYLES else "title"
         st = STYLES[style]
         scale = 1.0
@@ -160,6 +162,8 @@ def _draw_caps(img, live, t, fps):
         base = None
         if style == "sub" and last_title_base is not None:
             base = last_title_base + st["below"] * img.size[1]
+        elif place is not None:
+            base = place * img.size[1]
         items, lb = _layout(img, text, style, base, scale)
         if style == "title":
             last_title_base = lb
