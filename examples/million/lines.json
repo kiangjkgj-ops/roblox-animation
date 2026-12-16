@@ -1,32 +1,53 @@
 {
  "voices": {
   "narrator": [
-   "am_michael",
-   1.0
+   "elevenlabs:iP95p4xoKVk53GoZ742B",
+   1.0,
+   {
+    "style": 0.3
+   }
   ],
   "noah": [
-   "am_puck",
-   1.08
+   "elevenlabs:bIHbv24MWmeRgasZH58o",
+   1.05,
+   {
+    "style": 0.4
+   }
   ],
   "tyler": [
-   "am_liam",
-   1.1
+   "elevenlabs:TX3LPaxmHKxFdv7VOQHJ",
+   1.05,
+   {
+    "style": 0.5
+   }
   ],
   "emma": [
-   "af_bella",
-   1.05
+   "elevenlabs:cgSgspJ2msm6clMCkdW9",
+   1.0,
+   {
+    "style": 0.4
+   }
   ],
   "wilson": [
-   "bm_george",
-   0.92
+   "elevenlabs:pqHfZKP75CvOlQylNhV4",
+   0.92,
+   {
+    "style": 0.3
+   }
   ],
   "mayor": [
-   "am_onyx",
-   0.98
+   "elevenlabs:onwK4e9ZLuTAKqWW03F9",
+   0.97,
+   {
+    "style": 0.2
+   }
   ],
   "unknown": [
-   "bm_daniel",
-   0.88
+   "elevenlabs:N2lVS1w4EtoT3dr4eOWO",
+   0.9,
+   {
+    "style": 0.3
+   }
   ]
  },
  "lead": 0.15,
@@ -244,5 +265,35 @@
  "fx": {
   "mayor": "radio",
   "unknown": "phone"
+ },
+ "voices_kokoro": {
+  "narrator": [
+   "am_michael",
+   1.0
+  ],
+  "noah": [
+   "am_puck",
+   1.08
+  ],
+  "tyler": [
+   "am_liam",
+   1.1
+  ],
+  "emma": [
+   "af_bella",
+   1.05
+  ],
+  "wilson": [
+   "bm_george",
+   0.92
+  ],
+  "mayor": [
+   "am_onyx",
+   0.98
+  ],
+  "unknown": [
+   "bm_daniel",
+   0.88
+  ]
  }
 }

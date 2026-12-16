@@ -18,6 +18,7 @@
   "c_fogg": "fogg",
   "c_milo": "milo"
  },
+ "fps": 30,
  "beats": [
   {
    "text": "One morning, everyone in Roblox Town received one million dollars.",
@@ -215,7 +216,7 @@
      "on": "c_kai",
      "size": "medium",
      "height": "chest",
-     "az": -60,
+     "az": -25,
      "follow": true
     },
     {
@@ -309,7 +310,7 @@
     }
    ],
    "life": [
-    2,
+    1,
     2
    ],
    "shots": [
@@ -429,7 +430,7 @@
     ]
    ],
    "life": [
-    2,
+    1,
     2
    ],
    "shots": [
@@ -1149,7 +1150,7 @@
      "at": "w9+0.1",
      "on": "c_mom",
      "size": "wide",
-     "az": 35,
+     "az": -40,
      "follow": true
     },
     {
@@ -3227,7 +3228,7 @@
      "at": "w2",
      "on": "tyler",
      "size": "close",
-     "az": 0
+     "az": -35
     },
     {
      "at": "w5",
@@ -3322,13 +3323,14 @@
      "at": 0,
      "on": "noah",
      "size": "close",
-     "az": 10
+     "az": 10,
+     "follow": true
     },
     {
      "at": "w0+0.4",
      "on": "tyler",
      "size": "close",
-     "az": 40,
+     "az": 70,
      "world_az": true
     }
    ]

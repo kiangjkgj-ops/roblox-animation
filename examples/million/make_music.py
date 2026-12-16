@@ -13,8 +13,17 @@ import wave
 import numpy as np
 
 SR = 48000
-DUR = 120.0
 HERE = os.path.dirname(os.path.abspath(__file__))
+import sys  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, "..", "..", "tools"))
+import plan_story  # noqa: E402
+
+
+def T(spec):
+    return plan_story.clip_time(HERE, spec)
+
+
+DUR = T("end")                   # as long as the voice track
 rs = np.random.RandomState(3)
 out = np.zeros(int(DUR * SR) + SR)
 
@@ -151,7 +160,7 @@ def tech(d):            # A minor arpeggio 120 bpm + clock ticks
 
 
 def reveal(d):          # slow swell that rises, then a big happy major hit at the $10,000,000 moment
-    hit = 89.6 - 76.27
+    hit = T("b23w7+0.07") - T("b21")
     t = t_(hit)
     swell = sum(np.sin(2 * np.pi * note(m) * t) for m in (45, 52, 57, 60)) * (t / hit) ** 1.5
     put(swell, 0, 0.12)
@@ -197,16 +206,17 @@ def warm(d):            # F major I-V-vi-IV, piano arpeggios + pad, 76 bpm
         k += 1
 
 
-section(0.0, 26.41, bouncy)
-section(26.41, 39.84, gentle)
-section(39.84, 51.80, mystery)
-section(51.80, 64.59, spooky)
-section(64.59, 76.27, tech)
-section(76.27, 92.58, reveal)
-section(92.58, 94.67, bells)
-section(94.67, 102.22, silly)
-section(102.22, 112.49, warm)
-section(112.49, 118.9, mystery)
+# sections start on beats (word anchors, plan_story.clip_time), so the music follows any re-recorded voice
+section(0.0, T("b8"), bouncy)          # the hook and the flex
+section(T("b8"), T("b11"), gentle)     # the stranger
+section(T("b11"), T("b14"), mystery)   # the mysterious key
+section(T("b14"), T("b18"), spooky)    # the abandoned house
+section(T("b18"), T("b21"), tech)      # the secret room, countdown ticks
+section(T("b21"), T("b25"), reveal)    # the truth; big hit on "...helped me."
+section(T("b25"), T("b26"), bells)     # midnight
+section(T("b26"), T("b29"), silly)     # the money disappears
+section(T("b29"), T("b32"), warm)      # the restaurant (emotional ending)
+section(T("b32"), T("end") - 1.0, mystery)   # final twist
 
 x = out[:int(DUR * SR)]
 x = x / (np.abs(x).max() + 1e-9) * 0.8

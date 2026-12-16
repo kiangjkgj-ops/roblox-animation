@@ -16,16 +16,28 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 FONT = os.path.join(ROOT, "assets", "fonts", "Montserrat-900.ttf")
 FONT2 = os.path.join(ROOT, "assets", "fonts", "Montserrat-800.ttf")
 
-# (t0, t1, app line, big line, big colour)
+import sys  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "bounce", "tools"))
+import plan_story  # noqa: E402
+
+
+def T(spec):
+    """Word anchor -> seconds (plan_story.clip_time), so every overlay follows the voice when it is re-recorded."""
+    return plan_story.clip_time(HERE, spec)
+
+
+# (from, until, app line, big line, big colour): anchors are beat/word starts (b23w7 = beat 23, word 7)
 PHONE = [
-    (6.05, 7.9, "ROBLOX TOWN BANK", "BALANCE: $0.01", (248, 113, 113)),
-    (90.5, 92.4, "ROBLOX TOWN BANK", "NEW BALANCE: $10,000,000", (74, 222, 128)),
-    (96.35, 98.0, "ROBLOX TOWN BANK", "BALANCE: $0.00", (248, 113, 113)),
-    (117.85, 118.95, "??? UNKNOWN", "MISSION TWO UNLOCKED", (250, 204, 21)),
+    (T("b1w1+0.55"), T("b2w3+0.05"), "ROBLOX TOWN BANK", "BALANCE: $0.01", (248, 113, 113)),
+    (T("b23w7+0.97"), T("b24w0+1.03"), "ROBLOX TOWN BANK", "NEW BALANCE: $10,000,000", (74, 222, 128)),
+    (T("b26w7+0.32"), T("b26w8+1.64"), "ROBLOX TOWN BANK", "BALANCE: $0.00", (248, 113, 113)),
+    (T("b33w5+1.48"), T("b34w2+0.56"), "??? UNKNOWN", "MISSION TWO UNLOCKED", (250, 204, 21)),
 ]
-COUNT = (65.4, 76.27, 30)          # shown from, until, starting seconds
-FLICKER = [(56.9, 57.05), (57.15, 57.3), (58.6, 58.75), (59.9, 60.0), (60.1, 60.3), (62.2, 62.35), (63.4, 63.5)]
-BLACK = 118.95
+COUNT = (T("b18w2+0.15"), T("b21"), 30)          # shown from, until, starting seconds
+_F0 = T("b16")                                   # the light flickers while they walk into the old house
+FLICKER = [(_F0 + a, _F0 + b) for a, b in
+           [(0.26, 0.41), (0.51, 0.66), (1.96, 2.11), (3.26, 3.36), (3.46, 3.66), (5.56, 5.71), (6.76, 6.86)]]
+BLACK = T("b34w2+0.56")                          # cut to black just after "Oh, come on."
 _fonts = {}
 
 

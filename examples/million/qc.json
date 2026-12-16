@@ -1,1 +1,2 @@
-{"allow_flat": [[56.8, 63.6], [118.9, 120.1]], "note": "56.8-63.6: the flickering light in the old house (overlay.py); 118.9-: the ending cut to black"}
+{"allow_flat": [["b16", "b18"], ["b34w2+0.5", "end"]],
+ "note": "b16-b18: the flickering light in the old house (overlay.py); after 'Oh, come on.': the cut to black"}

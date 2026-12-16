@@ -62,7 +62,7 @@ beat(T, "town_square",
             {"text": "+$1,000,000", "over": "c_rosa", "show": "w7", "color": "#4ade80", "sfx": "ui_confirm"}],
      sfx=[["sparkle", "w8", 0.6]],
      life=[2, 2],
-     shots=[{"at": 0, "on": "c_kai", "size": "medium", "height": "chest", "az": -60, "follow": True},
+     shots=[{"at": 0, "on": "c_kai", "size": "medium", "height": "chest", "az": -25, "follow": True},
             {"at": "w3", "on": ["c_mia", "c_rosa"], "size": "medium", "az": 0, "world_az": True},
             {"at": "w6", "on": ["c_jax", "c_lily"], "size": "medium", "az": 0, "world_az": True},
             {"at": "w8", "size": "wide", "height": "high", "az": 0, "world_az": True}])
@@ -76,7 +76,7 @@ beat(T, "town_square",
       {"who": "c_jax", "do": "jump", "at": "w1", "height": 2.6},
       {"who": "noah", "do": "face", "face": "blank", "at": "w2"}],
      signs=[{"text": "$0.01", "over": "noah", "show": "w2", "color": "#f87171", "sfx": "ui_error"}],
-     life=[2, 2],
+     life=[1, 2],
      shots=[{"at": 0, "on": "noah", "size": "medium", "az": -10, "move": "push", "amount": 0.35},
             {"at": "w2", "on": "noah", "size": "close", "az": 15}])
 
@@ -94,7 +94,7 @@ beat(T, "town_square",
         {"who": "c_jax", "do": "pose", "pose": "both_arms_up", "face": "joy", "at": "w3"},
         {"who": "c_lily", "do": "jump", "at": "w5", "height": 2.4}],
      sfx=[["boing", "w0", 0.5], ["whoosh", "w9+0.55", 0.6]],
-     life=[2, 2],
+     life=[1, 2],
      shots=[{"at": 0, "on": "noah", "size": "medium", "az": 0, "punch": "w0"},
             {"at": "w2", "on": "noah", "size": "medium", "az": 35},
             {"at": "w7", "on": "noah", "size": "close", "az": -25},
@@ -201,7 +201,7 @@ beat(T, "park",
      life=[2, 1],
      shots=[{"at": 0, "on": "wilson", "size": "medium", "az": 10},
             {"at": "w4", "on": "noah", "size": "medium", "az": 20},
-            {"at": "w9+0.1", "on": "c_mom", "size": "wide", "az": 35, "follow": True},
+            {"at": "w9+0.1", "on": "c_mom", "size": "wide", "az": -40, "follow": True},
             {"at": "w9+1.3", "on": "noah", "size": "close", "az": -20}])
 
 T = "Here. I wasn't that hungry anyway."
@@ -513,7 +513,7 @@ beat(T, "town_square",
      look="night",
      life=[2, 1],
      shots=[{"at": 0, "on": "noah", "size": "wide", "az": 40, "follow": True},
-            {"at": "w2", "on": "tyler", "size": "close", "az": 0},
+            {"at": "w2", "on": "tyler", "size": "close", "az": -35},
             {"at": "w5", "on": ["noah", "tyler"], "size": "medium", "az": 0, "world_az": True}])
 
 T = "No."
@@ -528,8 +528,8 @@ beat(T, "town_square",
      look="night",
      sfx=[["sad", "w0+0.4", 0.4]],
      life=[2, 1],
-     shots=[{"at": 0, "on": "noah", "size": "close", "az": 10},
-            {"at": "w0+0.4", "on": "tyler", "size": "close", "az": 40, "world_az": True}])
+     shots=[{"at": 0, "on": "noah", "size": "close", "az": 10, "follow": True},
+            {"at": "w0+0.4", "on": "tyler", "size": "close", "az": 70, "world_az": True}])
 
 # ===================================================== SCENE 9: THE ENDING (Noah's restaurant)
 T = "A few weeks later, Noah opened a restaurant with free meals for anyone in need."
@@ -620,7 +620,7 @@ beat(T, "restaurant",
      life=[1, 1],
      shots=[{"at": 0, "on": "noah", "size": "close", "az": 0, "move": "push", "amount": 0.3}])
 
-plan = {"cast": CAST, "beats": beats}
+plan = {"cast": CAST, "fps": 30, "beats": beats}
 def _waive(i, d): beats[i]["not_shown"] = d
 _waive(11, {"door": "Wilson describes the basement door; it appears on screen in scene 5",
             "street": "Wilson describes Maple Street; the MAPLE ST sign appears in scene 5",
