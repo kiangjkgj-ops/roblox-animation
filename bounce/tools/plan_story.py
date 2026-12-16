@@ -110,6 +110,29 @@ class Plan:
         return [("b%02d" % i, b["_t0"], b["_t1"], b.get("set", "baseplate"), None) for i, b in enumerate(self.p["beats"])]
 
 
+_CLIP_TIMES = {}
+
+
+def clip_time(clip, spec):
+    """Story time (seconds) from a word anchor, so overlays and music follow the voice when it is re-recorded:
+    "b8" = beat 8 starts, "b23w7" = beat 23's word 7 starts, "b23w7+0.97" / "b16+0.26" add seconds, "end" = the
+    voice track ends. Plain numbers are returned unchanged."""
+    if isinstance(spec, (int, float)):
+        return float(spec)
+    if clip not in _CLIP_TIMES:
+        _CLIP_TIMES[clip] = Plan(clip)
+    pl = _CLIP_TIMES[clip]
+    s = str(spec).replace(" ", "")
+    if s == "end":
+        return pl.duration
+    m = re.match(r"b(\d+)(?:w(\d+))?([+-][\d.]+)?$", s)
+    if not m:
+        raise ValueError("bad time anchor %r (use b8, b23w7, b23w7+0.97 or end)" % spec)
+    b = pl.p["beats"][int(m.group(1))]
+    t = b["_t0"] if m.group(2) is None else b["_wt"][min(int(m.group(2)), len(b["_wt"]) - 1)]
+    return t + (float(m.group(3)) if m.group(3) else 0.0)
+
+
 def frames_of(t0, t1):
     return int(round(t0 * FPS)), int(round(t1 * FPS))
 
@@ -537,6 +560,35 @@ def _alive_faces(plan, S, actors, T0, i):
                 out = out + "_blink"
             return out
         act.face_filter = filt
+    if plan.p.get("eye_contact", True) is False:
+        return
+    # eye contact: while someone talks, the others near them turn their heads toward the speaker (up to 40 deg past
+    # where their body faces, easing in and out over 0.25 s). The speaker keeps facing where the staging put them.
+    windows = [(sp, a - T0, b - T0) for sp, ws in talk.items() for a, b in ws]
+
+    def look_layer(me):
+        def fn(actor, t):
+            who = None
+            for sp, a, b in windows:
+                if a - 0.15 <= t <= b + 0.35 and sp != me:
+                    w = min(1.0, (t - a + 0.15) / 0.25, (b + 0.35 - t) / 0.25)
+                    who = (sp, max(0.0, w))
+                    break
+            if who is None:
+                return {}
+            other = actors[who[0]]
+            mx, my = actor._raw("root.x", t), actor._raw("root.y", t)
+            ox, oy = other._raw("root.x", t), other._raw("root.y", t)
+            if math.hypot(ox - mx, oy - my) > 16 or not other.visible_at(t) or not actor.visible_at(t):
+                return {}
+            want = math.degrees(math.atan2(-(ox - mx), (oy - my)))
+            rel = (want - actor._raw("root.yaw", t) + 180) % 360 - 180
+            if abs(rel) > 120:                       # behind them: they would have to turn round, leave it
+                return {}
+            return {"head.turn": max(-40.0, min(40.0, rel)) * who[1]}
+        return fn
+    for name, act in actors.items():
+        act.layer(look_layer(name))
 
 def build_beat(plan, i):
     global BELLY

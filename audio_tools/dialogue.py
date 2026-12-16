@@ -117,8 +117,33 @@ def say_chatterbox(text, voice, speed, opt, tmp):
 
 
 def say_elevenlabs(text, voice, speed, opt, tmp):
-    import make_voice
-    path = make_voice.elevenlabs(text, voice, speed, tmp)
+    """ElevenLabs text to speech. The key comes from ELEVENLABS_API_KEY or keys.env; in a cloud session the network
+    proxy adds the saved key itself, so a placeholder is sent. options: model (default eleven_v4), stability, style.
+    The key needs the "Text to Speech" permission."""
+    import urllib.error
+    import urllib.request
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    try:
+        import settings
+        key = settings.key("ELEVENLABS_API_KEY")
+    except Exception:  # noqa: BLE001
+        key = None
+    body = dict(text=text, model_id=opt.get("model", "eleven_v4"),
+                voice_settings=dict(stability=opt.get("stability", 0.4), similarity_boost=0.8,
+                                    style=opt.get("style", 0.35), speed=max(0.7, min(1.2, float(speed)))))
+    req = urllib.request.Request(
+        "https://api.elevenlabs.io/v1/text-to-speech/%s?output_format=mp3_44100_128" % voice,
+        data=json.dumps(body).encode(),
+        headers={"xi-api-key": key or "proxy-injected", "Content-Type": "application/json", "Accept": "audio/mpeg"})
+    path = os.path.join(tmp, "el_line.mp3")
+    for attempt in range(3):
+        try:
+            open(path, "wb").write(urllib.request.urlopen(req, timeout=180).read())
+            break
+        except urllib.error.HTTPError as e:
+            msg = e.read()[:300].decode("utf8", "replace")
+            if e.code in (401, 403) or attempt == 2:
+                raise RuntimeError("ElevenLabs said no (HTTP %d): %s" % (e.code, msg))
     return _decode(path)
 
 
@@ -128,7 +153,7 @@ SAY = {"kokoro": say_kokoro, "edge": say_edge, "chatterbox": say_chatterbox, "el
 def speak(text, spec, ln, tmp):
     voice, speed = spec[0], float(spec[1])
     opt = dict(spec[2]) if len(spec) > 2 else {}
-    for k in ("pitch", "exaggeration"):
+    for k in ("pitch", "exaggeration", "style", "stability"):
         if k in ln:
             opt[k] = ln[k]
     speed *= float(ln.get("rate", 1.0))

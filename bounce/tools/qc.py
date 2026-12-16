@@ -248,6 +248,10 @@ def run(clip):
     story = _story(clip)
     ap = os.path.join(clip, "qc.json")
     allow = json.load(open(ap)) if os.path.exists(ap) else {}
+    import plan_story                                   # spans may be word anchors ("b16", "b34w2+0.5", "end")
+    for k in ("allow_flat", "allow_noface"):
+        allow[k] = [[plan_story.clip_time(clip, a) - 0.1,
+                     plan_story.clip_time(clip, b) + (5.0 if b == "end" else 0.1)] for a, b in allow.get(k, [])]
     R = Report()
     check_bakes(clip, story, R, allow)
     vlen = check_frames(clip, R, allow, story.FPS)
