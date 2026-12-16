@@ -1,25 +1,25 @@
 -- CameraDirector.client.lua
 -- Put this in StarterPlayer > StarterPlayerScripts as a LocalScript.
--- It takes over the camera and flies through the CameraShots markers.
+-- It takes over the camera and flies through the CameraShots markers,
+-- following the "Beat" number that ActorDirector sets on SceneSet.
 
 local TweenService = game:GetService("TweenService")
 local Players = game:GetService("Players")
 
 local camera = workspace.CurrentCamera
-local shots = workspace:WaitForChild("SceneSet"):WaitForChild("CameraShots")
+local set = workspace:WaitForChild("SceneSet")
+local shots = set:WaitForChild("CameraShots")
 
 -- Hide your own avatar so it doesn't wander into the shot
 local player = Players.LocalPlayer
-player.CharacterAdded:Connect(function(char)
+local function hide(char)
 	for _, d in char:GetDescendants() do
 		if d:IsA("BasePart") or d:IsA("Decal") then d.Transparency = 1 end
 	end
 	char:WaitForChild("HumanoidRootPart").Anchored = true
-end)
-
-task.wait(1)
-camera.CameraType = Enum.CameraType.Scriptable
-camera.FieldOfView = 50
+end
+player.CharacterAdded:Connect(hide)
+if player.Character then hide(player.Character) end -- it may have spawned before this script ran
 
 local function cut(n)
 	camera.CFrame = shots:WaitForChild("Shot" .. n).CFrame
@@ -33,10 +33,21 @@ local function glide(n, seconds)
 	tween.Completed:Wait()
 end
 
--- The shot list (times in seconds). Edit to taste.
-cut(1)          -- wide establishing shot
-task.wait(3)
-glide(2, 4)     -- push in toward the sidewalk as they walk
-task.wait(2)
-glide(3, 3)     -- swing round for the meeting and wave
-task.wait(5)
+local function waitForBeat(n)
+	while (set:GetAttribute("Beat") or 0) < n do
+		set:GetAttributeChangedSignal("Beat"):Wait()
+	end
+end
+
+-- Roblox resets the camera when your character spawns, so wait a moment before taking over.
+task.wait(0.5)
+camera.CameraType = Enum.CameraType.Scriptable
+camera.FieldOfView = 50
+
+-- The shot list. Edit to taste.
+cut(1)            -- wide establishing shot
+waitForBeat(1)    -- actors start walking
+glide(2, 3)       -- push in toward the sidewalk as they walk
+waitForBeat(2)    -- they have met
+glide(3, 1.2)     -- swing round to the side for the wave
+waitForBeat(4)    -- hold until the acting is done

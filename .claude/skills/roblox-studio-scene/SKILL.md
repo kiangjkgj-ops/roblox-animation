@@ -65,19 +65,26 @@ Don't start over. Change the test scene to match what they describe:
 
 - **Set:** add parts in `build_set.lua` style (anchored, inside `SceneSet`). For bigger sets, use Toolbox models only
   if the user asks, and say they come from other creators.
-- **Characters:** `Players:CreateHumanoidModelFromDescription` with a `HumanoidDescription`. Set colours, or
+- **Characters:** `Players:CreateHumanoidModelFromDescriptionAsync` (see `makeActor` in `build_set.lua`) with a `HumanoidDescription`. Set colours, or
   catalog asset ids for shirts, pants, hair and accessories if the user gives them. To copy a real account's look,
   `Players:GetHumanoidDescriptionFromUserId(id)` (only for the user's own account, or with permission).
 - **Acting:** `Humanoid:MoveTo` + `MoveToFinished:Wait()` to walk, `Humanoid.Jump = true` to jump, and an
   `Animation` loaded on the `Animator` for emotes. The default R15 wave is `rbxassetid://507770239`.
 - **Faces and talking:** captions and voice are added later in a video editor, so leave dialogue out of the scene
   unless the user asks for speech bubbles.
-- **Camera:** add more `Shot` markers and edit the shot list at the bottom of `CameraDirector`: `cut(n)` jumps, and
+- **Camera:** add more `Shot` markers and edit the shot list at the bottom of `CameraDirector`: `cut(n)` jumps,
   `glide(n, seconds)` moves smoothly. Keep shots short (2-4 s) for Shorts.
+- **Keep acting and camera in step with beats.** The server and the player's camera start at different moments in a
+  playtest (the player loads a second or two later), so never time one against the other with plain waits.
+  `ActorDirector` calls `beat(n)` at each story moment (it sets the `Beat` attribute on `SceneSet`), and
+  `CameraDirector` calls `waitForBeat(n)` before each camera move. Add a new beat for every new moment, and leave
+  the camera a moment (about 1-1.5 s) to arrive before the action it should catch.
+- **Check the framing for tall video.** A 9:16 frame is narrow: at FieldOfView 50, people standing 6 studs apart
+  need the camera about 15+ studs away to keep both in shot.
 - **Vertical video:** for Shorts/TikTok, tell the user to make the Studio window tall and narrow (or crop to 9:16 in
   their editor). Frame people in the middle third.
 
-Keep the timing in the scripts the same everywhere: actors and camera both start when the playtest starts.
+The actors' clock starts when the first player joins, not when the server starts.
 
 ## 4. Recording (the user does this)
 
@@ -105,5 +112,5 @@ You can't see or hear the recording. Ask the user to check it.
 | actors slide without moving their legs | they have no `Animate` script. Copy the `Animate` LocalScript from a player's character during a playtest into each actor (as a Script with the same animations), or play walk animations yourself while they move. |
 | the camera shows the player's normal view | `CameraDirector` must be a **LocalScript** in **StarterPlayerScripts**. |
 | `SceneSet is not a valid member` / infinite yield | `build_set.lua` wasn't run in edit mode, or it ran during a playtest and was thrown away. |
-| `CreateHumanoidModelFromDescription` fails | run it from a playtest Script instead (it needs the server), or insert a rig with the Avatar tab's Rig Builder and rename it `ActorA` / `ActorB`. |
+| making the actors fails | run it from a playtest Script instead (it needs the server), or insert a rig with the Avatar tab's Rig Builder and rename it `ActorA` / `ActorB`. |
 | nothing happens on Play | read the Output window (View > Output) and fix the red lines. |

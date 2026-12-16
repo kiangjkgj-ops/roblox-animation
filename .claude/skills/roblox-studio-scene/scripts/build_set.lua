@@ -28,7 +28,8 @@ local function part(name, size, cframe, color, material)
 end
 
 -- Ground and road
-part("Grass", Vector3.new(200, 1, 200), CFrame.new(0, -0.5, 0), Color3.fromRGB(96, 168, 82), Enum.Material.Grass)
+-- (the grass top sits 0.05 above the Baseplate so the two surfaces don't flicker)
+part("Grass", Vector3.new(200, 1, 200), CFrame.new(0, -0.45, 0), Color3.fromRGB(96, 168, 82), Enum.Material.Grass)
 part("Road", Vector3.new(16, 0.2, 200), CFrame.new(0, 0.1, 0), Color3.fromRGB(60, 60, 66), Enum.Material.Asphalt)
 part("Sidewalk", Vector3.new(6, 0.6, 200), CFrame.new(-11, 0.3, 0), Color3.fromRGB(190, 190, 185), Enum.Material.Concrete)
 
@@ -59,7 +60,12 @@ Lighting.Brightness = 2.5
 local function makeActor(name, cframe, torsoColor)
 	local desc = Instance.new("HumanoidDescription")
 	desc.TorsoColor = torsoColor
-	local model = Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R15)
+	local ok, model = pcall(function()
+		return Players:CreateHumanoidModelFromDescriptionAsync(desc, Enum.HumanoidRigType.R15)
+	end)
+	if not ok then -- older Studio versions only have the non-Async name
+		model = Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R15)
+	end
 	model.Name = name
 	model:PivotTo(cframe)
 	model.Parent = set
@@ -81,8 +87,8 @@ local function shot(n, pos, lookAt)
 	p.CanQuery = false
 	p.Parent = cams
 end
-shot(1, Vector3.new(30, 25, -50), Vector3.new(-11, 3, -10)) -- wide establishing shot
+shot(1, Vector3.new(30, 25, -50), Vector3.new(-11, 3, -22)) -- wide establishing shot
 shot(2, Vector3.new(0, 6, -20), Vector3.new(-11, 4, -5))   -- follows ActorA along the sidewalk
-shot(3, Vector3.new(-2, 5, 0), Vector3.new(-11, 4, 0))     -- side shot of the meeting
+shot(3, Vector3.new(7, 5, 0), Vector3.new(-11, 3.5, 0))    -- side shot of the meeting (far enough back for a tall 9:16 frame)
 
 print("SceneSet built.")
