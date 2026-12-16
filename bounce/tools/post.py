@@ -44,6 +44,10 @@ STYLES = {
 WORD_FONTS = [(os.path.join(ROOT, "assets", "fonts", "Fredoka-var.ttf"), (700, 100))] + TITLE_FONTS
 STYLES["word"] = dict(fonts=WORD_FONTS, cap=34.0 / 540, base=0.61, pitch=56 / 960, stroke=5.0 / 540, track=0.0,
                       wrap=0.9, color=(255, 255, 255), pop=True)
+# highlighted words (a clip's keywords.json): same look, yellow and a little bigger; shouted words (ALL CAPS in the
+# script): red and bigger still
+STYLES["word_hi"] = dict(STYLES["word"], cap=38.0 / 540, color=(255, 214, 10))
+STYLES["word_shout"] = dict(STYLES["word"], cap=40.0 / 540, color=(255, 70, 70))
 _font_cache = {}
 
 
@@ -143,7 +147,7 @@ def _render(img, items, color, shadow=True):
 def _draw_caps(img, live, t, fps):
     """live: [(t0, t1, text, style)] -> draws title(s) first, then subs under the last title line."""
     last_title_base = None
-    order = {"title": 0, "big": 1, "voice": 2, "scream": 2, "sub": 3}
+    order = {"title": 0, "big": 1, "voice": 2, "scream": 2, "word": 2, "word_hi": 2, "word_shout": 2, "sub": 3}
     for t0, t1, text, style in sorted(live, key=lambda c: order.get(c[3], 9)):
         style = style if style in STYLES else "title"
         st = STYLES[style]

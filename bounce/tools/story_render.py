@@ -97,6 +97,12 @@ if args.grade != "none":
 else:
     for s, d in pairs:
         shutil.copyfile(s, d)
+# optional per-clip picture overlays (phone screens, flickers, fades): <clip>/overlay.py defines overlay(fdir, fps)
+if os.path.exists(os.path.join(clip, "overlay.py")):
+    _ov = importlib.util.spec_from_file_location("clip_overlay", os.path.join(clip, "overlay.py"))
+    _om = importlib.util.module_from_spec(_ov)
+    _ov.loader.exec_module(_om)
+    _om.overlay(fdir, FPS)
 sfx.sort(key=lambda e: e[0])
 json.dump(sfx, open(os.path.join(clip, "sfx.json"), "w"))
 json.dump(amb, open(os.path.join(clip, "amb.json"), "w"))
@@ -108,13 +114,21 @@ cp = os.path.join(clip, "captions.json")       # a dub (tools/dub.py): staging k
 if os.path.exists(cp):                         # show the spoken language
     c = json.load(open(cp, encoding="utf8"))
     words, times = c["words"], c["times"]
+kp = os.path.join(clip, "keywords.json")      # words to highlight in the captions (lowercase)
+KEYWORDS = set(w.lower() for w in json.load(open(kp, encoding="utf8"))) if os.path.exists(kp) else set()
 caps = []
 for k, w in enumerate(words):
     t0 = times[k][0]
-    t1 = times[k + 1][0] if k + 1 < len(words) else tm["duration"]
-    text = w.strip('".,!?;:¿¡').lower()
+    t1 = times[k + 1][0] if k + 1 < len(words) else min(tm["duration"], times[k][1] + 0.25)
+    raw = w.strip('".,!?;:¿¡…')
+    text = raw.lower()
     if text:
-        caps.append([t0, t1, text, "word"])
+        style = "word"
+        if text.strip("$.,'") in KEYWORDS:
+            style = "word_hi"
+        if len(raw.strip("$.,'")) > 1 and raw.isupper():
+            style = "word_shout"
+        caps.append([t0, t1, text, style])
 data = dict(fps=FPS, captions=caps, effects=[])
 post.captions(fdir, data)
 

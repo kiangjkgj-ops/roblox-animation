@@ -71,6 +71,18 @@ PROPS = {
     "map_pile":     dict(size=(3.0, 2.0, 0.4)),
     "pizza_box_open": dict(size=(2.4, 2.4, 2.6), hand=True),
     "finish_ribbon": dict(size=(8.4, 0.6, 4.8)),
+    # everyone got a million (2026-12-16)
+    "sports_car":   dict(size=(4.6, 9.4, 2.8)),
+    "tow_truck":    dict(size=(5.0, 11.0, 5.6)),
+    "dollar":       dict(size=(1.2, 0.04, 0.55), hand=True),
+    "dollar_floor": dict(size=(1.2, 0.55, 0.04)),
+    "sandwich":     dict(size=(1.1, 0.9, 0.6), hand=True),
+    "golden_key":   dict(size=(0.5, 0.14, 1.4), hand=True),
+    "backpack":     dict(size=(1.6, 0.8, 1.8), hand=True),
+    "vase":         dict(size=(1.1, 1.1, 1.9)),
+    "vase_broken":  dict(size=(2.6, 2.2, 0.4)),
+    "shopping_bags": dict(size=(1.8, 0.8, 1.6), hand=True),
+    "free_meal":    dict(size=(1.8, 1.3, 0.9), hand=True),
 }
 HAND = {k for k, v in PROPS.items() if v.get("hand")}
 
@@ -80,6 +92,9 @@ SURFACES = {
     "bedroom": {"desk": (8.7, -0.5, 11.6, 5.3, 3.15), "bed": (-11.4, -8.0, -5.4, 2.0, 2.5)},
     "cafeteria": {"caf_table_l": (-26.0, 3.8, -17.0, 6.2, 3.1), "caf_table_r": (17.0, 3.8, 26.0, 6.2, 3.1)},
     "map_room": {"desk": (-4.0, -4.4, 4.0, -1.6, 3.1)},
+    "old_house_inside": {"side_table": (-3.0, -7.6, -1.0, -5.6, 2.5)},
+    "control_room": {"console": (-6.0, -3.6, 6.0, -1.4, 3.2)},
+    "restaurant": {"counter": (-5.0, -6.4, 13.0, -5.2, 3.4)},
 }
 
 

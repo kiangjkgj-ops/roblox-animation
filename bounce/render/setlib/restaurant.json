@@ -1,0 +1,9 @@
+{
+  "use": "restaurant, free meals, community kitchen, serving food, eating",
+  "look": "hall",
+  "surface": "tile",
+  "ambience": null,
+  "stage": [-14, -3, 14, 4],
+  "lanes": [[-30, 9.5, 30, 9.5], [-30, 3.5, -8, 3.5]],
+  "spots": [[-12, 6.5, 160], [12, 7.5, 200], [9.5, 7.0, 150]]
+}

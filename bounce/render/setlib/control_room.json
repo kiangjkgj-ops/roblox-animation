@@ -1,0 +1,9 @@
+{
+  "use": "secret control room, basement lab, monitors, screens, bank balances, countdown, hologram, red button, futuristic",
+  "look": "lab",
+  "surface": "tile",
+  "ambience": null,
+  "stage": [-12, -8, 12, 8],
+  "lanes": [],
+  "spots": []
+}

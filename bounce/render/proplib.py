@@ -606,7 +606,110 @@ def finish_ribbon(k):
         k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
 
 
+# ------------------------------------------------------------------ everyone got a million (2026-12-16)
+
+def sports_car(k):
+    """Bright red low sports car, front = +y. 4.6 wide, 9.4 long."""
+    red, black, glass, chrome = "#e11d2a", "#14161c", "#1d2b3a", "#d6dbe3"
+    k.box((4.4, 9.2, 1.1), (0, 0, 1.15), red, rough=0.25, bevel=0.35)                # body
+    k.box((3.6, 4.2, 1.0), (0, -0.6, 2.1), red, rough=0.25, bevel=0.35)              # cabin
+    k.box((3.4, 0.2, 0.85), (0, 1.55, 2.15), glass, rot=(-40, 0, 0), rough=0.1)       # windshield
+    k.box((3.4, 0.2, 0.75), (0, -2.75, 2.1), glass, rot=(35, 0, 0), rough=0.1)        # rear window
+    for sx in (-1, 1):
+        k.box((0.1, 3.0, 0.7), (sx * 1.81, -0.6, 2.15), glass, rough=0.1)             # side windows
+        for wy in (-2.9, 2.9):
+            k.cyl(0.85, 0.6, (sx * 2.05, wy, 0.85), black, rot=(0, 90, 0), sides=20)   # tyres
+            k.cyl(0.5, 0.64, (sx * 2.06, wy, 0.85), chrome, rot=(0, 90, 0), sides=12)  # rims
+        k.box((0.9, 0.15, 0.35), (sx * 1.5, 4.62, 1.35), "#fff7cc", emit=2.0, bevel=0.05)   # headlights
+        k.box((0.9, 0.15, 0.3), (sx * 1.5, -4.62, 1.4), "#ff3030", emit=1.5, bevel=0.05)    # tail lights
+    k.box((4.2, 0.6, 0.15), (0, -4.3, 2.2), black, bevel=0.05)                       # spoiler
+    for sx in (-1.6, 1.6):
+        k.box((0.2, 0.3, 0.55), (sx, -4.3, 1.9), black, bevel=0.03)
+    k.box((1.4, 0.1, 0.4), (0, 4.62, 0.8), "#ffd23f", bevel=0.03)                    # plate
+
+
+def tow_truck(k):
+    """Yellow tow truck with a hook arm at the back, front = +y."""
+    yel, black, glass, grey = "#facc15", "#14161c", "#1d2b3a", "#6b7280"
+    k.box((4.6, 4.0, 3.2), (0, 3.4, 2.3), yel, rough=0.35, bevel=0.3)                # cab
+    k.box((4.0, 0.2, 1.4), (0, 5.42, 3.1), glass, rough=0.1)
+    k.box((4.6, 6.4, 1.2), (0, -1.8, 1.4), grey, rough=0.5, bevel=0.2)               # bed
+    k.box((0.5, 0.5, 4.0), (0, -3.0, 3.4), yel, rot=(-30, 0, 0), bevel=0.1)          # boom
+    k.box((0.3, 0.3, 1.4), (0, -4.6, 4.2), black, bevel=0.05)                        # chain
+    k.box((3.6, 0.6, 0.5), (0, 1.2, 4.3), "#f97316", emit=1.8, bevel=0.1)            # warning light bar
+    for sx in (-1, 1):
+        for wy in (-3.4, -1.4, 3.4):
+            k.cyl(1.0, 0.7, (sx * 2.25, wy, 1.0), black, rot=(0, 90, 0), sides=20)
+
+
+def dollar(k):
+    k.box((1.2, 0.04, 0.55), (0, 0, 0.28), "#7fbf6a", rough=0.8, bevel=0.0)
+    k.box((0.5, 0.05, 0.4), (0, 0, 0.28), "#4c8a3c", rough=0.8, bevel=0.0)
+    k.cyl(0.13, 0.06, (0, 0, 0.28), "#e6f2d9", rot=(90, 0, 0), sides=12, bevel=0.0)
+
+
+def dollar_floor(k):
+    k.box((1.2, 0.55, 0.04), (0, 0, 0.02), "#7fbf6a", rough=0.8, bevel=0.0)
+    k.box((0.5, 0.4, 0.05), (0, 0, 0.03), "#4c8a3c", rough=0.8, bevel=0.0)
+
+
+def sandwich(k):
+    k.box((1.1, 0.9, 0.18), (0, 0, 0.09), "#e8b866", rough=0.7, bevel=0.06)          # bread
+    k.box((1.16, 0.96, 0.08), (0, 0, 0.22), "#5cb85c", rough=0.7, bevel=0.02)        # lettuce
+    k.box((1.06, 0.86, 0.1), (0, 0, 0.31), "#e06666", rough=0.6, bevel=0.02)         # ham
+    k.box((1.12, 0.92, 0.06), (0, 0, 0.39), "#ffd54f", rough=0.6, bevel=0.01)        # cheese
+    k.box((1.1, 0.9, 0.18), (0, 0, 0.5), "#e8b866", rough=0.7, bevel=0.06)
+
+
+def golden_key(k):
+    gold = "#ffcc33"
+    k.torus(0.28, 0.08, (0, 0, 1.12), gold, rot=(90, 0, 0), emit=2.5)
+    k.box((0.12, 0.12, 0.85), (0, 0, 0.5), gold, emit=2.5, bevel=0.03)
+    k.box((0.28, 0.12, 0.1), (0.14, 0, 0.12), gold, emit=2.5, bevel=0.02)
+    k.box((0.2, 0.12, 0.1), (0.1, 0, 0.32), gold, emit=2.5, bevel=0.02)
+
+
+def backpack(k):
+    k.box((1.5, 0.75, 1.7), (0, 0, 0.85), "#2563eb", rough=0.7, bevel=0.25)
+    k.box((1.1, 0.3, 0.8), (0, 0.45, 0.6), "#1e40af", rough=0.7, bevel=0.15)
+    k.box((1.2, 0.08, 0.08), (0, 0.4, 1.55), "#facc15", bevel=0.0)                  # zip
+    k.box((0.9, 0.6, 0.3), (0, 0.05, 1.05), "#e8b866", rough=0.7, bevel=0.08)        # the sandwich peeking out
+
+
+def vase(k):
+    blue, white = "#3b6fd1", "#f2f4f8"
+    k.cyl(0.42, 0.25, (0, 0, 0.12), blue, r2=0.5, sides=20)
+    k.cyl(0.5, 0.9, (0, 0, 0.7), blue, r2=0.32, sides=20)
+    k.cyl(0.32, 0.5, (0, 0, 1.4), white, r2=0.22, sides=20)
+    k.cyl(0.22, 0.25, (0, 0, 1.77), blue, r2=0.3, sides=20)
+    k.torus(0.48, 0.05, (0, 0, 0.75), white)
+
+
+def vase_broken(k):
+    blue, white = "#3b6fd1", "#f2f4f8"
+    for (x, y, a, s, c) in ((-0.6, 0.2, 20, 0.6, blue), (0.5, -0.3, -35, 0.5, blue), (0.1, 0.6, 70, 0.4, white),
+                            (-0.2, -0.6, 10, 0.45, blue), (0.9, 0.5, 50, 0.3, white), (-1.0, -0.2, -20, 0.35, blue)):
+        k.box((s, s * 0.7, 0.12), (x, y, 0.06), c, rot=(0, 0, a), bevel=0.02)
+    k.cyl(0.3, 0.3, (0.0, 0.0, 0.15), blue, r2=0.4, sides=10)
+
+
+def shopping_bags(k):
+    for (x, c) in ((-0.45, "#ec4899"), (0.45, "#111827")):
+        k.box((0.8, 0.5, 1.1), (x, 0, 0.55), c, rough=0.6, bevel=0.05)
+        k.torus(0.2, 0.04, (x, 0, 1.2), "#d4af37", rot=(90, 0, 0))
+
+
+def free_meal(k):
+    k.box((1.8, 1.3, 0.12), (0, 0, 0.06), "#cdd3dc", rough=0.3, bevel=0.04)          # tray
+    k.box((0.9, 0.8, 0.2), (-0.3, 0, 0.22), "#e8b866", rough=0.7, bevel=0.06)        # sandwich
+    k.box((0.9, 0.8, 0.12), (-0.3, 0, 0.38), "#5cb85c", rough=0.7, bevel=0.03)
+    k.box((0.9, 0.8, 0.2), (-0.3, 0, 0.5), "#e8b866", rough=0.7, bevel=0.06)
+    k.cyl(0.22, 0.6, (0.55, 0.15, 0.42), "#ef4444", sides=14)                        # juice
+    k.sphere(0.2, (0.5, -0.35, 0.3), "#22c55e")                                    # apple
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
+    "sports_car tow_truck dollar dollar_floor sandwich golden_key backpack vase vase_broken shopping_bags free_meal "
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
