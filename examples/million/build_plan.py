@@ -340,9 +340,9 @@ beat(T, "old_house_inside",
      {"noah": [0.2, -4.2, 10], "emma": [5.5, 1.0, 20]},
      [{"who": "emma", "do": "pose", "pose": "arms_crossed", "face": "smug", "at": "w0", "keep": True},
       {"who": "noah", "do": "face", "face": "blushing", "at": "w1"},
-      {"who": "noah", "do": "walk", "to": [6.0, -7.2], "at": "w3+0.3"},
+      {"who": "noah", "do": "walk", "to": [8.6, -7.6], "at": "w3+0.3"},
       {"who": "emma", "do": "walk", "to": [1.0, -6.4], "at": "w3+0.5"},
-      {"who": "noah", "do": "turn", "yaw": 180, "at": "w3+1.3"},
+      {"who": "noah", "do": "turn", "yaw": 150, "at": "w3+1.3"},
       {"who": "noah", "do": "hold", "item": "golden_key", "at": "w3+1.4"},
       {"who": "noah", "do": "face", "face": "worried", "at": "w3+1.4"},
       {"who": "emma", "do": "face", "face": "shock", "at": "w3+2.3"}]
@@ -355,7 +355,7 @@ beat(T, "old_house_inside",
      shots=[{"at": 0, "on": "emma", "size": "medium", "az": -20},
             {"at": "w2", "on": "noah", "size": "close", "az": 10},
             {"at": "w3+0.3", "on": "noah", "size": "wide", "az": -60, "world_az": True, "follow": True},
-            {"at": "w3+1.5", "on": "prop:basement door", "size": "medium", "az": 35, "world_az": True, "move": "push", "amount": 0.35}])
+            {"at": "w3+1.5", "on": {"x": 5.9, "y": -9.6}, "size": "medium", "az": 0, "world_az": True, "move": "push", "amount": 0.35}])
 
 # ===================================================== SCENE 6: THE SECRET ROOM
 T = "Noah... look at this."
