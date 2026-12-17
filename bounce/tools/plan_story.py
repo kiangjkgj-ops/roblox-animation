@@ -721,9 +721,21 @@ def build_beat(plan, i):
             straighten(a, t + 0.8)
             S.effect(t + 0.7, "sfx", name="boing", gain=0.4)
         elif verb == "jump":
+            # a jump's own faces (crouch, joy on landing) are for celebrating; keep whatever the plan has the
+            # character feeling (a shocked jump stays shocked) unless the step names a face
+            before = list(a.face_keys)
             J.jump(a, t, dx=d.get("dx", 0.0), dy=d.get("dy", 0.0), height=d.get("height"), scene=S)
+            if any(t0 <= t for t0, _f in before) and "face" not in d:
+                a.face_keys = before
+            if d.get("face"):
+                a.face(t, d["face"])
         elif verb == "hop":
+            before = list(a.face_keys)
             J.hop(a, t, scene=S)
+            if any(t0 <= t for t0, _f in before) and "face" not in d:     # same as jump: keep the feeling
+                a.face_keys = before
+            if d.get("face"):
+                a.face(t, d["face"])
         elif verb == "pose":
             A.pose(a, t, d["pose"], face=d.get("face"))
             reactions.append((t, a))

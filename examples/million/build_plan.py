@@ -241,15 +241,15 @@ beat(T, "park",
       {"who": "noah", "do": "face", "face": "shock", "at": "w2"},
       {"who": "noah", "do": "turn", "yaw": 30, "at": "w1+0.3"},
       {"who": "wilson", "do": "turn", "yaw": -30, "at": "w1+0.3"},
-      {"who": "wilson", "do": "point", "xy": [-30, -30], "face": "sus", "at": "w4"},
+      {"who": "wilson", "do": "point", "xy": [-3, 12], "face": "sus", "at": "w4"},
       {"who": "noah", "do": "face", "face": "worried", "at": "w11"}]
      + talk("wilson", T, "sus"),
      sfx=[["sparkle", "w1", 0.6]],
      life=[0, 1],
      look={"bloom": 0.6},
-     shots=[{"at": 0, "on": "wilson", "size": "medium", "az": 30},
+     shots=[{"at": 0, "on": "wilson", "size": "medium", "az": -35},
             {"at": "w4", "on": "noah", "size": "close", "az": 0},
-            {"at": "w6", "on": "wilson", "size": "close", "az": 15},
+            {"at": "w6", "on": "wilson", "size": "close", "az": 10},
             {"at": "w12", "on": "noah", "size": "close", "az": -15}])
 
 T = "This is how people disappear in horror movies."
@@ -390,7 +390,6 @@ T = "WAIT. WHAT?"
 beat(T, "control_room",
      {"emma": [0.0, 2.5, 30], "noah": [5.0, 3.0, -20]},
      [{"who": "noah", "do": "pose", "pose": "hands_on_head", "face": "shock", "at": "w0", "keep": True},
-      {"who": "noah", "do": "jump", "at": "w1", "height": 1.6},
       {"who": "emma", "do": "pose", "pose": "hands_on_face", "face": "shock", "at": "w1"}]
      + talk("noah", T, "shock"),
      sfx=[["boing", "w1", 0.4]],
