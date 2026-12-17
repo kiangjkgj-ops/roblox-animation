@@ -6,7 +6,7 @@
 Flags, per shot (sampled just after the cut and at its middle):
   BACK    the subject's face is turned more than 80 deg from the lens (Roblox faces are decals: side/back = no face)
   BLOCK   another character or a box prop sits between the lens and the subject's head
-  INSIDE  the camera is inside a character or a box prop
+  INSIDE  the camera is inside (or passes through) a character or a box prop, checked every 0.1 s
   EDGE    the subject's head is cut off or pushed to the frame edge
   TINY    the subject fills less than 12 % of the frame height
   CLIP    bodies overlap a creature, or extras overlap cast/each other (the old check skipped extras)
@@ -203,6 +203,22 @@ def check(S, fps=12):
                     if key not in seen:
                         seen.add(key)
                         msgs.append("shot %.1f-%.1fs %s" % (t0, t1, m))
+    # a moving camera can pass through someone between the two samples above: sweep every 0.1 s for the lens
+    # entering (or brushing, within 0.35 stud) anyone on screen, extras included
+    for k, (t0, cam) in enumerate(cuts):
+        t1 = cuts[k + 1][0] if k + 1 < len(cuts) else S.duration
+        hit = set()
+        t = t0 + 0.02
+        while t < t1 - 0.01:
+            p = cam.sample(t)["pos"]
+            for o in S.actors:
+                if o.name in hit or not o.visible_at(t):
+                    continue
+                ob = o.bounds(t, hair=0.0)
+                if _inside(p, [v - 0.35 for v in ob["min"]], [v + 0.35 for v in ob["max"]]):
+                    hit.add(o.name)
+                    msgs.append("shot %.1f-%.1fs INSIDE: the camera passes through %s at %.1fs" % (t0, t1, o.name, t))
+            t += 0.1
     # every named prop must be seen: centre in frame, big enough, in at least one shot (the line names it)
     seen_ok, missing = set(), []
     for pr in S.props:

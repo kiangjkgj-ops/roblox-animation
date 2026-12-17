@@ -22,8 +22,21 @@ DIR = os.path.join(ROOT, "assets", "generated", "faces")
 NO_BLINK = {"dizzy", "love", "sleep", "joy", "cry", "teary", "sob", "blank"}
 
 
+def cheeks(img):
+    """Blush cheeks: pink blobs off to the sides (a pink tongue sits in the middle and is not one). They are never
+    part of the mouth: not measured with it and not erased when the mouth changes."""
+    px = np.array(img).astype(int)
+    pink = (px[..., 3] > 20) & (px[..., 0] > 180) & (px[..., 1] < 170) & (px[..., 2] > 90)
+    lab, _ = ndimage.label(pink)
+    out = np.zeros(pink.shape, bool)
+    for k, s in enumerate(ndimage.find_objects(lab), 1):
+        if abs((s[1].start + s[1].stop) / 2 - 512) > 120:
+            out |= lab == k
+    return out
+
+
 def parts(img):
-    a = np.array(img)[..., 3] > 100
+    a = (np.array(img)[..., 3] > 100) & ~cheeks(img)
     lab, n = ndimage.label(a)
     out = []
     for k, s in enumerate(ndimage.find_objects(lab), 1):
@@ -72,21 +85,41 @@ def blink(img, eyes):
 
 def mouth_alt(img, mouth, talk_img, talk_mouth):
     px = np.array(img)
+    keep = cheeks(img)
+    blush = px.copy()
     if mouth["h"] >= 90:                          # open mouth -> half closed (squash it towards its top)
         crop = Image.fromarray(px[mouth["y0"]:mouth["y1"], mouth["x0"]:mouth["x1"]])
         nh = max(20, int(mouth["h"] * 0.45))
         px[mouth["y0"]:mouth["y1"], mouth["x0"]:mouth["x1"]] = 0
         out = Image.fromarray(px)
         out.alpha_composite(crop.resize((mouth["w"], nh), Image.LANCZOS), (mouth["x0"], mouth["y0"]))
-        return out
+        return _restore(out, blush, keep)
     # closed or small mouth -> the "talk" mouth, centred where this mouth is
     px[mouth["y0"] - 3:mouth["y1"] + 3, mouth["x0"] - 3:mouth["x1"] + 3] = 0
+    if keep.any():                                # mouth ends drawn over a cheek: clear them too (cheeks come back)
+        y0, y1 = mouth["y0"] - 30, mouth["y1"] + 30
+        px[y0:y1, mouth["x0"] - 60:mouth["x1"] + 60][~keep[y0:y1, mouth["x0"] - 60:mouth["x1"] + 60]] = 0
     out = Image.fromarray(px)
     t = talk_mouth
     crop = talk_img.crop((t["x0"], t["y0"], t["x1"], t["y1"]))
     cx = (mouth["x0"] + mouth["x1"]) // 2
     out.alpha_composite(crop, (cx - t["w"] // 2, max(0, mouth["y0"] - 30)))
-    return out
+    return _restore(out, blush, keep)
+
+
+def _restore(out, orig, keep):
+    """Put the cheeks back under the new mouth (the mouth is drawn over them, as in the base face)."""
+    if not keep.any():
+        return out
+    base = np.zeros_like(orig)
+    base[keep] = orig[keep]
+    full = ndimage.binary_fill_holes(ndimage.binary_closing(keep, iterations=12))   # gaps where a line crossed it
+    gap = full & ~keep
+    if gap.any():
+        base[gap] = np.median(orig[keep], axis=0).astype(orig.dtype)
+    under = Image.fromarray(base)
+    under.alpha_composite(out)
+    return under
 
 
 def main():

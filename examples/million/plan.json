@@ -216,7 +216,7 @@
      "on": "c_kai",
      "size": "medium",
      "height": "chest",
-     "az": -25,
+     "az": -45,
      "follow": true
     },
     {
@@ -278,7 +278,7 @@
     {
      "who": "noah",
      "do": "face",
-     "face": "happy",
+     "face": "smile",
      "at": 0
     },
     {
@@ -296,7 +296,7 @@
     {
      "who": "noah",
      "do": "face",
-     "face": "blank",
+     "face": "shock",
      "at": "w2"
     }
    ],
@@ -548,7 +548,7 @@
     ]
    ],
    "life": [
-    3,
+    2,
     1
    ],
    "shots": [
@@ -814,7 +814,7 @@
      "on": "prop:dollar",
      "size": "wide",
      "height": "ground",
-     "az": 0,
+     "az": 30,
      "move": "hold"
     },
     {
@@ -872,13 +872,13 @@
      "who": "emma",
      "do": "pose",
      "pose": "hips",
-     "face": "happy",
+     "face": "smile",
      "at": "w3"
     },
     {
      "who": "emma",
      "do": "face",
-     "face": "happy",
+     "face": "smile",
      "at": "w0"
     }
    ],
@@ -1193,7 +1193,7 @@
     {
      "who": "noah",
      "do": "face",
-     "face": "happy",
+     "face": "smile",
      "at": "w1"
     },
     {
@@ -1212,13 +1212,13 @@
     {
      "who": "wilson",
      "do": "face",
-     "face": "happy",
+     "face": "smile",
      "at": "w2"
     },
     {
      "who": "noah",
      "do": "face",
-     "face": "happy",
+     "face": "smile",
      "at": "w1"
     }
    ],
@@ -1292,13 +1292,13 @@
     {
      "who": "noah",
      "do": "face",
-     "face": "happy",
+     "face": "smile",
      "at": "w8"
     },
     {
      "who": "wilson",
      "do": "face",
-     "face": "happy",
+     "face": "smile",
      "at": "w0"
     }
    ],
@@ -1556,7 +1556,7 @@
     {
      "who": "noah",
      "do": "face",
-     "face": "neutral",
+     "face": "sus",
      "at": "w1+0.5"
     },
     {
@@ -2284,7 +2284,7 @@
      "who": "mayor",
      "do": "pose",
      "pose": "wave",
-     "face": "happy",
+     "face": "smile",
      "at": "w0"
     },
     {
@@ -2367,7 +2367,7 @@
      },
      "size": "medium",
      "height": "chest",
-     "az": 0,
+     "az": 20,
      "move": "push",
      "amount": 0.3
     },
@@ -2569,7 +2569,7 @@
      "who": "wilson_suit",
      "do": "pose",
      "pose": "hips",
-     "face": "happy",
+     "face": "smile",
      "at": "w0"
     },
     {
@@ -2586,7 +2586,7 @@
      "who": "wilson_suit",
      "do": "pose",
      "pose": "arms_crossed",
-     "face": "neutral",
+     "face": "smug",
      "at": "w14"
     },
     {
@@ -2616,7 +2616,7 @@
     {
      "who": "wilson_suit",
      "do": "face",
-     "face": "happy",
+     "face": "smile",
      "at": "w0"
     }
    ],
@@ -2703,7 +2703,7 @@
     {
      "who": "wilson_suit",
      "do": "face",
-     "face": "happy",
+     "face": "smile",
      "at": 0
     },
     {
@@ -2748,7 +2748,7 @@
     {
      "who": "wilson_suit",
      "do": "face",
-     "face": "happy",
+     "face": "smile",
      "at": "w0"
     }
    ],
@@ -3201,7 +3201,7 @@
     {
      "who": "noah",
      "do": "face",
-     "face": "neutral",
+     "face": "sus",
      "at": 0
     },
     {
@@ -3330,7 +3330,7 @@
      "at": "w0+0.4",
      "on": "tyler",
      "size": "close",
-     "az": 70,
+     "az": 80,
      "world_az": true
     }
    ]
@@ -3390,7 +3390,7 @@
     {
      "who": "noah",
      "do": "face",
-     "face": "happy",
+     "face": "smile",
      "at": 0
     },
     {
@@ -3426,7 +3426,7 @@
     {
      "who": "c_milo",
      "do": "face",
-     "face": "happy",
+     "face": "smile",
      "at": 0
     },
     {
@@ -3466,7 +3466,7 @@
      "at": "w8",
      "on": "c_grandma",
      "size": "medium",
-     "az": -100,
+     "az": -140,
      "world_az": true
     },
     {
@@ -3606,7 +3606,7 @@
     {
      "who": "noah",
      "do": "face",
-     "face": "happy",
+     "face": "smile",
      "at": 0
     },
     {
@@ -3636,13 +3636,13 @@
     {
      "who": "emma",
      "do": "face",
-     "face": "happy",
+     "face": "smile",
      "at": "w2"
     },
     {
      "who": "noah",
      "do": "face",
-     "face": "happy",
+     "face": "smile",
      "at": "w0"
     }
    ],
@@ -3822,7 +3822,7 @@
     {
      "who": "noah",
      "do": "face",
-     "face": "blank",
+     "face": "sus",
      "at": 0
     },
     {

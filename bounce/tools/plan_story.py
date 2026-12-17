@@ -507,6 +507,53 @@ def _voice_data(clip):
     return _VOICE[clip]
 
 
+# Plain faces never reach the screen (user 2026-12-17: "I don't want generic Roblox faces for any shots, rather
+# expression"). happy/neutral/talk are the classic little smile or a flat mouth, blank is eyes only, and no face at
+# all shows the avatar's own (usually the default Roblox) face. smile is made by tools/make_expressive_faces.py.
+PLAIN_FACES = {"happy": "smile", "neutral": "smile", "talk": "smile", "blank": "shock"}
+EXTRA_FACES = ("smile", "joy", "grin", "smug", "love", "blushing")
+
+
+def _lens_guard(S):
+    """Background extras walk their lanes without knowing where the cameras are. If one would walk through (or brush)
+    the lens during a shot, leave them out of that whole shot: they are background, and a cut hides the change."""
+    cuts = sorted(S.cuts, key=lambda c: c[0])
+    for a in S.actors:
+        if not getattr(a, "extra", False):
+            continue
+        for k, (t0, cam) in enumerate(cuts):
+            t1 = cuts[k + 1][0] if k + 1 < len(cuts) else S.duration
+            t = t0
+            while t < t1:
+                p = cam.sample(t)["pos"]
+                if p[2] < 6.5 and a.visible_at(t) and \
+                        math.hypot(p[0] - a._raw("root.x", t), p[1] - a._raw("root.y", t)) < 2.4:
+                    after = a.visible_at(t1)
+                    a.visible = [v for v in a.visible if not (t0 - 1e-6 <= v[0] < t1)]
+                    a.visible += [(t0, False), (t1, after)]
+                    a.visible.sort()
+                    break
+                t += 0.1
+
+
+def _expressive_faces(plan, S, actors, i):
+    """Swap plain faces for expressive ones on every character in the beat, extras included, and give anyone with
+    no face at the start of the beat an expression. Turn off per plan with "expressive_faces": false."""
+    if plan.p.get("expressive_faces", True) is False:
+        return
+    swap = dict(PLAIN_FACES, **plan.p.get("face_swaps", {}))
+    cast = set(id(a) for a in actors.values())
+    for n, act in enumerate(S.actors):
+        keys = [(t, swap.get(f, f)) for t, f in act.face_keys]
+        if not keys or keys[0][0] > 1e-6:
+            if id(act) in cast:
+                first = "smile"
+            else:
+                first = random.Random("extra-%d-%d" % (i, n)).choice(EXTRA_FACES)
+            keys.insert(0, (0.0, first))
+        act.face_keys = keys
+
+
 def _alive_faces(plan, S, actors, T0, i):
     """Every character blinks every 2-5 s; whoever is speaking moves their mouth with the loudness of the voice,
     keeping their current expression (assets/generated/faces/<face>_m / _blink, made by tools/make_face_variants.py).
@@ -731,7 +778,11 @@ def build_beat(plan, i):
             t_end = at(d["until"]) if "until" in d else dur
             item = d.get("item", "phone")
             hold_item(a, item, t, t_end)
-            if item not in ("phone", "camera") and d.get("arm") != "down":   # classic Roblox tool hold
+            if item == "phone" and d.get("arm") != "down":   # checking it: phone up in front of the chest, eyes on it
+                A.pose(a, t, {"rarm.swing": 62, "rarm.raise": -10, "head.nod": 9}, face=d.get("face"))
+                if t_end < dur - 0.2:
+                    A.pose(a, t_end, {"rarm.swing": 0, "rarm.raise": 0, "head.nod": 0})
+            elif item not in ("phone", "camera") and d.get("arm") != "down":   # classic Roblox tool hold
                 A.pose(a, t, {"rarm.swing": 88, "rarm.raise": -4}, face=d.get("face"))
                 if t_end < dur - 0.2:
                     A.pose(a, t_end, {"rarm.swing": 0, "rarm.raise": 0})
@@ -1038,6 +1089,8 @@ def build_beat(plan, i):
                 C.punch(c, at(sh["punch"]), sh.get("punch_amount", 0.13))
     else:
         _auto_shots(S, i, group, falls, walkers, reactions, dur)
+    _lens_guard(S)
+    _expressive_faces(plan, S, actors, i)
     _alive_faces(plan, S, actors, T0, i)
     return S
 

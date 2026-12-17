@@ -296,7 +296,8 @@ the translation runs within about 15 % of the original length.
 ### Hand props and belly (2026-11-18)
 
 - `selfie` puts a phone in the right hand around the snap. `photo` does the same with a camera. Use
-  `{"do": "hold", "item": "phone"|"camera", "at", "until"}` to keep one in hand for a whole beat.
+  `{"do": "hold", "item": "phone"|"camera", "at", "until"}` to keep one in hand for a whole beat. A held phone comes
+  up in front of the chest with the head tipped to look at it (`"arm": "down"` keeps it at the side).
   These come from the bake's `held` field and are built in blender_render.
 - Belly: `sink` also sets a girth (sink depth / 2.6, so full at 2.6 studs), and the renderer widens a copy of the
   torso (same shirt texture) to match. It slims back down as the character rises. Limbs and head are untouched.
@@ -438,3 +439,16 @@ settings.json, e.g. edge `es-MX-JorgeNeural`; dubs also need `pip install faster
 
 Captions come from `captions.json` (the spoken language); `timings.json` keeps the source words so every `wN` still
 lands in its beat. Spanish runs ~15 % longer than English: expect the 1.25x speed cap.
+
+## Faces: always an expression
+
+No shot shows a plain face (user 2026-12-17). The engine swaps `happy`, `neutral` and `talk` for `smile` (raised
+brows, wider smile, rosy cheeks) and `blank` for `shock`, and gives every character, extras included, an expression
+from the first frame (no face set would show the avatar's own default Roblox face). Pick the expression yourself
+where the line needs a particular one; `"face_swaps": {...}` in plan.json changes the swaps, `"expressive_faces":
+false` turns it off. `qc.py` reports any plain face that still reaches the screen (PLAIN). New faces:
+`tools/make_expressive_faces.py`, then `tools/make_face_variants.py` for their blink and talking versions.
+
+Background extras that would walk through (or brush) the lens are left out of that shot automatically, and
+`check` now sweeps every shot every 0.1 s for the camera passing through anyone.
+

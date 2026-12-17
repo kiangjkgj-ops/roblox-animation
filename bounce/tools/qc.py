@@ -12,6 +12,8 @@ rendering and mixing:
   FLOAT      a character hangs more than 1.5 studs above the floor for over 1.5 s
   SINK       a character's feet are more than 0.5 stud under the floor (and the plan did not sink them)
   OVERLAP    two characters stand inside each other (closer than 1.5 studs) for over 0.3 s
+  PLAIN      a character on screen wears a plain face (the default Roblox smile, a flat mouth, eyes only, or no face
+             set, which shows the avatar's own face) instead of an expression (plan "expressive_faces": false = ok)
   NOFACE     a shot over 1.2 s where no character's face is in frame (empty shot or camera aimed wrong)
   FLAT       a run of frames with almost no picture detail: black, a wall or a body filling the lens
   CAPTION    a caption covers a face, leaves the Shorts/Reels/TikTok safe zone, or does not match the script
@@ -87,6 +89,8 @@ def check_bakes(clip, story, R, allow):
         if len(avs) > 1:
             R.add("warn", "CAST", None, "%s is drawn with different avatars: %s" % (name, sorted(avs)))
     faces_missing = set()
+    plain_ok = plan.get("expressive_faces", True) is False
+    PLAIN = {"happy", "neutral", "talk", "blank", None}
     for i, seg in enumerate(story.SEGMENTS):
         bp = os.path.join(clip, "segs", str(i), "bake.json")
         if not os.path.exists(bp):
@@ -99,6 +103,7 @@ def check_bakes(clip, story, R, allow):
         sink_ok = {n for n, a in (B.get("actors") or {}).items() if isinstance(a, dict) and a.get("sink")}
         spin_lim = math.radians(70) * 24.0 / fps
         float_t, overlap_t, sink_t = {}, {}, {}
+        plain = {}
         for k, f in enumerate(fr):
             t = T0 + k / fps
             for n, s in f["actors"].items():
@@ -107,6 +112,9 @@ def check_bakes(clip, story, R, allow):
                     faces_missing.add(fc)
                 if not s.get("vis", True):
                     continue
+                base = fc.replace("_m_blink", "").replace("_blink", "").replace("_m", "") if fc else None
+                if base in PLAIN and not plain_ok:
+                    plain.setdefault(n, []).append(t)
                 z = s["loc"][2]
                 if z > 1.5:
                     float_t.setdefault(n, []).append(t)
@@ -127,6 +135,9 @@ def check_bakes(clip, story, R, allow):
                     (na, sa), (nb, sb) = vis[a], vis[b]
                     if abs(sa["loc"][2] - sb["loc"][2]) < 2 and math.dist(sa["loc"][:2], sb["loc"][:2]) < 1.5:
                         overlap_t.setdefault((na, nb), []).append(t)
+        for n, ts in plain.items():
+            for a, b in _runs(ts, 1.5 / fps):
+                R.add("warn", "PLAIN", a, "%s shows a plain face until %.1f s" % (n, b))
         for n, ts in float_t.items():
             for a, b in _runs(ts, 1.5 / fps):
                 if b - a > 1.5:

@@ -21,7 +21,7 @@ def words(text):
     return [w for w in text.split() if w.strip()]
 
 
-def talk(who, text, base="neutral", start=0, end=None):
+def talk(who, text, base="smile", start=0, end=None):
     """The speaker's expression for the line. The engine now moves the mouth with the voice itself
     (plan_story._alive_faces), keeping this expression, so no per-word "talk" face swaps are needed."""
     return [{"who": who, "do": "face", "face": base, "at": "w%d" % start}]
@@ -62,7 +62,7 @@ beat(T, "town_square",
             {"text": "+$1,000,000", "over": "c_rosa", "show": "w7", "color": "#4ade80", "sfx": "ui_confirm"}],
      sfx=[["sparkle", "w8", 0.6]],
      life=[2, 2],
-     shots=[{"at": 0, "on": "c_kai", "size": "medium", "height": "chest", "az": -25, "follow": True},
+     shots=[{"at": 0, "on": "c_kai", "size": "medium", "height": "chest", "az": -45, "follow": True},
             {"at": "w3", "on": ["c_mia", "c_rosa"], "size": "medium", "az": 0, "world_az": True},
             {"at": "w6", "on": ["c_jax", "c_lily"], "size": "medium", "az": 0, "world_az": True},
             {"at": "w8", "size": "wide", "height": "high", "az": 0, "world_az": True}])
@@ -71,10 +71,10 @@ T = "Everyone except Noah."
 beat(T, "town_square",
      {"noah": [0, 0, 0], "c_mia": [-7, -3, 20], "c_jax": [7, -3.5, -20]},
      [{"who": "noah", "do": "hold", "item": "phone", "at": 0},
-      {"who": "noah", "do": "face", "face": "happy", "at": 0},
+      {"who": "noah", "do": "face", "face": "smile", "at": 0},
       {"who": "c_mia", "do": "jump", "at": "w0", "height": 2.6},
       {"who": "c_jax", "do": "jump", "at": "w1", "height": 2.6},
-      {"who": "noah", "do": "face", "face": "blank", "at": "w2"}],
+      {"who": "noah", "do": "face", "face": "shock", "at": "w2"}],
      signs=[{"text": "$0.01", "over": "noah", "show": "w2", "color": "#f87171", "sfx": "ui_error"}],
      life=[1, 2],
      shots=[{"at": 0, "on": "noah", "size": "medium", "az": -10, "move": "push", "amount": 0.35},
@@ -112,7 +112,7 @@ beat(T, "school_front",
      props=[{"prop": "sports_car", "name": "car", "pos": [-6.5, -4.0, 0], "yaw": -90,
              "path": [[0, -38, -4.0, -90], ["w1-0.1", -6.5, -4.0, -90]]}],
      sfx=[["whoosh", 0.0, 0.8], ["metal_heavy", "w1-0.1", 0.25]],
-     life=[3, 1],
+     life=[2, 1],
      shots=[{"at": 0, "on": "prop:car", "size": "wide", "height": "ground", "az": 30, "move": "hold"},
             {"at": "w1", "on": "tyler", "size": "medium", "az": -20},
             {"at": "w4", "on": ["noah", "tyler"], "size": "wide", "az": 10},
@@ -149,7 +149,7 @@ beat(T, "school_front",
      sfx=[["whoosh", "w0+0.2", 0.4], ["ui_drop", "w0+0.95", 0.5]],
      life=[3, 1],
      shots=[{"at": 0, "on": "tyler", "size": "medium", "az": 20},
-            {"at": "w0+0.5", "on": "prop:dollar", "size": "wide", "height": "ground", "az": 0, "move": "hold"},
+            {"at": "w0+0.5", "on": "prop:dollar", "size": "wide", "height": "ground", "az": 30, "move": "hold"},
             {"at": "w2", "on": "noah", "size": "medium", "az": -25}])
 
 T = "Ignore him. Money doesn't make someone better."
@@ -159,8 +159,8 @@ beat(T, "school_front",
       {"who": "noah", "do": "face", "face": "sad", "at": 0},
       {"who": "emma", "do": "turn", "yaw": 35, "at": "w2"},
       {"who": "noah", "do": "turn", "yaw": -35, "at": "w2"},
-      {"who": "emma", "do": "pose", "pose": "hips", "face": "happy", "at": "w3"}]
-     + talk("emma", T, "happy"),
+      {"who": "emma", "do": "pose", "pose": "hips", "face": "smile", "at": "w3"}]
+     + talk("emma", T, "smile"),
      props=[{"prop": "dollar_floor", "name": "dollar", "pos": [3.6, 1.0, 0.0], "yaw": 20}],
      life=[3, 1],
      shots=[{"at": 0, "on": "emma", "size": "medium", "az": 40, "follow": True},
@@ -209,11 +209,11 @@ beat(T, "park",
      {"wilson": [-6, -4.6, 0], "noah": [-10.6, -2.4, -35]},
      [{"who": "wilson", "do": "sit", "on": "bench2", "at": 0},
       {"who": "noah", "do": "give", "to": "wilson", "item": "sandwich", "at": "w0"},
-      {"who": "noah", "do": "face", "face": "happy", "at": "w1"},
+      {"who": "noah", "do": "face", "face": "smile", "at": "w1"},
       {"who": "noah", "do": "turn", "yaw": -35, "at": "w1+0.2"},
       {"who": "noah", "do": "pose", "pose": "hands_on_face", "face": "blushing", "at": "w5+0.55"},
-      {"who": "wilson", "do": "face", "face": "happy", "at": "w2"}]
-     + talk("noah", T, "happy", 1),
+      {"who": "wilson", "do": "face", "face": "smile", "at": "w2"}]
+     + talk("noah", T, "smile", 1),
      sfx=[["stomach_growl", "w5+0.45", 1.0]],
      life=[2, 1],
      shots=[{"at": 0, "on": {"x": -8.3, "y": -3.5}, "size": "close", "height": "chest", "az": 0, "world_az": True, "move": "hold"},
@@ -225,8 +225,8 @@ beat(T, "park",
      [{"who": "wilson", "do": "sit", "on": "bench2", "at": 0},
       {"who": "wilson", "do": "hold", "item": "sandwich", "at": 0},
       {"who": "noah", "do": "face", "face": "blushing", "at": 0},
-      {"who": "noah", "do": "face", "face": "happy", "at": "w8"}]
-     + talk("wilson", T, "happy"),
+      {"who": "noah", "do": "face", "face": "smile", "at": "w8"}]
+     + talk("wilson", T, "smile"),
      life=[2, 1],
      shots=[{"at": 0, "on": "wilson", "size": "close", "az": 10},
             {"at": "w5", "on": ["noah", "wilson"], "size": "medium", "az": 0, "world_az": True},
@@ -268,7 +268,7 @@ beat(T, "park",
      [{"who": "noah", "do": "hold", "item": "golden_key", "at": 0},
       {"who": "wilson", "do": "face", "face": "smug", "at": "w1+0.2"},
       {"who": "noah", "do": "turn", "yaw": -55, "at": "w1+0.45"},
-      {"who": "noah", "do": "face", "face": "neutral", "at": "w1+0.5"},
+      {"who": "noah", "do": "face", "face": "sus", "at": "w1+0.5"},
       {"who": "wilson", "do": "hide", "at": "w1+0.9"},
       {"who": "noah", "do": "turn", "yaw": 30, "at": "w1+1.15"},
       {"who": "noah", "do": "pose", "pose": "hands_on_head", "face": "shock", "at": "w1+1.45", "keep": True}]
@@ -371,7 +371,7 @@ T = ("Congratulations, citizens. Today's money distribution was an experiment. A
 beat(T, "control_room",
      {"mayor": [-8.0, -5.0, 0], "emma": [0.0, 2.5, 50], "noah": [5.0, 3.0, 50]},
      [{"who": "mayor", "do": "pose", "pose": "hips", "face": "smug", "at": 0},
-      {"who": "mayor", "do": "pose", "pose": "wave", "face": "happy", "at": "w0"},
+      {"who": "mayor", "do": "pose", "pose": "wave", "face": "smile", "at": "w0"},
       {"who": "mayor", "do": "pose", "pose": "point", "face": "smug", "at": "w7"},
       {"who": "emma", "do": "face", "face": "sus", "at": "w3"},
       {"who": "noah", "do": "face", "face": "worried", "at": "w9"},
@@ -383,7 +383,7 @@ beat(T, "control_room",
      shots=[{"at": 0, "on": "mayor", "size": "medium", "az": 10},
             {"at": "w4", "on": ["emma", "noah"], "size": "medium", "az": 0, "world_az": True},
             {"at": "w7", "on": "mayor", "size": "close", "az": 25},
-            {"at": "w10", "on": {"x": 0, "y": -10}, "size": "medium", "height": "chest", "az": 0, "move": "push", "amount": 0.3},
+            {"at": "w10", "on": {"x": 0, "y": -10}, "size": "medium", "height": "chest", "az": 20, "move": "push", "amount": 0.3},
             {"at": "w13", "on": "noah", "size": "close", "az": -30, "punch": "w14"}])
 
 T = "WAIT. WHAT?"
@@ -416,14 +416,14 @@ T = ("I own the company that funded the experiment. I wanted to discover who wou
      "the only thing everyone cared about.")
 beat(T, "control_room",
      {"wilson_suit": [6.5, -2.5, 60], "emma": [-1.5, 2.5, -30], "noah": [3.5, 3.0, -30]},
-     [{"who": "wilson_suit", "do": "pose", "pose": "hips", "face": "happy", "at": "w0"},
+     [{"who": "wilson_suit", "do": "pose", "pose": "hips", "face": "smile", "at": "w0"},
       {"who": "wilson_suit", "do": "point", "xy": [9, -6], "face": "smug", "at": "w8"},
-      {"who": "wilson_suit", "do": "pose", "pose": "arms_crossed", "face": "neutral", "at": "w14"},
+      {"who": "wilson_suit", "do": "pose", "pose": "arms_crossed", "face": "smug", "at": "w14"},
       {"who": "noah", "do": "face", "face": "shock", "at": 0},
       {"who": "emma", "do": "face", "face": "sus", "at": "w4"},
       {"who": "noah", "do": "face", "face": "worried", "at": "w12"},
       {"who": "emma", "do": "face", "face": "sad", "at": "w20"}]
-     + talk("wilson_suit", T, "happy"),
+     + talk("wilson_suit", T, "smile"),
      life=[0, 0],
      shots=[{"at": 0, "on": "wilson_suit", "size": "medium", "az": 20},
             {"at": "w4", "on": ["noah", "emma"], "size": "medium", "az": 0, "world_az": True},
@@ -437,14 +437,14 @@ beat(T, "control_room",
 T = "You were the only person who helped me."
 beat(T, "control_room",
      {"wilson_suit": [0.0, -4.6, 0], "emma": [-3.5, 3.0, 10], "noah": [3.5, 4.6, -10]},
-     [{"who": "wilson_suit", "do": "face", "face": "happy", "at": 0},
+     [{"who": "wilson_suit", "do": "face", "face": "smile", "at": 0},
       {"who": "noah", "do": "face", "face": "teary", "at": "w4"},
       {"who": "noah", "do": "hold", "item": "phone", "at": "w7+0.9"},
       {"who": "wilson_suit", "do": "point", "xy": [0, -2.3], "face": "smug", "at": "w7+0.3"},
       {"who": "noah", "do": "face", "face": "shock", "at": "w7+1.3"},
       {"who": "noah", "do": "fall_back", "at": "w7+1.6"},
       {"who": "emma", "do": "face", "face": "shock", "at": "w7+1.6"}]
-     + talk("wilson_suit", T, "happy"),
+     + talk("wilson_suit", T, "smile"),
      signs=[{"text": "$10,000,000", "over": "noah", "show": "w7+1.0", "color": "#4ade80", "sfx": "ui_confirm"}],
      sfx=[["ui_toggle", "w7+0.6", 0.8], ["ding", "w7+0.95", 0.7]],
      life=[0, 0],
@@ -508,7 +508,7 @@ beat(T, "town_square",
       {"who": "emma", "do": "walk", "to": [-6.5, 3.8], "at": 0.1},
       {"who": "noah", "do": "turn", "yaw": -30, "at": "w4"},
       {"who": "tyler", "do": "pose", "pose": "wave", "face": "grin", "at": "w0"},
-      {"who": "noah", "do": "face", "face": "neutral", "at": 0}]
+      {"who": "noah", "do": "face", "face": "sus", "at": 0}]
      + talk("tyler", T, "grin"),
      look="night",
      life=[2, 1],
@@ -529,7 +529,7 @@ beat(T, "town_square",
      sfx=[["sad", "w0+0.4", 0.4]],
      life=[2, 1],
      shots=[{"at": 0, "on": "noah", "size": "close", "az": 10, "follow": True},
-            {"at": "w0+0.4", "on": "tyler", "size": "close", "az": 70, "world_az": True}])
+            {"at": "w0+0.4", "on": "tyler", "size": "close", "az": 80, "world_az": True}])
 
 # ===================================================== SCENE 9: THE ENDING (Noah's restaurant)
 T = "A few weeks later, Noah opened a restaurant with free meals for anyone in need."
@@ -539,19 +539,19 @@ beat(T, "restaurant",
      [{"who": "noah", "do": "hold", "item": "free_meal", "at": 0, "until": "w9"},
       {"who": "emma", "do": "hold", "item": "free_meal", "at": 0, "until": "w12"},
       {"who": "noah", "do": "give", "to": "c_grandma", "item": "free_meal", "at": "w9"},
-      {"who": "noah", "do": "face", "face": "happy", "at": 0},
+      {"who": "noah", "do": "face", "face": "smile", "at": 0},
       {"who": "emma", "do": "face", "face": "joy", "at": "w3"},
       {"who": "c_grandma", "do": "face", "face": "love", "at": "w10"},
       {"who": "c_fogg", "do": "eat", "item": "free_meal", "at": "w3"},
       {"who": "noah", "do": "turn", "yaw": -20, "at": "w10+0.2"},
       {"who": "c_grandma", "do": "turn", "yaw": -40, "at": "w10+0.2"},
-      {"who": "c_milo", "do": "face", "face": "happy", "at": 0},
+      {"who": "c_milo", "do": "face", "face": "smile", "at": 0},
       {"who": "c_milo", "do": "wave", "at": "w11"}],
      sfx=[["sparkle", 0.0, 0.4]],
      life=[2, 1],
      shots=[{"at": 0, "size": "wide", "height": "high", "az": 0, "world_az": True, "move": "push", "amount": 0.3},
             {"at": "w4", "on": "noah", "size": "medium", "az": 20},
-            {"at": "w8", "on": "c_grandma", "size": "medium", "az": -100, "world_az": True},
+            {"at": "w8", "on": "c_grandma", "size": "medium", "az": -140, "world_az": True},
             {"at": "w11", "on": "emma", "size": "medium", "az": 15}])
 
 T = "Hey... could I get something to eat?"
@@ -574,13 +574,13 @@ T = "Everyone deserves to eat."
 beat(T, "restaurant",
      {"noah": [-1.5, -0.5, -35], "emma": [7.0, -3.0, -20], "tyler": [3.5, 0.5, 35]},
      [{"who": "noah", "do": "give", "to": "tyler", "item": "sandwich", "at": "w0"},
-      {"who": "noah", "do": "face", "face": "happy", "at": 0},
+      {"who": "noah", "do": "face", "face": "smile", "at": 0},
       {"who": "noah", "do": "turn", "yaw": -35, "at": "w1+0.2"},
       {"who": "tyler", "do": "turn", "yaw": 35, "at": "w1+0.2"},
       {"who": "tyler", "do": "face", "face": "teary", "at": "w3+0.2"},
       {"who": "tyler", "do": "look", "nod": 25, "at": "w3+0.4"},
-      {"who": "emma", "do": "face", "face": "happy", "at": "w2"}]
-     + talk("noah", T, "happy"),
+      {"who": "emma", "do": "face", "face": "smile", "at": "w2"}]
+     + talk("noah", T, "smile"),
      sfx=[["sparkle", "w0+0.4", 0.35]],
      life=[1, 1],
      shots=[{"at": 0, "on": {"x": 1.0, "y": 0.0}, "size": "close", "height": "chest", "az": 0, "world_az": True, "move": "hold"},
@@ -613,7 +613,7 @@ T = "Oh, come on."
 beat(T, "restaurant",
      {"noah": [1.0, -2.0, 0]},
      [{"who": "noah", "do": "hold", "item": "phone", "at": 0, "until": "w0"},
-      {"who": "noah", "do": "face", "face": "blank", "at": 0},
+      {"who": "noah", "do": "face", "face": "sus", "at": 0},
       {"who": "noah", "do": "pose", "pose": "facepalm", "face": "sad", "at": "w0"}]
      + talk("noah", T, "sad"),
      sfx=[["ui_maximize", 0.0, 0.8], ["end_sting", "w2+0.55", 1.0]],
