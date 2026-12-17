@@ -77,7 +77,7 @@ def main():
         return
 
     fdir = os.path.join(out, "frames")
-    if os.path.isdir(fdir) and not args.frames:
+    if os.path.isdir(fdir) and not args.frames and os.environ.get("RESUME") != "1":   # RESUME=1: keep drawn frames
         for f in glob.glob(os.path.join(fdir, "*.png")):
             os.remove(f)
     cmd = [blender_exe(), "-b", "--python", os.path.join(HERE, "render", "blender_render.py"), "--", bake, fdir,

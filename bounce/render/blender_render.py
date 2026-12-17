@@ -65,6 +65,8 @@ scene.frame_start, scene.frame_end = 1, len(frames)
 if FR:
     a, b = FR.split("-")
     scene.frame_start, scene.frame_end = int(a), int(b)
+if os.environ.get("RESUME") == "1":          # pick up after a crash or restart: frames already on disk are skipped
+    scene.render.use_overwrite = False
 ee = scene.eevee
 ee.taa_render_samples = SAMPLES
 final = QUALITY == "final"
