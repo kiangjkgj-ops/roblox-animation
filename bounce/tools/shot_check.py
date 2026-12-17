@@ -123,6 +123,21 @@ def _creatures(S, t):
     return out
 
 
+def _frame_pos(cam, t, pt):
+    """Where pt lands in the frame: (x, y) in -0.5..0.5 of the frame width/height, and its depth; None if behind."""
+    s = cam.sample(t)
+    p, tgt, fov = list(s["pos"]), list(s["target"]), s["fov"]
+    fwd = _norm(_sub(tgt, p))
+    right = _norm(_cross(fwd, [0, 0, 1]))
+    up = _cross(right, fwd)
+    rel = _sub(pt, p)
+    d = _dot(rel, fwd)
+    if d <= 0.1:
+        return None
+    th = math.tan(math.radians(fov) / 2)
+    return _dot(rel, right) / (d * th * ASPECT) / 2, _dot(rel, up) / (d * th) / 2, d
+
+
 def _shot_problems(S, t, cam, subj, others):
     s = cam.sample(t)
     p, tgt, fov = list(s["pos"]), list(s["target"]), s["fov"]
@@ -191,6 +206,17 @@ def check(S, fps=12):
         info = getattr(cam, "info", None) or {}
         subs = [a for a in info.get("subjects", []) if a.visible_at(t0 + 0.05)]
         if not subs:
+            # aimed at a spot (or a prop): anyone big in the middle of the frame is what the viewer looks at, so
+            # their face must read too (no back of the head)
+            tt = min(t1 - 0.02, t0 + 0.15)
+            for a in cast:
+                if not a.visible_at(tt):
+                    continue
+                pr = _frame_pos(cam, tt, list(a.bounds(tt)["head"]))
+                if pr and (pr[2] < 7 and abs(pr[0]) < 0.45 and abs(pr[1]) < 0.45 or pr[2] < 11 and abs(pr[0]) < 0.25 and abs(pr[1]) < 0.35):
+                    for m in _shot_problems(S, tt, cam, a, []):
+                        if m.startswith("BACK"):
+                            msgs.append("shot %.1f-%.1fs %s" % (t0, t1, m))
             continue
         seen = set()
         for subj in subs:                       # every subject of a group shot must read (face, not blocked)

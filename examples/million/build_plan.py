@@ -121,7 +121,7 @@ beat(T, "school_front",
 T = "At least I can walk without needing my dad's permission."
 beat(T, "school_front",
      {"noah": [5, 1.5, 70], "tyler": [-3.6, -2.6, -60]},
-     [{"who": "noah", "do": "walk", "to": [5.6, 1.8], "at": "w3"},
+     [{"who": "noah", "do": "walk", "to": [4.06, 1.84], "at": "w3"},
       {"who": "noah", "do": "pose", "pose": "arms_crossed", "face": "smug", "at": "w0", "keep": True},
       {"who": "tyler", "do": "face", "face": "angry", "at": "w5"},
       {"who": "tyler", "do": "pose", "pose": "hips", "face": "grin", "at": "w9+0.3"},
@@ -132,7 +132,7 @@ beat(T, "school_front",
      life=[3, 1],
      shots=[{"at": 0, "on": "noah", "size": "medium", "az": -20},
             {"at": "w5", "on": "tyler", "size": "close", "az": 25, "punch": "w5"},
-            {"at": "w9+0.25", "on": "tyler", "size": "medium", "az": -10}])
+            {"at": "w9+0.25", "on": "tyler", "size": "medium", "az": -35}])
 
 T = "Here. Don't spend it all at once."
 beat(T, "school_front",
@@ -149,8 +149,8 @@ beat(T, "school_front",
      sfx=[["whoosh", "w0+0.2", 0.4], ["ui_drop", "w0+0.95", 0.5]],
      life=[3, 1],
      shots=[{"at": 0, "on": "tyler", "size": "medium", "az": 20},
-            {"at": "w0+0.5", "on": "prop:dollar", "size": "wide", "height": "ground", "az": 30, "move": "hold"},
-            {"at": "w2", "on": "noah", "size": "medium", "az": -25}])
+            {"at": "w0+0.5", "on": "noah", "size": "medium", "height": "high", "az": -25, "move": "hold"},
+            {"at": "w2", "on": "noah", "size": "close", "az": -10}])
 
 T = "Ignore him. Money doesn't make someone better."
 beat(T, "school_front",
@@ -195,7 +195,7 @@ beat(T, "park",
       {"who": "c_dex", "do": "walk", "to": [10, -10.5], "at": "w5"},
       {"who": "c_mom", "do": "face", "face": "smug", "at": "w9+0.1"},
       {"who": "c_dex", "do": "face", "face": "smug", "at": "w9+0.3"},
-      {"who": "noah", "do": "hold", "item": "backpack", "at": "w9+1.3"},
+      {"who": "noah", "do": "hold", "item": "backpack", "at": "w9+1.3", "arm": "down"},
       {"who": "noah", "do": "face", "face": "worried", "at": "w9+1.5"}]
      + talk("wilson", T, "sad"),
      life=[2, 1],
@@ -211,12 +211,12 @@ beat(T, "park",
       {"who": "noah", "do": "give", "to": "wilson", "item": "sandwich", "at": "w0"},
       {"who": "noah", "do": "face", "face": "smile", "at": "w1"},
       {"who": "noah", "do": "turn", "yaw": -35, "at": "w1+0.2"},
-      {"who": "noah", "do": "pose", "pose": "hands_on_face", "face": "blushing", "at": "w5+0.55"},
+      {"who": "noah", "do": "pose", "pose": "headscrub", "face": "blushing", "at": "w5+0.55"},
       {"who": "wilson", "do": "face", "face": "smile", "at": "w2"}]
      + talk("noah", T, "smile", 1),
      sfx=[["stomach_growl", "w5+0.45", 1.0]],
      life=[2, 1],
-     shots=[{"at": 0, "on": {"x": -8.3, "y": -3.5}, "size": "close", "height": "chest", "az": 0, "world_az": True, "move": "hold"},
+     shots=[{"at": 0, "on": "noah", "size": "medium", "az": 0},
             {"at": "w5+0.4", "on": "noah", "size": "medium", "az": 0, "punch": "w5+0.5"}])
 
 T = "Interesting. The poorest person in town is the only one willing to share."
@@ -247,10 +247,10 @@ beat(T, "park",
      sfx=[["sparkle", "w1", 0.6]],
      life=[0, 1],
      look={"bloom": 0.6},
-     shots=[{"at": 0, "on": {"x": -4.5, "y": -1.8}, "size": "close", "height": "chest", "az": 0, "world_az": True, "move": "hold"},
-            {"at": "w4", "on": "noah", "size": "close", "az": -20, "world_az": True},
-            {"at": "w6", "on": "wilson", "size": "close", "az": 25, "move": "push", "amount": 0.3},
-            {"at": "w12", "on": ["wilson", "noah"], "size": "medium", "az": 0, "world_az": True}])
+     shots=[{"at": 0, "on": "wilson", "size": "medium", "az": 30},
+            {"at": "w4", "on": "noah", "size": "close", "az": 0},
+            {"at": "w6", "on": "wilson", "size": "close", "az": 15},
+            {"at": "w12", "on": "noah", "size": "close", "az": -15}])
 
 T = "This is how people disappear in horror movies."
 beat(T, "park",
