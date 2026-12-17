@@ -103,7 +103,7 @@ LOOKS["lab"] = dict(          # secret control room: dark, cyan screen glow, str
     # ambient was "#4a7fb8" at 0.8: everyone turned blue and Emma's purple hoodie read as blue (QC audit 1:05-1:32).
     # A paler ambient keeps the cyan mood from the screens while clothes keep their own colours.
     ambient=dict(color="#7d8cb4", strength=0.75), lights=1.0, night=True)
-LOOKS["night_plaza"] = dict(LOOKS["night"],   # night on pale paving (town square): the moon key is softer and
+LOOKS["night_plaza"] = dict(LOOKS["night"], night=True,   # night on pale paving (town square): the moon key is softer and
     exposure=-0.25,                              # bluer, or the near-white plaza glows like day (QC audit 1:33)
     sun=dict(energy=2.4, elev=50.0, az=35.0, color="#b9c6ff", angle=2.0),
     ambient=dict(color="#4a5296", strength=0.3))

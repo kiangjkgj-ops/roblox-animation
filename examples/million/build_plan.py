@@ -456,7 +456,7 @@ T = "NOAH?!"
 beat(T, "control_room",
      {"emma": [-3.5, 3.0, -30], "noah": [3.5, 4.6, 0], "wilson_suit": [0.0, -4.6, 0]},
      [{"who": "noah", "do": "lie", "x": 3.5, "y": 0.6, "z": 0.0, "yaw": 0, "at": 0, "face": "dizzy"},
-      {"who": "emma", "do": "pose", "pose": "hands_on_face", "face": "shock", "at": "w0"},
+      {"who": "emma", "do": "pose", "pose": "hands_on_head", "face": "shock", "at": "w0"},
       {"who": "wilson_suit", "do": "face", "face": "grin", "at": "w0+0.4"}]
      + talk("emma", T, "shock"),
      life=[0, 0],
@@ -474,8 +474,7 @@ beat(T, "town_square",
      look="night",
      sfx=[["bell", 0.0, 1.0], ["bell", 0.9, 0.9], ["sparkle", "w0+0.8", 0.5], ["sad", "w0+1.2", 0.5]],
      life=[3, 1],
-     shots=[{"at": 0, "on": {"x": 0, "y": -42}, "size": "wide", "height": "ground", "az": 0, "move": "push", "amount": 0.3},
-            {"at": "w0+0.7", "on": ["c_mia", "c_jax", "c_rosa"], "size": "wide", "az": 10}])
+     shots=[{"at": 0, "on": ["c_mia", "c_jax", "c_rosa"], "size": "wide", "az": 10, "move": "push", "amount": 0.3}])
 
 T = "MY LAMBO! I DIDN'T EVEN GET TO POST IT!"
 beat(T, "town_square",
