@@ -786,11 +786,15 @@ def build_beat(plan, i):
             S.effect(t, "sfx", name="boing", gain=0.6)
             S.effect(t + 0.1, "sparkle", pos=(px, py, 4.5), n=2, area=1.0)
             reactions.append((t, a))
-        elif verb == "hold":                         # {"item": any propinfo.HAND item, "until", "arm": "down"}
+        elif verb == "hold":                         # {"item": any propinfo.HAND item, "until", "arm": "down" | "ear" (phone call)}
             t_end = at(d["until"]) if "until" in d else dur
             item = d.get("item", "phone")
             hold_item(a, item, t, t_end)
-            if item == "phone" and d.get("arm") != "down":   # checking it: phone up in front of the chest, eyes on it
+            if item == "phone" and d.get("arm") == "ear":    # on a call: phone up at the side of the head
+                A.pose(a, t, {"rarm.swing": 125, "rarm.raise": -35, "head.tilt": -8}, face=d.get("face"))
+                if t_end < dur - 0.2:
+                    A.pose(a, t_end, {"rarm.swing": 0, "rarm.raise": 0, "head.tilt": 0})
+            elif item == "phone" and d.get("arm") != "down":   # checking it: phone up in front of the chest, eyes on it
                 A.pose(a, t, {"rarm.swing": 62, "rarm.raise": -10, "head.nod": 9}, face=d.get("face"))
                 if t_end < dur - 0.2:
                     A.pose(a, t_end, {"rarm.swing": 0, "rarm.raise": 0, "head.nod": 0})
