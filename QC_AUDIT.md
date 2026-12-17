@@ -49,3 +49,15 @@ and true peak, and music level under the voice. Intentional moments go in `<clip
 
 On the old render it reports the black and empty frames at 0:51.8, 1:12.1, 1:12.4 and 1:16.3 as errors, and the
 seven fast turns as warnings. These are the same bugs found by eye.
+
+## Final re-render (v2)
+
+- ElevenLabs voices (Eleven v4), 30 fps, 120.1 s, 1080x1920 (drawn at 540x960, enlarged with lanczos).
+- Automatic check: 0 errors, 1 warning (a background diner turns fast at 1:45). Captions: 0 touching a face.
+  Loudness -14.4 LUFS; music 24 dB under the voice. Only black frames: the planned cut to black in the last 0.7 s.
+- Fixed while rendering, found by looking at frames: no plain faces anywhere (new `smile` face, expressive extras);
+  phone held up in front of the chest; phone calls held to the ear (`"arm": "ear"`); jumps keep the shocked face;
+  night town square now dark; camera never passes through people (0.1 s sweep + lens guard); Noah no longer turns
+  his back at "At least I can walk"; the dollar lands in shot; midnight opening shows the crowd and clock tower.
+- Not checked: the sound by ear (Claude can't hear). A true 1080 render needs a PC with a graphics card:
+  `python make_video.py final million`.
