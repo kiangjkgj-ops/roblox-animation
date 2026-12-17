@@ -297,7 +297,8 @@ the translation runs within about 15 % of the original length.
 
 - `selfie` puts a phone in the right hand around the snap. `photo` does the same with a camera. Use
   `{"do": "hold", "item": "phone"|"camera", "at", "until"}` to keep one in hand for a whole beat. A held phone comes
-  up in front of the chest with the head tipped to look at it (`"arm": "down"` keeps it at the side).
+  up in front of the chest with the head tipped to look at it (`"arm": "down"` keeps it at the side; `"arm": "ear"`
+  holds it to the ear for a phone call: film that from the phone side, about az -35, or the head hides it).
   These come from the bake's `held` field and are built in blender_render.
 - Belly: `sink` also sets a girth (sink depth / 2.6, so full at 2.6 studs), and the renderer widens a copy of the
   torso (same shirt texture) to match. It slims back down as the character rises. Limbs and head are untouched.
