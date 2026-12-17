@@ -53,6 +53,7 @@ PROPS = {
     "cereal_bowl":  dict(size=(1.6, 1.6, 0.7)),
     "wedding_arch": dict(size=(8.0, 1.0, 7.8)),
     "rocking_chair": dict(size=(2.2, 2.8, 4.0)),
+    "slat_bench":   dict(size=(4.8, 2.2, 3.0)),
     "shelf_photo":  dict(size=(3.0, 0.9, 1.4)),
     "sandbox":      dict(size=(9.0, 8.4, 0.9)),
     "slide":        dict(size=(3.0, 11.0, 6.4)),

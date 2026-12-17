@@ -833,6 +833,9 @@ def build_beat(plan, i):
             else:
                 st_ = propinfo.seat(b.get("set", "baseplate"), on, S.props)
             st_["box"] = False
+            for k in ("splay", "arms_raise", "yaw", "x", "y", "h"):   # optional posture / seat override: {"splay": 10, "arms_raise": 6, "yaw": 180}
+                if k in d:
+                    st_[k] = d[k]
             done = SI.sit(a, t, seat=st_, scene=S, face=d.get("face"))
             if on.startswith("swing"):
                 done = U.hold_ropes(a, done)

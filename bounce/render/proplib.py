@@ -413,6 +413,21 @@ def rocking_chair(k):
     k.box((1.7, 1.5, 0.2), (0, 0.05, 1.75), "#dc2626", rough=0.9, bevel=0.08)           # cushion
 
 
+def slat_bench(k):
+    """Park bench, seat top 1.45 (propinfo SEATS park height), faces +y: wooden slats, backrest, dark iron ends."""
+    wood, iron = "#8a5a3c", "#1f2937"
+    for i, y in enumerate((0.55, 0.0, -0.55)):                                         # seat slats
+        k.box((4.6, 0.46, 0.18), (0, y, 1.36), wood, rough=0.8, bevel=0.04)
+    for z in (2.05, 2.6):                                                               # backrest slats
+        k.box((4.6, 0.16, 0.42), (0, -0.95, z), wood, rot=(-10, 0, 0), rough=0.8, bevel=0.04)
+    for x in (-2.05, 2.05):                                                             # iron ends
+        k.box((0.22, 1.6, 0.2), (x, 0.0, 1.2), iron, bevel=0.04)
+        for y in (0.65, -0.65):
+            k.box((0.22, 0.22, 1.25), (x, y, 0.62), iron, bevel=0.04)
+        k.box((0.22, 0.2, 2.0), (x, -0.95, 2.0), iron, rot=(-10, 0, 0), bevel=0.04)
+        k.box((0.22, 1.3, 0.18), (x, -0.1, 1.9), iron, bevel=0.04)                     # armrest
+
+
 def shelf_photo(k):
     k.box((3.0, 0.9, 0.18), (0, 0, 0), "#a16207", bevel=0.04)
     k.box((1.0, 0.12, 1.2), (-0.6, 0.0, 0.7), "#78350f", rot=(-8, 0, 0), bevel=0.04)    # frame
@@ -714,7 +729,7 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
+    "slat_bench statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
 
 
 def build(name, parent=None):

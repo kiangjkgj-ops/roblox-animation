@@ -358,6 +358,8 @@ def sit(a, t, seat=None, scene=None, face=None):
                                 color=seat.get("color", P["box_color"])))
     hopping = h + 1.5 >= 2.8
     floor_sit = h < 0.05
+    splay = float(seat.get("splay", P["leg_splay"]))         # bench: knees closer together
+    arms_r = float(seat.get("arms_raise", P["sit_arms_raise"]))  # bench: hands rest near the lap
     ap, sp, lp, ip = P["antic_pitch"], P["sit_pitch"], P["land_pitch"], P["impact_pitch"]
     st = P["leg_stagger_fr"] * F
     dd = (P["hop_fr"] if hopping else P["drop_fr"]) * F
@@ -370,8 +372,8 @@ def sit(a, t, seat=None, scene=None, face=None):
     # 2. drop
     a.move(ta, dd, {"root.x": sx, "root.y": sy}, ease="in" if hopping else "out")
     a.move(ta, tl - ta, {"torso.pitch": lp, "arms.swing": P["sit_arms_swing"] + 10, "head.tilt": 0,
-                         "torso.roll": -P["drop_roll"], "arms.raise": P["sit_arms_raise"] + 8,
-                         "legs.twist": -P["leg_splay"], "legs.raise": 0,
+                         "torso.roll": -P["drop_roll"], "arms.raise": arms_r + 8,
+                         "legs.twist": -splay, "legs.raise": 0,
                          "legs.swing": 90 + sp}, ease="smooth")
     a.move(ta, dd, {"root.z": h}, ease="in")      # rest target (ground mode: lowest point on the seat)
     a.move(tl, 2.5 * F, {"torso.roll": 0}, ease="smooth")
@@ -387,9 +389,9 @@ def sit(a, t, seat=None, scene=None, face=None):
     a.move(tl - 1.5 * F, 1.5 * F, {"head.nod": P["head_whip"]}, ease="in")
     a.move(tl + F - lag, P["rebound_fr"] * F, {"head.nod": P["head_rest"] - P["head_over"]}, ease="smooth")
     a.move(tl + F - lag + P["rebound_fr"] * F, 2 * F, {"head.nod": P["head_rest"]}, ease="smooth")
-    a.move(tl, F, {"arms.raise": P["sit_arms_raise"] + P["arms_fling"], "arms.swing": P["sit_arms_swing"]},
+    a.move(tl, F, {"arms.raise": arms_r + P["arms_fling"], "arms.swing": P["sit_arms_swing"]},
            ease="out")
-    a.move(tl + F, 3 * F, {"arms.raise": P["sit_arms_raise"]}, ease="smooth")
+    a.move(tl + F, 3 * F, {"arms.raise": arms_r}, ease="smooth")
     te = tl + 9 * F
 
     # legs in world angles: plumb during the lean, slide out (ease-in) one after the other, then flat

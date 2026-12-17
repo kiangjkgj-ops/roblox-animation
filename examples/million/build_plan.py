@@ -184,10 +184,10 @@ beat(T, "school_front",
 # ===================================================== SCENE 3: THE STRANGER (park)
 T = "Excuse me, young man. Do you have anything to eat?"
 beat(T, "park",
-     {"wilson": [-6, -4.6, 0], "noah": [-20, -1.0, -90], "c_mom": [-26, -9.0, -90], "c_dex": [-31, -10.5, -90]},
-     [{"who": "wilson", "do": "sit", "on": "bench2", "at": 0},
-      {"who": "noah", "do": "walk", "to": [-10.6, -2.4], "at": 0},
-      {"who": "noah", "do": "turn", "yaw": -35, "at": "w4"},
+     {"wilson": [-4.5, -0.9, 0], "noah": [-20, 1.4, -90], "c_mom": [-26, -9.0, -90], "c_dex": [-31, -10.5, -90]},
+     [{"who": "wilson", "do": "sit", "on": "bench2", "x": -4.5, "y": -0.9, "yaw": 0, "splay": 8, "arms_raise": 5, "at": -0.7},
+      {"who": "noah", "do": "walk", "to": [-8.6, 1.4], "at": 0},
+      {"who": "noah", "do": "turn", "yaw": -65, "at": "w4"},
       {"who": "wilson", "do": "face", "face": "sad", "at": 0},
       {"who": "c_mom", "do": "hold", "item": "shopping_bags", "at": 0},
       {"who": "c_dex", "do": "eat", "item": "cookie", "at": "w9"},
@@ -198,38 +198,41 @@ beat(T, "park",
       {"who": "noah", "do": "hold", "item": "backpack", "at": "w9+1.3", "arm": "down"},
       {"who": "noah", "do": "face", "face": "worried", "at": "w9+1.5"}]
      + talk("wilson", T, "sad"),
+     props=[{"prop": "slat_bench", "pos": [-4.5, -1.0, 0], "yaw": 0}],
      life=[2, 1],
      shots=[{"at": 0, "on": "wilson", "size": "medium", "az": 10},
-            {"at": "w4", "on": "noah", "size": "medium", "az": 20},
+            {"at": "w4", "on": "noah", "size": "medium", "az": 40},
             {"at": "w9+0.1", "on": "c_mom", "size": "wide", "az": -40, "follow": True},
-            {"at": "w9+1.3", "on": "noah", "size": "close", "az": -20}])
+            {"at": "w9+1.3", "on": "noah", "size": "close", "az": 20}])
 
 T = "Here. I wasn't that hungry anyway."
 beat(T, "park",
-     {"wilson": [-6, -4.6, 0], "noah": [-10.6, -2.4, -35]},
-     [{"who": "wilson", "do": "sit", "on": "bench2", "at": 0},
+     {"wilson": [-4.5, -0.9, 0], "noah": [-8.6, 1.4, -65]},
+     [{"who": "wilson", "do": "sit", "on": "bench2", "x": -4.5, "y": -0.9, "yaw": 0, "splay": 8, "arms_raise": 5, "at": -0.7},
       {"who": "noah", "do": "give", "to": "wilson", "item": "sandwich", "at": "w0"},
       {"who": "noah", "do": "face", "face": "smile", "at": "w1"},
-      {"who": "noah", "do": "turn", "yaw": -35, "at": "w1+0.2"},
+      {"who": "noah", "do": "turn", "yaw": -65, "at": "w1+0.2"},
       {"who": "noah", "do": "pose", "pose": "headscrub", "face": "blushing", "at": "w5+0.55"},
       {"who": "wilson", "do": "face", "face": "smile", "at": "w2"}]
      + talk("noah", T, "smile", 1),
      sfx=[["stomach_growl", "w5+0.45", 1.0]],
+     props=[{"prop": "slat_bench", "pos": [-4.5, -1.0, 0], "yaw": 0}],
      life=[2, 1],
      shots=[{"at": 0, "on": "noah", "size": "medium", "az": 0},
             {"at": "w5+0.4", "on": "noah", "size": "medium", "az": 0, "punch": "w5+0.5"}])
 
 T = "Interesting. The poorest person in town is the only one willing to share."
 beat(T, "park",
-     {"wilson": [-6, -4.6, 0], "noah": [-10.6, -2.4, -35]},
-     [{"who": "wilson", "do": "sit", "on": "bench2", "at": 0},
+     {"wilson": [-4.5, -0.9, 0], "noah": [-8.6, 1.4, -65]},
+     [{"who": "wilson", "do": "sit", "on": "bench2", "x": -4.5, "y": -0.9, "yaw": 0, "splay": 8, "arms_raise": 5, "at": -0.7},
       {"who": "wilson", "do": "hold", "item": "sandwich", "at": 0},
       {"who": "noah", "do": "face", "face": "blushing", "at": 0},
       {"who": "noah", "do": "face", "face": "smile", "at": "w8"}]
      + talk("wilson", T, "smile"),
+     props=[{"prop": "slat_bench", "pos": [-4.5, -1.0, 0], "yaw": 0}],
      life=[2, 1],
      shots=[{"at": 0, "on": "wilson", "size": "close", "az": 10},
-            {"at": "w5", "on": ["noah", "wilson"], "size": "medium", "az": 0, "world_az": True},
+            {"at": "w5", "on": ["noah", "wilson"], "size": "medium", "az": -25, "world_az": True},
             {"at": "w9", "on": "wilson", "size": "close", "az": 30}])
 
 # ===================================================== SCENE 4: THE MYSTERIOUS KEY (park)
@@ -239,6 +242,7 @@ beat(T, "park",
      [{"who": "wilson", "do": "give", "to": "noah", "item": "golden_key", "at": "w0"},
       {"who": "noah", "do": "hold", "item": "golden_key", "at": "w2"},
       {"who": "noah", "do": "face", "face": "shock", "at": "w2"},
+      {"who": "noah", "do": "pose", "pose": {"rarm.swing": 62, "rarm.raise": -6}, "at": "w2+0.05"},
       {"who": "noah", "do": "turn", "yaw": 30, "at": "w1+0.3"},
       {"who": "wilson", "do": "turn", "yaw": -30, "at": "w1+0.3"},
       {"who": "wilson", "do": "point", "xy": [-3, 12], "face": "sus", "at": "w4"},
@@ -256,7 +260,7 @@ T = "This is how people disappear in horror movies."
 beat(T, "park",
      {"wilson": [-7.0, -2.0, -30], "noah": [-2.0, -1.6, 30]},
      [{"who": "noah", "do": "hold", "item": "golden_key", "at": 0},
-      {"who": "noah", "do": "pose", "pose": "think", "face": "worried", "at": "w1"}]
+      {"who": "noah", "do": "pose", "pose": {"larm.swing": 118, "larm.twist": -42, "head.tilt": -12, "head.turn": -8}, "face": "worried", "at": "w1"}]
      + talk("noah", T, "worried"),
      life=[0, 1],
      shots=[{"at": 0, "on": "noah", "size": "close", "az": -15},
@@ -428,7 +432,7 @@ beat(T, "control_room",
             {"at": "w4", "on": ["noah", "emma"], "size": "medium", "az": 0, "world_az": True},
             {"at": "w8", "on": "prop:bigmon", "size": "medium", "az": 0} if False else
             {"at": "w8", "on": {"x": 9, "y": -6}, "size": "medium", "height": "chest", "az": -10, "move": "push", "amount": 0.25},
-            {"at": "w11", "on": "wilson_suit", "size": "close", "az": 20},
+            {"at": "w11", "on": "wilson_suit", "size": "close", "az": 50},
             {"at": "w16", "on": "noah", "size": "close", "az": 30},
             {"at": "w20", "on": "emma", "size": "close", "az": 30},
             {"at": "w24", "on": "wilson_suit", "size": "close", "az": 15}])
@@ -486,15 +490,15 @@ beat(T, "town_square",
       {"who": "tyler", "do": "face", "face": "sob", "at": "w8+0.3"},
       {"who": "c_ben", "do": "pose", "pose": "facepalm", "face": "sad", "at": "w3"}]
      + talk("tyler", T, "cry"),
-     props=[{"prop": "tow_truck", "name": "tow truck", "pos": [18, -5.0, 0], "yaw": -90,
-             "path": [[0, -6, -5.0, -90], ["w8+1.2", 40, -5.0, -90]]},
-            {"prop": "sports_car", "name": "lambo", "pos": [6, -5.0, 0], "yaw": -90,
-             "path": [[0, -16.5, -5.0, -90, 0.6, -8], ["w8+1.2", 29.5, -5.0, -90, 0.6, -8]]}],
+     props=[{"prop": "tow_truck", "name": "tow truck", "pos": [18, -9.0, 0], "yaw": -90,
+             "path": [[0, -6, -9.0, -90], ["w4", 40, -9.0, -90]]},
+            {"prop": "sports_car", "name": "lambo", "pos": [6, -9.0, 0], "yaw": -90,
+             "path": [[0, -16.5, -9.0, -90, 0.6, -8], ["w4", 29.5, -9.0, -90, 0.6, -8]]}],
      signs=[{"text": "$0.00", "over": "tyler", "show": "w8+0.4", "color": "#f87171", "sfx": "ui_error"}],
      look="night",
      sfx=[["truck_beep", 0.0, 0.5]],
      life=[2, 1],
-     shots=[{"at": 0, "on": "prop:lambo", "size": "wide", "az": 20, "move": "hold"},
+     shots=[{"at": 0, "on": {"x": -10, "y": -9}, "size": "wide", "az": 0, "world_az": True, "move": "hold"},
             {"at": "w2", "on": "tyler", "size": "medium", "az": -20, "follow": True},
             {"at": "w5", "on": "tyler", "size": "close", "az": 15},
             {"at": "w8+0.3", "on": "tyler", "size": "close", "az": -10, "punch": "w8+0.4"}])
@@ -589,23 +593,23 @@ beat(T, "restaurant",
 T = "Did you find the right person?"
 beat(T, "town_square",
      {"wilson_suit": [-6, 4, 30]},
-     [{"who": "wilson_suit", "do": "hold", "item": "phone", "at": 0},
+     [{"who": "wilson_suit", "do": "hold", "item": "phone", "arm": "ear", "at": 0},
       {"who": "wilson_suit", "do": "face", "face": "sus", "at": 0}],
      sfx=[["phone_ring", 0.0, 0.6]],
      life=[3, 1],
      shots=[{"at": 0, "on": "wilson_suit", "size": "wide", "az": 25},
-            {"at": "w3", "on": "wilson_suit", "size": "close", "az": -15, "move": "push", "amount": 0.35}])
+            {"at": "w3", "on": "wilson_suit", "size": "close", "az": -35, "move": "push", "amount": 0.35}])
 
 T = "Yes. He's ready for phase two."
 beat(T, "town_square",
      {"wilson_suit": [-6, 4, 30]},
-     [{"who": "wilson_suit", "do": "hold", "item": "phone", "at": 0},
+     [{"who": "wilson_suit", "do": "hold", "item": "phone", "arm": "ear", "at": 0},
       {"who": "wilson_suit", "do": "face", "face": "evil", "at": "w5+0.2"}]
      + talk("wilson_suit", T, "smug"),
      sfx=[["mystery_sting", "w5+0.2", 0.7]],
      life=[3, 1],
-     shots=[{"at": 0, "on": "wilson_suit", "size": "close", "az": 15},
-            {"at": "w5+0.1", "on": "wilson_suit", "size": "xclose", "az": 0, "move": "push", "amount": 0.5}])
+     shots=[{"at": 0, "on": "wilson_suit", "size": "close", "az": -30},
+            {"at": "w5+0.1", "on": "wilson_suit", "size": "xclose", "az": -25, "move": "push", "amount": 0.5}])
 
 T = "Oh, come on."
 beat(T, "restaurant",
