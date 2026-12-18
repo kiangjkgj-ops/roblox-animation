@@ -432,7 +432,7 @@ beat(T, "control_room",
             {"at": "w4", "on": ["noah", "emma"], "size": "medium", "az": 0, "world_az": True},
             {"at": "w8", "on": "prop:bigmon", "size": "medium", "az": 0} if False else
             {"at": "w8", "on": {"x": 9, "y": -6}, "size": "medium", "height": "chest", "az": -10, "move": "push", "amount": 0.25},
-            {"at": "w11", "on": "wilson_suit", "size": "close", "az": 50},
+            {"at": "w14+0.25", "on": "wilson_suit", "size": "close", "height": "high", "az": 60, "world_az": True},
             {"at": "w16", "on": "noah", "size": "close", "az": 30},
             {"at": "w20", "on": "emma", "size": "close", "az": 30},
             {"at": "w24", "on": "wilson_suit", "size": "close", "az": 15}])
