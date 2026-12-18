@@ -1164,9 +1164,6 @@ def update_movers(t, cam_pos, target):
 
 
 def occluder_blocks(g, cam_pos, target):
-    lo, hi = g["lo"], g["hi"]
-    if lo[0] - 0.3 <= target[0] <= hi[0] + 0.3 and lo[1] - 0.3 <= target[1] <= hi[1] + 0.3:
-        return False                              # the subject sits on / stands at this prop (park bench): keep it
     d = [target[i] - cam_pos[i] for i in range(3)]
     n = max(1e-6, sum(v * v for v in d) ** 0.5)
     end = [target[i] - d[i] / n * 1.2 for i in range(3)]
