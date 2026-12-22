@@ -251,7 +251,7 @@ beat(T, "park",
      sfx=[["sparkle", "w1", 0.6]],
      life=[0, 1],
      look={"bloom": 0.6},
-     shots=[{"at": 0, "on": "wilson", "size": "medium", "az": -35},
+     shots=[{"at": 0, "on": "wilson", "size": "close", "az": -50, "world_az": True},
             {"at": "w4", "on": "noah", "size": "close", "az": 0},
             {"at": "w6", "on": "wilson", "size": "close", "az": 10},
             {"at": "w12", "on": "noah", "size": "close", "az": -15}])
@@ -353,7 +353,7 @@ beat(T, "old_house_inside",
      life=[0, 0],
      shots=[{"at": 0, "on": "emma", "size": "medium", "az": -20},
             {"at": "w2", "on": "noah", "size": "close", "az": 10},
-            {"at": "w3+0.3", "on": "noah", "size": "wide", "az": -60, "world_az": True, "follow": True},
+            {"at": "w3+0.3", "on": "noah", "size": "medium", "height": "high", "az": -100, "world_az": True, "follow": True},
             {"at": "w3+1.5", "on": {"x": 5.9, "y": -9.6}, "size": "medium", "az": 0, "world_az": True, "move": "push", "amount": 0.35}])
 
 # ===================================================== SCENE 6: THE SECRET ROOM
@@ -428,7 +428,7 @@ beat(T, "control_room",
       {"who": "emma", "do": "face", "face": "sad", "at": "w20"}]
      + talk("wilson_suit", T, "smile"),
      life=[0, 0],
-     shots=[{"at": 0, "on": "wilson_suit", "size": "medium", "az": 20},
+     shots=[{"at": 0, "on": "wilson_suit", "size": "close", "height": "high", "az": 60, "world_az": True},
             {"at": "w4", "on": ["noah", "emma"], "size": "medium", "az": 0, "world_az": True},
             {"at": "w8", "on": "prop:bigmon", "size": "medium", "az": 0} if False else
             {"at": "w8", "on": {"x": 9, "y": -6}, "size": "medium", "height": "chest", "az": -10, "move": "push", "amount": 0.25},
@@ -569,7 +569,7 @@ beat(T, "restaurant",
      life=[0, 1],
      shots=[{"at": 0, "on": "tyler", "size": "wide", "az": 0, "follow": True},
             {"at": "w2", "on": ["noah", "emma"], "size": "medium", "az": 160} if False else
-            {"at": "w2", "on": "noah", "size": "xclose", "az": 55},
+            {"at": "w2", "on": "noah", "size": "close", "az": -45},
             {"at": "w4", "on": "tyler", "size": "medium", "az": 10, "follow": True}])
 
 T = "Everyone deserves to eat."
