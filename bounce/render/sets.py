@@ -121,7 +121,7 @@ LOOKS["xm_war"] = dict(LOOKS["xm_night"], exposure=0.15, dof=((18.0, 0.0), (10.0
     haze=dict(color="#3a2c72", start=90.0, scale=330.0, max=0.75),
     sky=[(0.0, "#c2563f"), (0.05, "#7c3a7a"), (0.18, "#33307c"), (0.45, "#121a4c"), (1.0, "#070b26")],
     clouds=[(0.5, "#3a2560"), (0.75, "#8a4a78")])
-LOOKS["xm_storm"] = dict(LOOKS["xm_night"], exposure=0.1, sat=0.95, haze=dict(color="#62709f", start=8.0, scale=46.0, max=0.9),
+LOOKS["xm_storm"] = dict(LOOKS["xm_night"], exposure=0.1, sat=0.95, haze=dict(color="#62709f", start=12.0, scale=62.0, max=0.9),
     sun=dict(energy=1.0, elev=55.0, az=-150.0, color="#b9c8f0", angle=8.0), ambient=dict(color="#7484bc", strength=0.62),
     sky=[(0.0, "#62709f"), (0.3, "#46547f"), (1.0, "#2a345c")], clouds=[(0.5, "#4a577f"), (0.75, "#6c7aa8")])
 LOOKS["xm_evening"] = dict(LOOKS["xm_night"], exposure=0.15, haze=dict(color="#9a5a80", start=40.0, scale=170.0, max=0.65),

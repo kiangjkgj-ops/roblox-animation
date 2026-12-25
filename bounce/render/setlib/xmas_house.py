@@ -18,8 +18,8 @@ def build(rng, lk):
     dark, sn = X.m("hw_dark", "#33241f", .9), X.m("hw_snow", "#eef0ff", .6)
     F = Batch("h_floor")
     for k in range(26):
-        F.box((-WX + .5 + k, 0, -.08), (.94, 2 * WY + 2, .3), r.choice(wood))
-    F.box((0, 0, -.3), (2 * WX + 2, 2 * WY + 2, .2), dark)
+        F.box((-WX + .5 + k, 5, -.08), (.94, 2 * WY + 12, .3), r.choice(wood))
+    F.box((0, 5, -.3), (2 * WX + 2, 2 * WY + 12, .2), dark)
     F.build()
 
     def planks(B, axis, at, skip=None):

@@ -667,6 +667,11 @@ def _apply_frame(scn, *_):
 
 bsets.build_effects(data)
 bsets.precompute_shot_hides(frames, data["fps"])
+if data.get("film"):                # a kneeling body dips its root below the floor: that is no hole
+    for _r, _objs in HOLES.values():
+        for _o in _objs:
+            _o.hide_render = True
+    HOLES.clear()
 HOLE_Z = {}                         # (actor, frame) -> floor height under that actor's hole
 for _fi, _fr in enumerate(frames):
     for _n in HOLES:

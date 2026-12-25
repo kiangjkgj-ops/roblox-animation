@@ -87,6 +87,61 @@ class Quads:
         self.me.update()
 
 
+class Shade:
+    """Soft ground shadows: one dark multiply quad per body (long, along the sun) plus a contact patch. EEVEE's real shadow
+    maps cost half of every frame on a computer without a graphics card and add grain; these are free and steady."""
+    def __init__(self, S, n, look):
+        sun = next((o for o in bpy.data.objects if o.type == "LIGHT" and o.data.type == "SUN" and o.data.energy > 0), None)
+        self.dir, self.len = None, 0
+        if sun:
+            bpy.context.view_layer.update()
+            d = -(sun.matrix_world.to_3x3() @ Vector((0, 0, 1)))
+            h = math.hypot(d.x, d.y)
+            if h > 1e-3:
+                self.dir, self.len = (d.x / h, d.y / h), min(7.5, 5.0 * h / max(.05, -d.z))
+        self.n = n
+        me = bpy.data.meshes.new("shade")
+        me.from_pydata([(0, 0, 0)] * (8 * n), [], [(4 * i, 4 * i + 1, 4 * i + 2, 4 * i + 3) for i in range(2 * n)])
+        uv = me.uv_layers.new(name="UVMap")
+        a = np.array([0, 0, 1, 0, 1, 1, 0, 1], np.float32)
+        uv.data.foreach_set("uv", np.tile(np.concatenate([a, a + np.tile([2, 0], 4).astype(np.float32)]), n))
+        mt = bpy.data.materials.new("shade"); mt.use_nodes = True; mt["no_haze"] = True
+        nt = mt.node_tree; nt.nodes.clear(); N, L = nt.nodes.new, nt.links.new
+        u = N("ShaderNodeUVMap"); sp = N("ShaderNodeSeparateXYZ"); L(u.outputs[0], sp.inputs[0])
+
+        def m(op, *v, clamp=True):
+            q = N("ShaderNodeMath"); q.operation = op; q.use_clamp = clamp
+            for i, x in enumerate(v):
+                if isinstance(x, (int, float)): q.inputs[i].default_value = x
+                else: L(x, q.inputs[i])
+            return q.outputs[0]
+        patch = m("GREATER_THAN", sp.outputs[0], 1.5)
+        x = m("SUBTRACT", sp.outputs[0], m("MULTIPLY", patch, 2.0, clamp=False), clamp=False)
+        y = sp.outputs[1]
+        ex = m("MULTIPLY", m("MULTIPLY", x, m("SUBTRACT", 1.0, x, clamp=False), clamp=False), 7.0)          # soft sides
+        long_ = m("MULTIPLY", m("MULTIPLY", ex, m("MULTIPLY", y, 9.0)), m("SUBTRACT", 1.0, m("POWER", y, 1.7)))
+        ey = m("MULTIPLY", m("MULTIPLY", y, m("SUBTRACT", 1.0, y, clamp=False), clamp=False), 7.0)
+        pt = m("POWER", m("MULTIPLY", m("MULTIPLY", x, m("SUBTRACT", 1.0, x, clamp=False), clamp=False), m("MULTIPLY", ey, 4.6, clamp=False)), 1.4)
+        a = m("ADD", m("MULTIPLY", long_, m("SUBTRACT", 1.0, patch)), m("MULTIPLY", pt, patch))
+        mx = N("ShaderNodeMix"); mx.data_type = "RGBA"; L(m("MULTIPLY", a, .62), mx.inputs[0]); mx.inputs[6].default_value = (1, 1, 1, 1); mx.inputs[7].default_value = (.13, .12, .34, 1)
+        tr = N("ShaderNodeBsdfTransparent"); L(mx.outputs[2], tr.inputs[0]); out = N("ShaderNodeOutputMaterial"); L(tr.outputs[0], out.inputs[0])
+        mt.surface_render_method = "BLENDED"
+        me.materials.append(mt)
+        self.me, self.ob = me, _obj("shade", me)
+
+    def set(self, items):
+        """items: [(x, y, floor z, scale, yaw)]"""
+        V = np.zeros((self.n * 8, 3), np.float32); V[:, 2] = -5
+        for k, (x, y, z, s, yaw) in enumerate(items[:self.n]):
+            z += .075 + .0004 * (k % 40)
+            if self.dir:
+                dx, dy = self.dir; w = 1.9 * s; L_ = self.len * s
+                V[8 * k:8 * k + 4] = [(x + dy * w, y - dx * w, z), (x - dy * w, y + dx * w, z), (x - dy * w + dx * L_, y + dx * w + dy * L_, z), (x + dy * w + dx * L_, y - dx * w + dy * L_, z)]
+            c, q = math.cos(yaw), math.sin(yaw)
+            V[8 * k + 4:8 * k + 8] = [(x + (a * c - b * q) * s, y + (a * q + b * c) * s, z + .015) for a, b in ((-2.5, -1.6), (2.5, -1.6), (2.5, 1.6), (-2.5, 1.6))]
+        self.me.vertices.foreach_set("co", V.ravel()); self.me.update()
+
+
 # ------------------------------------------------------------------ carried objects
 
 def model(kind, S):
@@ -204,6 +259,10 @@ def setup(ctx):
             r.rotation_mode = "XYZ"
             r.rotation_euler = tuple(math.radians(a) for a in it.get("rot", (0, 0, 0)))
         G["items"].append((r, [o for o in r.children_recursive], it))
+    ctx["scene"].eevee.use_shadows = os.environ.get("XM_SHADOWS") == "1"
+    G["shade"] = Shade(S, len(ctx["rigs"]) + sum(len(c["at"]) for c in film.get("crowd") or []), ctx["look"])
+    if os.environ.get("XM_EXEC"):                            # speed experiments (tools only)
+        exec(os.environ["XM_EXEC"], dict(bpy=bpy, ee=bpy.context.scene.eevee, sc=bpy.context.scene, G=G))
     if film.get("wall_fall"):
         import xmas_kit as X
         G["wall"] = [(obs, cx, cy, [tuple(o.location) for o in obs]) for obs, cx, cy in X.WALL_SEGS]
@@ -318,7 +377,7 @@ def _crowd_setup(ctx):
             col = rig["collection"]
             ctx["scene"].collection.children.unlink(col)
             head = rig["parts"]["Head"]
-            img = ctx["face_image"](c.get("face", "smile"), rig["data"].get("eyes"))
+            img = ctx["face_image"](c.get("face", "smile") if rig["data"].get("eyes") else "film/" + c.get("face", "smile"), rig["data"].get("eyes"))
             if img:
                 for sl in head.material_slots:
                     for n in sl.material.node_tree.nodes:
@@ -389,7 +448,7 @@ def _crowd_frame(t, T):
 # ------------------------------------------------------------------ every frame
 
 def frame(ctx, i, fr):
-    t = i / ctx["fps"]
+    t = fr["t"]
     T = G["base"] + t
     film, cam = ctx["film"], fr["cam"]
     pos, tgt = np.array(cam["pos"]), np.array(cam["target"])
@@ -481,6 +540,14 @@ def frame(ctx, i, fr):
                 r.scale = (v[6],) * 3
     if G["crowd"]:
         _crowd_frame(t, T)
+    sh = []
+    for n, st in fr["actors"].items():
+        if st.get("vis", True):
+            sh.append((st["loc"][0], st["loc"][1], (film.get("floor") or {}).get(n, 0.0), (film.get("scale") or {}).get(n, 1.0), st["yaw"]))
+    for c in G["crowd"]:
+        for e, *_q in c["inst"]:
+            sh.append((e.location.x, e.location.y, 0.0, e.scale.x, e.rotation_euler.z))
+    G["shade"].set(sh)
     w = film.get("wall_fall")
     if w:
         for obs, cx, cy, home in G["wall"]:
