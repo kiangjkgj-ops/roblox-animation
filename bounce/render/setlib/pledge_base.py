@@ -20,3 +20,4 @@ def build(rng, lk):
     B.build()
     for x, y in ((-10.4, "1988"), (-7.4, "1996"), (7.4, "2009"), (10.4, "2025")): P.txt("LAST", (x + .55, -9.72, 7.2), .42, "#ffe6a0", .5, ex=.02); P.txt(y, (x + .55, -9.72, 6.75), .36, "#ffe6a0", .5, ex=.02)
     S.point((0, -7.8, 8.6), "#ffb04a", 420, 1.0); S.point((0, .8, 10.2), "#ffd9a8", 1050, .7); S.point((-10, -3, 7), "#ff7a5a", 300, 1.2); S.point((10, -3, 7), "#5a8aff", 330, 1.2); S.point((0, 7.5, 8.5), "#ffcf9a", 420, 1.2)
+    for sx, a, b in ((-1, "BROTHERHOOD", "SINCE 1987"), (1, "MAYBE", "NEXT YEAR")): P.txt(a, (sx * 8.4, 9.46, 5.7), .55, "#ffd34d", yaw=180, emit=.4, ex=.02); P.txt(b, (sx * 8.4, 9.46, 4.8), .55, "#fff3d8", yaw=180, emit=.4, ex=.02)
