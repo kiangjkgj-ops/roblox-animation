@@ -202,8 +202,9 @@ def stride(a, t0, t1, v, amp=38, arms=30, lean=8, arm_mask="lr", hold=None):
         e = min(1, max(0, (t - t0 + .1) / .15)) * min(1, max(0, (t1 + .15 - t) / .2))
         ph = w * (t - t0)
         tri = 2 / math.pi * math.asin(math.sin(ph)) if amp < 34 else .65 * math.sin(ph) + .35 * 2 / math.pi * math.asin(math.sin(ph))
+        th = math.radians(abs(amp * tri * e)); gz = 2 * math.cos(th) + .5 * math.sin(th) - 2      # hips drop with the split: the lowest foot corner stays on the snow
         o = {"lleg.swing": amp * tri * e, "rleg.swing": -amp * tri * e, "torso.pitch": lean * e, "head.nod": -lean * .6 * e,
-             "root.z": (.32 if lean > 5 else .06) * abs(math.cos(ph)) * e * (1 if amp > 34 else .5), "torso.twist": 3 * tri * e}
+             "root.z": gz + (.05 if amp > 34 else .02) * abs(math.cos(ph)) * e, "torso.twist": 3 * tri * e}
         if "l" in arm_mask: o["larm.swing"] = -arms * tri * e
         if "r" in arm_mask: o["rarm.swing"] = arms * tri * e
         return o

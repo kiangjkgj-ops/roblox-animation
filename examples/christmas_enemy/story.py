@@ -585,7 +585,7 @@ def _(F):
     shot(S, 0, m, ((-3.6, 14.2, 3.4), (0, 2, 4.0), 44), ((-2.8, 12.6, 3.4), (-.3, 2, 3.8), 44), fit=(N, L))
     hit = m + .60
     shot(S, m, D, ((-1.4, 8.4, 1.6), (gx, gy, 2.0), 38), ((-1.7, 7.4, 1.7), (gx - .1, gy + .1, .2), 38), ease="out", roll=(-3, 3))
-    F.f["puffs"].append(dict(t=hit, pos=[gx, gy, .1], n=16, size=.30, spread=.9, life=.9, rise=.5, color="#ffffff"))
+    F.f["puffs"].append(dict(t=hit, pos=[gx, gy, .1], n=26, size=.11, spread=.75, life=.7, rise=.35, color="#ffffff"))
     F.f["bursts"].append(dict(t=hit, pos=[gx, gy, .25], n=16, color="#bfe4ff", speed=2.6, life=.8, size=.05, grav=1.0))
     F.light((1, 9, 6), "#ffe6cc", 800, 1.2)
     F.sfx(slip, "ding", .35); F.sfx(hit, "sparkle", .4)
