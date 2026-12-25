@@ -50,5 +50,5 @@ g = 0.0                                                    # one fixed gain for 
 LIM = lambda g: C + ",volume=%.2fdB,alimiter=limit=.84:level=0:attack=4:release=80" % g
 for _ in range(3): g += -14.2 - lufs(LIM(g))
 subprocess.run(IN + ["-af", LIM(g), "-ar", str(SR), "-c:a", "pcm_s16le", "audio/final_audio.wav"], input=raw, check=True, capture_output=True)
-st = dict(seconds=round(n / SR, 2), voice_rms_db=round(vr, 1), bed_rms_db=round(rms(mu), 1), sfx_events=len(ev), sfx_rms_db=round(rms(fx[np.abs(fx) > 1e-4]), 1) if fx.any() else -99, amb_rms_db=-99, music="audio/music.wav", missing=sorted(miss))
+st = dict(seconds=round(n / SR, 2), voice_rms_db=round(vr, 1), bed_rms_db=round(rms(mu[talk > .5]), 1), sfx_events=len(ev), sfx_rms_db=round(rms(fx[np.abs(fx) > 1e-4]), 1) if fx.any() else -99, amb_rms_db=-99, music="audio/music.wav", missing=sorted(miss))
 json.dump(st, open("audio/mix_stats.json", "w")); print(st)
