@@ -104,7 +104,7 @@ m2 = Wd("c1", "opportunity", -.35)
 def _(F):
     S, D = F.S, F.D; m = F.t(m2); d = basement(F); c = d["chet"]; say(F, c, "c1")
     P(c, .2, .35, head_nod=-6); P(c, .9, .4, torso_pitch=7, head_nod=-6, rarm_swing=104, rarm_raise=14); P(c, 1.5, .3, rarm_swing=92, rarm_raise=30); P(c, m, .3, rarm_swing=80, rarm_raise=0, torso_pitch=0)
-    for i, n in enumerate(("noah", "kai", "milo", "remy")): d[n].face(m, ("joy", "grin", "joy", "smile")[i]); P(d[n], m + .1 + i * .06, .22, head_nod=-8); J.hop(d[n], m + .25 + .13 * i, scene=S)
+    for i, n in enumerate(("noah", "kai", "milo", "remy")): d[n].face(m, ("joy", "grin", "joy", "smile")[i]); P(d[n], m + .1 + i * .06, .22, head_nod=-8); J.hop(d[n], m + .25 + .13 * i)
     P(d["kai"], m + .2, .2, arms_swing=86); P(d["milo"], m + .4, .22, arms_swing=158); P(d["milo"], m + 1.0, .25, arms_swing=0)
     shot(S, 0, m, ((2.8, 1.6, 3.6), (0, -5.6, 4.9), 56), ((1.1, .2, 4.0), (0, -5.8, 5.0), 48)); shot(S, m, D, ((-8.4, -4.6, 5.6), (.6, 3.8, 3.7), 60), ((-7.2, -5.0, 5.2), (.4, 3.8, 3.8), 60)); [d[b].show(m, False) for b in ("b1", "b3")]
 
@@ -449,7 +449,7 @@ def _(F):
     say(F, T_, "s4"); T_.noblink = True; P(T_, 0, .02, arms_swing=66, arms_raise=-14); F.item_fn("photo", lambda t: (-5.0, -9.86, 6.4, 0, 0, 0)); F.item_fn("door_brown", lambda t: (-1.6, -9.95, 0, 0, 0, 0))
     def jk(t): u = min(1, max(0, (t - g) / .3)); u = u * u * (3 - 2 * u); return (5.45 + .85 * u, -2.0, 4.15 - .35 * u, 0, 0, 100)
     F.item_fn("jacket", jk, t=(-1, h)); P(N, g - .25, .25, arms_swing=72, arms_raise=-14); N.face(g, "shock"); N.face(g + .5, "teary"); P(T_, g + .3, .3, arms_swing=8, arms_raise=2)
-    N.show(h, False); B_.show(h, True); P(B_, h + .02, .16, arms_swing=150, arms_raise=14); J.hop(B_, h + .05, scene=S)
+    N.show(h, False); B_.show(h, True); P(B_, h + .02, .16, arms_swing=150, arms_raise=14); J.hop(B_, h + .05)
     shot(S, 0, h, ((3.0, 9.4, 5.2), (5.6, -2, 4.3), 54), ((3.6, 8.6, 4.9), (5.8, -2, 4.4), 52), fit=(T_, N), lim=1.02); shot(S, h, D, ((5.6, 7.0, 3.4), (7.9, -1.7, 4.4), 48), ((6.0, 5.8, 3.6), (7.9, -1.7, 4.6), 46)); T_.show(h, False); F.light((5, 4, 9), "#ffe6c4", 520, .8); F.sfx(h, "sparkle", .5); F.sfx(g, "cloth", .5)
 
 
