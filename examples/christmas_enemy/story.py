@@ -348,8 +348,19 @@ def _(F):
     def red(t):
         p, q = g0(N, t, 0), g0(L, t, 0)
         u = max(0, min(1, (t - .15) / .5)); u = u * u * (3 - 2 * u)
-        x = p[0] - .75 + (q[0] + .75 - p[0] + .75) * u
-        return (x, 11.6, p[2] + (q[2] - p[2]) * u - .45, 0, 0, 0)
+        x = p[0] - .55 + (q[0] + .55 - p[0] + .55) * u
+        return (x, 11.6, p[2] + (q[2] - p[2]) * u - .6, 0, 0, 0)
+    # both hands on the box: arms turned inward to its sides, all the time
+    def grip(a, side, wide):
+        def tg(t):
+            y = math.radians(a.value("root.yaw", t)); f = (-math.sin(y), math.cos(y)); r = (math.cos(y), math.sin(y)); e = 1 if side == "r" else -1
+            x0, y0 = a.value("root.x", t), a.value("root.y", t); w = wide(t)
+            return (x0 + f[0] * 2.1 + r[0] * w * e, y0 + f[1] * 2.1 + r[1] * w * e, 3.45)
+        reach(a, side, tg, 0, D + 1, .01)
+    for q in (N, L):
+        q._dur = D
+        for sd in "lr": grip(q, sd, lambda t: .7 if t < m else 1.05)
+    slide(N, [(0, 2.4, 11.6), (.25, 2.0, 11.6), (.7, 2.0, 11.6), (m - .002, 2.4, 11.6)]); slide(L, [(0, -2.4, 11.6), (.25, -2.0, 11.6), (.7, -2.0, 11.6), (m - .002, -2.4, 11.6)])
     P(N, .1, .4, torso_pitch=10); P(L, .1, .35, torso_pitch=8); P(L, .6, .3, torso_pitch=-3, face="love"); P(N, .6, .3, torso_pitch=0)
     F.item_fn("gift_red", red, t=(-1, m), scale=1.0)
     shot(S, 0, m, ((-1.4, 21.4, 4.2), (0, 11.6, 3.6), 44), ((.4, 20.0, 4.0), (0, 11.6, 3.6), 43), fit=(L, N))
