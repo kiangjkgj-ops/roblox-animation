@@ -622,8 +622,13 @@ def _(F):
     clasp(F, N, "l", L, "r", -1, D + 1, fwd=6); F.hide(L, "NECKLACE")
     s = F.actor("xm_santa", 2.6, 6.4, 100, "shock", scale=1.25, arm=62)
     # one knee in the snow, reaching for it, then holding it up to his eyes
-    P(s, 0, .02, lleg_swing=78, rleg_swing=-52, torso_pitch=20, head_nod=20, larm_swing=62)
+    P(s, 0, .02, lleg_swing=62, rleg_swing=-62, torso_pitch=20, head_nod=20, larm_swing=62)
     P(s, .15, .55, larm_swing=112, larm_raise=-8, torso_pitch=6, head_nod=2)
+    base = s.sample
+    def planted(t):                                                  # both boots rest exactly on the snow
+        o = base(t); w = max(abs(o["lleg.swing"]), abs(o["rleg.swing"])); th = math.radians(w)
+        o["root.z"] = -.46 * max(0, 2 - 2 * math.cos(th) - .5 * math.sin(th)); return o
+    s.sample = planted
     s.face(.75, "teary")
     P(s, 0, .02, rarm_swing=0, rarm_raise=20)
     def hang(t):
