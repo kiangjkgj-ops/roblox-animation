@@ -22,8 +22,10 @@ def build():
 def cap(a):
     import post, grade
     from PIL import Image
-    k, live = a; f = "frames/%04d.png" % k
-    if live: im = Image.open(f).convert("RGBA"); post._draw_caps(im, live, (k - 1) / OUT, OUT); im.convert("RGB").save(f, compress_level=1)
+    k, live, g = a; f = "frames/%04d.png" % k
+    im = Image.open(g).convert("RGBA")
+    if live: post._draw_caps(im, live, (k - 1) / OUT, OUT)
+    im.convert("RGB").save(f, compress_level=1)
 if __name__ == "__main__":
     o, n, ot, nt, A = build(); END = nt["duration"]
     new2old = lambda t: next(np.interp(t, *zip(*P)) for P in A if t < P[-1][0] or P is A[-1])
@@ -40,6 +42,7 @@ if __name__ == "__main__":
     print("picture vs word drift: mean %.2f max %.2f s" % (np.mean([abs(x) for x, _ in off]), max(abs(x) for x, _ in off)), sorted(off, key=lambda q: -abs(q[0]))[:6])
     oc = json.load(open(OLD + "/captions_placed.json")); W = nt["times"]; assert len(oc) == len(W)
     caps = [[W[i][0] if i else 0.0, min(W[i + 1][0], W[i][1] + .35) if i + 1 < len(W) else W[i][1] + .35] + c[2:] for i, c in enumerate(oc)]
+    assert all(c[1] - c[0] > .05 for c in caps), "a caption is too short to be seen"
     json.dump(caps, open("captions_placed.json", "w"))
     fx = []
     for e in json.load(open(OLD + "/sfx.json")):
@@ -48,7 +51,9 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["draw"]:
         import grade
         os.makedirs("frames", exist_ok=True)
-        grade.grade_files([(OLD + "/segs/%d/frames/%04d.png" % s, "frames/%04d.png" % (k + 1)) for k, s in enumerate(src)], "vivid"); print("graded", flush=True)
-        jobs = [(k + 1, [c for c in caps if c[0] <= k / OUT + 1e-6 < c[1]]) for k in range(N)]
+        key = lambda s: "clean/%02d_%04d.png" % s; os.makedirs("clean", exist_ok=True)      # coloured pictures, kept without captions
+        need = [s for s in sorted(set(src)) if not os.path.exists(key(s))]
+        grade.grade_files([(OLD + "/segs/%d/frames/%04d.png" % s, key(s)) for s in need], "vivid"); print("coloured", len(need), flush=True)
+        jobs = [(k + 1, [c for c in caps if c[0] <= k / OUT + 1e-6 < c[1]], key(src[k])) for k in range(N)]
         with ProcessPoolExecutor(4) as ex: list(ex.map(cap, jobs, chunksize=8))
         import post; post.encode("frames", "silent.mp4", OUT); print("DRAWN")

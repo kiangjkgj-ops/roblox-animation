@@ -4,6 +4,7 @@ import numpy as np
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 d=json.load(open('audio/take.json'))
 C,S,E=d['characters'],d['character_start_times_seconds'],d['character_end_times_seconds']
+assert all(b>=a for a,b in zip(S,E)), 'take.json end times are lengths, not times'
 words=[];times=[];cur='';s=None
 for c,a,b in zip(C,S,E):
     if c.isspace():
