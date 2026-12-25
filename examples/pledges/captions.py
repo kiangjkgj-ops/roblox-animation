@@ -3,6 +3,7 @@ import json, os, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(H, "../../bounce/tools"), H]
 import caption_place as CP, story
 FPS = story.FPS
+FIX = dict(c4=.76, n1b=.76, n5=.76)                                    # Chet's mouth, the contest sign, the photograph
 def CUTS(i): return [c[0] for c in story.build(i).cuts]
 def phrases():
     tm = story.TM; out = []
@@ -24,7 +25,7 @@ def main():
     P = phrases(); key = lambda c: (sum(1 for q in shots if q <= (c[0] + c[1]) / 2 + 1e-6), next(i for i, l in story.TM["lines"].items() if l[0] - .01 <= c[0] <= l[1] + .01)); K = [key(c) for c in P]
     for c, k in zip(P, K):
         g = [q for q, kk in zip(P, K) if kk == k]; f0, f1 = int(round(g[0][0] * FPS)), int(round(g[-1][1] * FPS)); w = max(len(q[2]) for q in g)
-        out.append([round(c[0], 3), round(c[1], 3), c[2], c[3], CP.pick_baseline(boxes, f0, f1, width=.042 * w + .04)])
+        out.append([round(c[0], 3), round(c[1], 3), c[2], c[3], FIX.get(k[1]) or CP.pick_baseline(boxes, f0, f1, width=.048 * w + .04)])
     json.dump(out, open(os.path.join(H, "captions.json"), "w"), indent=0); return out
 if __name__ == "__main__":
     for c in main(): print("%6.2f %5.2f %-6s %.2f %s" % (c[0], c[1] - c[0], c[3][3:], c[4], c[2]))
