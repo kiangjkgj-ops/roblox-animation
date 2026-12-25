@@ -6,9 +6,10 @@
 
 Three ways to make the voice (pick one in settings.json -> "voice" -> "provider"):
 
-    edge        FREE. Microsoft's online voices (no account, no key). Needs internet.     (default)
+    edge        FREE. Microsoft's online voices (no account, no key). Needs internet.
     kokoro      FREE. Runs on your own computer, works offline. Downloads ~340 MB the first time.
     elevenlabs  The best voices. Needs an ElevenLabs key in keys.env (free plan: about 10 minutes a month).
+                (default: Will, fast storyteller style; without a key the free Edge voice is used instead)
 
 If the picked one fails, the free ones are tried next, so you always get a voice.
 """
@@ -16,6 +17,8 @@ import argparse
 import asyncio
 import json
 import os
+import shutil
+import subprocess
 import sys
 import urllib.request
 
@@ -23,7 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import settings  # noqa: E402
 
-DEFAULT_VOICE = {"edge": "en-US-AndrewNeural", "kokoro": "am_puck", "elevenlabs": "TX3LPaxmHKxFdv7VOQHJ"}
+DEFAULT_VOICE = {"edge": "en-US-AndrewNeural", "kokoro": "am_puck", "elevenlabs": "bIHbv24MWmeRgasZH58o"}
 SOME_VOICES = {
     "edge": ["en-US-AndrewNeural (young man, default)", "en-US-BrianNeural (relaxed man)",
              "en-US-ChristopherNeural (deep man)", "en-US-EricNeural (bright man)", "en-US-AvaNeural (young woman)",
@@ -31,7 +34,7 @@ SOME_VOICES = {
              "...all of them: python -m edge_tts --list-voices"],
     "kokoro": ["am_puck (young man, default)", "am_michael (man)", "am_adam (deep man)", "am_echo (man)",
                "af_heart (woman)", "af_bella (woman)", "af_nicole (soft woman)", "bm_george (British man)"],
-    "elevenlabs": ["TX3LPaxmHKxFdv7VOQHJ (Liam, default)", "pNInz6obpgDQGcFmaJgB (Adam)",
+    "elevenlabs": ["bIHbv24MWmeRgasZH58o (Will, default)", "TX3LPaxmHKxFdv7VOQHJ (Liam)", "pNInz6obpgDQGcFmaJgB (Adam)",
                    "ErXwobaYiN019PkySvjV (Antoni)", "...or paste any voice id from elevenlabs.io/app/voice-library"],
 }
 KOKORO_DIR = os.path.join(os.path.expanduser("~"), ".cache", "kokoro")
@@ -79,12 +82,14 @@ def kokoro(text, voice, speed, out_dir):
 
 def elevenlabs(text, voice, speed, out_dir):
     key = settings.key("ELEVENLABS_API_KEY")
+    if not key and os.environ.get("CLAUDE_CODE_REMOTE"):
+        key = "proxy-injected"        # Claude cloud sessions add the real key on the way out
     if not key:
         raise RuntimeError("no ELEVENLABS_API_KEY in keys.env")
     req = urllib.request.Request(
         "https://api.elevenlabs.io/v1/text-to-speech/%s" % voice,
-        data=json.dumps(dict(text=text, model_id="eleven_multilingual_v2",
-                             voice_settings=dict(stability=0.45, similarity_boost=0.8,
+        data=json.dumps(dict(text=text, model_id="eleven_v4",
+                             voice_settings=dict(stability=0.4, similarity_boost=0.8, style=0.45,
                                                  speed=max(0.7, min(1.2, speed))))).encode(),
         headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"})
     path = os.path.join(out_dir, "vo_raw.mp3")
@@ -93,6 +98,13 @@ def elevenlabs(text, voice, speed, out_dir):
     except urllib.error.HTTPError as e:
         raise RuntimeError("ElevenLabs said no (HTTP %d): %s" % (e.code, e.read()[:300].decode("utf8", "replace")))
     open(path, "wb").write(data)
+    # ElevenLabs stops at 1.2x: shorten long pauses and do the rest of the speed-up here (the pitch stays the same)
+    if speed > 1.2 and shutil.which("ffmpeg"):
+        tmp = os.path.join(out_dir, "vo_fast.mp3")
+        af = ("silenceremove=stop_periods=-1:stop_duration=0.28:stop_threshold=-38dB:stop_silence=0.2,atempo=%.3f"
+              % min(speed / 1.2, 1.5))
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-af", af, "-b:a", "160k", tmp], check=True)
+        os.replace(tmp, path)
     return path
 
 
@@ -102,7 +114,7 @@ PROVIDERS = dict(edge=edge, kokoro=kokoro, elevenlabs=elevenlabs)
 def make(clip, provider=None, voice=None, speed=None):
     cfg = settings.load()["voice"]
     provider = provider or cfg.get("provider", "edge")
-    speed = float(speed or cfg.get("speed", 1.1))
+    own_speed = lambda p: float(speed or cfg.get(p + "_speed") or cfg.get("speed", 1.1))
     text = open(os.path.join(clip, "script.txt"), encoding="utf8").read().strip()
     out_dir = os.path.join(clip, "audio")
     os.makedirs(out_dir, exist_ok=True)
@@ -114,7 +126,7 @@ def make(clip, provider=None, voice=None, speed=None):
         v = (voice or cfg.get(p + "_voice")) if i == 0 else cfg.get(p + "_voice")
         v = (v or DEFAULT_VOICE[p]).split(" ")[0]
         try:
-            path = PROVIDERS[p](text, v, speed, out_dir)
+            path = PROVIDERS[p](text, v, own_speed(p), out_dir)
             print("voice made with %s (%s) -> %s" % (p, v, path))
             return path
         except Exception as e:  # noqa: BLE001  (try the next free one)
