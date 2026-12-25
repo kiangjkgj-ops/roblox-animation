@@ -1,0 +1,8 @@
+prev/
+segs/
+frames/
+scenes/
+audio/*_raw.wav
+silent.mp4
+*.log
+__pycache__/
