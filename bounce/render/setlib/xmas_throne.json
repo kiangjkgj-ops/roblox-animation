@@ -1,0 +1,14 @@
+{
+ "use": "christmas kingdoms film: xmas_throne",
+ "look": "xm_throne",
+ "surface": "carpet",
+ "ambience": null,
+ "stage": [
+  -20,
+  -10,
+  20,
+  10
+ ],
+ "lanes": [],
+ "spots": []
+}

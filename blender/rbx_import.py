@@ -51,8 +51,9 @@ def body_material(name, tex_path):
     return mat
 
 
-def head_material(name, face_path, color):
-    """Skin colour with the face decal alpha-blended on top (how Roblox draws faces)."""
+def head_material(name, face_path, color, glow_eyes=0.0):
+    """Skin colour with the face decal alpha-blended on top (how Roblox draws faces). glow_eyes > 0: the purple
+    irises of assets/generated/faces/purple also give off light."""
     mat, nt, bsdf = _principled(name, 0.62)
     color = lin(color)
     tex = _tex_node(nt, face_path, "Cubic")
@@ -64,11 +65,30 @@ def head_material(name, face_path, color):
     nt.links.new(tex.outputs["Alpha"], mix.inputs[0])
     nt.links.new(tex.outputs["Color"], mix.inputs[7])
     nt.links.new(mix.outputs[2], bsdf.inputs["Base Color"])
+    if glow_eyes:                                    # mask = blue - green of the decal (purple only) x alpha
+        sep = nt.nodes.new("ShaderNodeSeparateColor")
+        nt.links.new(tex.outputs["Color"], sep.inputs[0])
+        sub, mul, mul2 = (nt.nodes.new("ShaderNodeMath") for _ in range(3))
+        sub.operation, mul.operation, mul2.operation = "SUBTRACT", "MULTIPLY", "MULTIPLY"
+        sub.use_clamp = True
+        nt.links.new(sep.outputs[2], sub.inputs[0])
+        nt.links.new(sep.outputs[1], sub.inputs[1])
+        nt.links.new(sub.outputs[0], mul.inputs[0])
+        nt.links.new(tex.outputs["Alpha"], mul.inputs[1])
+        nt.links.new(mul.outputs[0], mul2.inputs[0])
+        mul2.inputs[1].default_value = glow_eyes
+        nt.links.new(tex.outputs["Color"], bsdf.inputs["Emission Color"])
+        nt.links.new(mul2.outputs[0], bsdf.inputs["Emission Strength"])
     return mat
 
 
-def accessory_material(name, tex_path, tint):
-    mat, nt, bsdf = _principled(name, 0.7)
+def accessory_material(name, tex_path, tint, rough=0.7, metal=0.0, emit=0.0):
+    mat, nt, bsdf = _principled(name, rough)
+    bsdf.inputs["Metallic"].default_value = metal
+    if emit:
+        c = lin(tint)
+        bsdf.inputs["Emission Color"].default_value = (c[0], c[1], c[2], 1)
+        bsdf.inputs["Emission Strength"].default_value = emit
     tint = lin(tint)
     if tex_path:
         tex = _tex_node(nt, tex_path)
@@ -139,7 +159,8 @@ def import_avatar(avatar_dir, name=None):
         if p["texture"] == "body.png" or p["texture"].startswith("limb_"):
             mat = body_mat_for(p["texture"])
         else:
-            mat = head_material(name + "_head", os.path.join(avatar_dir, p["texture"]), p["color"])
+            mat = head_material(name + "_head", os.path.join(avatar_dir, p["texture"]), p["color"],
+                                1.5 if data.get("eyes") else 0.0)
         joint = _empty("%s_%s_joint" % (name, pname), col)
         ob = make_mesh("%s_%s" % (name, pname), p, mat, col)
         if p["parent"] is None:
@@ -155,7 +176,8 @@ def import_avatar(avatar_dir, name=None):
 
     for a in data["accessories"]:
         tex = os.path.join(avatar_dir, a["texture"]) if a["texture"] else None
-        mat = accessory_material("%s_acc_%s" % (name, a["id"]), tex, a["tint"])
+        mat = accessory_material("%s_acc_%s" % (name, a["id"]), tex, a["tint"], a.get("rough", 0.7),
+                                 a.get("metal", 0.0), a.get("emit", 0.0))
         ob = make_mesh("%s_%s" % (name, a["name"]), a, mat, col)
         ob.parent = parts[a["part"]]
 

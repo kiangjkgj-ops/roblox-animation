@@ -409,7 +409,10 @@ for name, rig in rigs.items():
 face_imgs = {}
 
 
-def face_image(fname):
+def face_image(fname, eyes=None):
+    """eyes: avatar.json "eyes" (e.g. "purple") = that folder of face variants, when it has the face."""
+    if eyes and os.path.exists(os.path.join(FACES, eyes, fname + ".png")):
+        fname = eyes + "/" + fname
     if fname not in face_imgs:
         p = os.path.join(FACES, fname + ".png")
         face_imgs[fname] = bpy.data.images.load(p, check_existing=True) if os.path.exists(p) else None
@@ -656,7 +659,7 @@ def _apply_frame(scn, *_):
         fn = st.get("face")
         if name in face_nodes:
             node, orig = face_nodes[name]
-            node.image = (face_image(fn) if fn else None) or orig   # None = the avatar's own face
+            node.image = (face_image(fn, rigs[name]["data"].get("eyes")) if fn else None) or orig   # None = the avatar's own face
     bsets.update_effects(scn.frame_current, data, fr)
     bsets.update_cutaways(fr["cam"]["pos"], fr["cam"].get("target"))
     bsets.apply_shot_hides(fr.get("cut", 0), (scn.frame_current - 1) / data["fps"])   # per shot, never mid-shot
@@ -670,6 +673,25 @@ for _fi, _fr in enumerate(frames):
         _st = _fr["actors"].get(_n)
         if _st and _st["loc"][2] < -0.08:
             HOLE_Z[(_n, _fi + 1)] = _ground_z(_st["loc"][0], _st["loc"][1])
+# a film can bring its own per-frame effects (snowfall, aurora, falling walls, carried objects ...): bake "film" =
+# {"module": "render/<name>.py", ...}; module.setup(ctx) runs once, module.frame(ctx, i, fr) after every pose
+FILM = None
+if data.get("film"):
+    import importlib.util
+    _fp = os.path.join(HERE, data["film"].get("module", "xmas_fx") + ".py")
+    _fs = importlib.util.spec_from_file_location("film_fx", _fp)
+    FILM = importlib.util.module_from_spec(_fs)
+    _fs.loader.exec_module(FILM)
+    FILM_CTX = dict(data=data, film=data["film"], frames=frames, fps=data["fps"], rigs=rigs, scene=scene, cam=cam,
+                    sets=bsets, look=LOOK, face_image=face_image)
+    FILM.setup(FILM_CTX)
+    _base_apply = _apply_frame
+
+    def _apply_frame(scn, *_):                        # noqa: F811
+        _base_apply(scn)
+        i = max(0, min(len(frames) - 1, scn.frame_current - 1))
+        FILM.frame(FILM_CTX, i, frames[i])
+
 bpy.app.handlers.frame_change_pre.append(_apply_frame)
 
 # linear interpolation between the per-frame keys (motion blur samples between frames)

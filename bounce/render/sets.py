@@ -109,6 +109,42 @@ LOOKS["night_plaza"] = dict(LOOKS["night"], night=True,   # night on pale paving
     ambient=dict(color="#4a5296", strength=0.3))
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
+# ---- "I Fell in Love With the Enemy on Christmas" (setlib/xmas_*.py)
+_XD = ((18.0, 0.0), (10.0, 2.6), (5.5, 5.0))
+_NIGHT_SKY = [(0.0, "#4b3a8c"), (0.10, "#262a6c"), (0.35, "#101845"), (1.0, "#070b26")]
+_NIGHT_CLOUD = [(0.5, "#1c2054"), (0.75, "#3a4190")]
+LOOKS["xm_night"] = dict(exposure=0.1, sat=1.12, contrast=0.08, lift=(0.0, 0.0, 0.01), bloom=0.7, bloom_threshold=0.85,
+    bloom_size=0.6, haze=dict(color="#322b70", start=45.0, scale=190.0, max=0.8), dof=_XD,
+    sun=dict(energy=1.5, elev=38.0, az=-48.0, color="#a9bcff", angle=2.0),
+    ambient=dict(color="#5358b4", strength=0.5), sky=_NIGHT_SKY, clouds=_NIGHT_CLOUD)
+LOOKS["xm_war"] = dict(LOOKS["xm_night"], exposure=0.15, dof=((18.0, 0.0), (10.0, 0.0), (5.5, 3.0)),
+    haze=dict(color="#3a2c72", start=90.0, scale=330.0, max=0.75),
+    sky=[(0.0, "#c2563f"), (0.05, "#7c3a7a"), (0.18, "#33307c"), (0.45, "#121a4c"), (1.0, "#070b26")],
+    clouds=[(0.5, "#3a2560"), (0.75, "#8a4a78")])
+LOOKS["xm_storm"] = dict(LOOKS["xm_night"], exposure=0.1, sat=0.95, haze=dict(color="#62709f", start=8.0, scale=46.0, max=0.9),
+    sun=dict(energy=1.0, elev=55.0, az=-150.0, color="#b9c8f0", angle=8.0), ambient=dict(color="#7484bc", strength=0.62),
+    sky=[(0.0, "#62709f"), (0.3, "#46547f"), (1.0, "#2a345c")], clouds=[(0.5, "#4a577f"), (0.75, "#6c7aa8")])
+LOOKS["xm_evening"] = dict(LOOKS["xm_night"], exposure=0.15, haze=dict(color="#9a5a80", start=40.0, scale=170.0, max=0.65),
+    sun=dict(energy=2.3, elev=22.0, az=-62.0, color="#ffc08a", angle=2.5), ambient=dict(color="#8a7cc8", strength=0.6),
+    sky=[(0.0, "#ffb06a"), (0.08, "#f0787a"), (0.25, "#8a4f9e"), (0.6, "#33307a"), (1.0, "#171a4a")],
+    clouds=[(0.5, "#a05a8a"), (0.75, "#ffc09a")])
+LOOKS["xm_dawn"] = dict(LOOKS["xm_night"], exposure=0.05, sat=1.12, contrast=0.07, bloom=0.4, bloom_threshold=0.92,
+    haze=dict(color="#f0bfae", start=70.0, scale=260.0, max=0.68), sun=dict(energy=2.5, elev=20.0, az=-58.0, color="#ffd2a0", angle=2.0),
+    ambient=dict(color="#a7a6ea", strength=0.6),
+    sky=[(0.0, "#ffd9a0"), (0.06, "#ffb58a"), (0.2, "#e88fa2"), (0.45, "#8f86cc"), (1.0, "#4a5fb4")],
+    clouds=[(0.5, "#d98fa0"), (0.75, "#ffe0b8")])
+LOOKS["xm_party"] = dict(LOOKS["xm_night"], exposure=0.25, bloom=0.8, haze=dict(color="#3a2f78", start=80.0, scale=280.0, max=0.6),
+    sun=dict(energy=1.5, elev=40.0, az=-35.0, color="#ffd9b8", angle=3.0), ambient=dict(color="#7f78cc", strength=0.62))
+LOOKS["xm_flash"] = dict(LOOKS["xm_night"], exposure=0.1, sat=0.72, contrast=0.1, lift=(0.04, 0.02, 0.0), bloom=0.9,
+    haze=dict(color="#b0704e", start=18.0, scale=80.0, max=0.85), sun=dict(energy=2.2, elev=18.0, az=-70.0, color="#ffb27a", angle=3.0),
+    ambient=dict(color="#a88a90", strength=0.6), sky=[(0.0, "#e08a4e"), (0.12, "#a55a48"), (0.4, "#5a3a4a"), (1.0, "#2a2030")],
+    clouds=[(0.5, "#5a3a3a"), (0.75, "#c07a55")])
+LOOKS["xm_house"] = dict(LOOKS["xm_night"], exposure=0.2, contrast=0.08, bloom=0.7, haze=None, sun=dict(energy=0.0, elev=40.0, az=40.0,
+    color="#9fb4ff", angle=4.0, shadow=False), ambient=dict(color="#5a5a9c", strength=0.55), lights=1.0,
+    dof=((16.0, 0.5), (10.0, 3.0), (5.5, 5.0)))
+LOOKS["xm_throne"] = dict(LOOKS["xm_night"], exposure=0.1, sat=1.08, bloom=0.6, haze=dict(color="#7a3030", start=40.0, scale=170.0, max=0.45),
+    sun=dict(energy=0.0, elev=60.0, az=-20.0, color="#ffe2b8", angle=6.0, shadow=False), ambient=dict(color="#d8a890", strength=0.5),
+    dof=((18.0, 0.0), (10.0, 2.4), (5.5, 5.0)), lights=1.0)
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",
             "school_hall": "hall", "school_hall_night": "hall_night", "cafeteria": "hall", "bedroom": "room",
             "park": "day", "school_front": "day"}
@@ -121,6 +157,9 @@ def look_for(set_name, override=None):
     if set_name not in SET_LOOK and os.path.exists(jp):
         import json
         base = json.load(open(jp, encoding="utf8")).get("look", base)
+    if isinstance(override, dict) and "base" in override:      # {"base": "xm_dawn", "stage": {...}, ...}
+        override = dict(override)
+        base = override.pop("base")
     if isinstance(override, str):
         base, override = override, None
         if os.path.exists(jp):                     # a saved set can name its own version of a look, e.g. the

@@ -1,0 +1,14 @@
+{
+ "use": "christmas kingdoms film: xmas_crack",
+ "look": "xm_night",
+ "surface": "grass",
+ "ambience": null,
+ "stage": [
+  -20,
+  -10,
+  20,
+  10
+ ],
+ "lanes": [],
+ "spots": []
+}

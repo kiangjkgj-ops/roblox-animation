@@ -1,0 +1,14 @@
+{
+ "use": "christmas kingdoms film: xmas_house",
+ "look": "xm_house",
+ "surface": "wood",
+ "ambience": null,
+ "stage": [
+  -20,
+  -10,
+  20,
+  10
+ ],
+ "lanes": [],
+ "spots": []
+}

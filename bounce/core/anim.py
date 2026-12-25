@@ -680,6 +680,8 @@ class Scene:
             frames.append(fr)
         _hide_blocking_extras(self, frames)
         extra = {"look": self.look} if self.look else {}
+        if getattr(self, "film", None):              # per-film renderer effects (render/<module>.py)
+            extra["film"] = self.film(self, frames, fps) if callable(self.film) else self.film
         return dict(name=self.name, fps=fps, set=self.set, frames=frames, **extra, joint_order=JOINT_ORDER,
                     actors={a.name: a.avatar for a in self.actors},
                     captions=self.captions, effects=self.effects, props=self.props, events=self.events(),
