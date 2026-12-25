@@ -21,6 +21,11 @@ for k, e in enumerate(ev):
     if nm not in cache:
         L = os.path.join(ROOT, "assets", "sfx", nm)
         cache[nm] = [load(f) for f in sorted(glob.glob(L + "_[0-9]*.wav")) or sorted(glob.glob(L + ".wav"))]
+    if not cache[nm] and nm in ("ding", "sparkle"):                       # small bell tones made here
+        t = np.arange(int(1.1 * SR)) / SR; x = np.zeros(len(t))
+        for j, fr in enumerate((1760,) if nm == "ding" else (1568, 1976, 2349, 3136, 3951)):
+            u = np.clip(t - j * .06, 0, None); x += np.sin(2 * np.pi * fr * u) * np.exp(-u * 6) * np.minimum(1, u / .003)
+        cache[nm] = [(x / np.abs(x).max() * .5)[:, None]]
     if not cache[nm]: miss.add(nm); continue
     x = cache[nm][int(e[0] * 1000 + 7) % len(cache[nm])][:, 0].copy()
     if len(e) > 3 and e[3] and int(e[3] * SR) < len(x):
@@ -31,7 +36,12 @@ env = uniform_filter1d(maximum_filter1d(np.abs(vo[:, 0]), int(.25 * SR)), int(.3
 mu *= 10 ** ((vr - DB - rms(mu)) / 20); mu *= (1.35 - .55 * talk)[:, None]      # the score swells whenever the voice rests
 mix = vo + mu + fx; f = int(.9 * SR); mix[-f:] *= np.linspace(1, 0, f)[:, None] ** 1.5
 mix *= .5
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af",
-    "acompressor=threshold=-20dB:ratio=2:attack=8:release=160,loudnorm=I=-14:TP=-1.2:LRA=11", "-ar", str(SR), "-c:a", "pcm_s16le", "audio/final_audio.wav"], input=mix.astype(np.float32).tobytes(), check=True)
+raw = mix.astype(np.float32).tobytes(); IN = ["ffmpeg", "-hide_banner", "-nostats", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-"]
+C = "acompressor=threshold=-16dB:ratio=2:attack=10:release=200"; import re
+def lufs(af): return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", subprocess.run(IN + ["-af", af + ",ebur128", "-f", "null", "-"], input=raw, capture_output=True).stderr.decode())[-1])
+g = 0.0                                                    # one fixed gain for the whole film (never a riding level), then a peak limiter
+LIM = lambda g: C + ",volume=%.2fdB,alimiter=limit=.84:level=0:attack=4:release=80" % g
+for _ in range(3): g += -14.2 - lufs(LIM(g))
+subprocess.run(IN + ["-af", LIM(g), "-ar", str(SR), "-c:a", "pcm_s16le", "audio/final_audio.wav"], input=raw, check=True, capture_output=True)
 st = dict(seconds=round(n / SR, 2), voice_rms_db=round(vr, 1), bed_rms_db=round(rms(mu), 1), sfx_events=len(ev), sfx_rms_db=round(rms(fx[np.abs(fx) > 1e-4]), 1) if fx.any() else -99, amb_rms_db=-99, music="audio/music.wav", missing=sorted(miss))
 json.dump(st, open("audio/mix_stats.json", "w")); print(st)
