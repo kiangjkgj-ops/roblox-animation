@@ -3,10 +3,11 @@ import json, os, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(H, "../../bounce/tools"), H]
 import caption_place as CP, story
 FPS = story.FPS
-FIX = dict(c4=.76, n1b=.76, n5=.76)                                    # Chet's mouth, the contest sign, the photograph
+FIX = dict(c4=.76, n1b=.76, n5=.13, n1c=.76, c2=.76, c3=.82, c6=.80, s1=.76, s2=.80, s3=.80)      # clear of eyes, mouths, the neon sign, the contest sign and the photograph
+VT = json.load(open(os.path.join(H, "timings_voice.json")))                  # the real voices; story.TM keeps the timing the pictures were drawn to
 def CUTS(i): return [c[0] for c in story.build(i).cuts]
 def phrases():
-    tm = story.TM; out = []
+    tm = VT; out = []
     for i in tm["lines"]:
         ws = [w for w in tm["words"] if w[4] == i]; cur = []; G = []
         for w in ws:
@@ -22,7 +23,7 @@ def main():
     boxes = CP.face_boxes(H, story); out = []
     shots = []                                                             # one height per line and shot: the words never hop around mid-sentence
     for i, (_, a, b, *_r) in enumerate(story.SEGMENTS): shots += [a + e for e in CUTS(i)]
-    P = phrases(); key = lambda c: (sum(1 for q in shots if q <= (c[0] + c[1]) / 2 + 1e-6), next(i for i, l in story.TM["lines"].items() if l[0] - .01 <= c[0] <= l[1] + .01)); K = [key(c) for c in P]
+    P = phrases(); key = lambda c: (sum(1 for q in shots if q <= (c[0] + c[1]) / 2 + 1e-6), next(i for i, l in VT["lines"].items() if l[0] - .01 <= c[0] <= l[1] + .01)); K = [key(c) for c in P]
     for c, k in zip(P, K):
         g = [q for q, kk in zip(P, K) if kk == k]; f0, f1 = int(round(g[0][0] * FPS)), int(round(g[-1][1] * FPS)); w = max(len(q[2]) for q in g)
         out.append([round(c[0], 3), round(c[1], 3), c[2], c[3], FIX.get(k[1]) or CP.pick_baseline(boxes, f0, f1, width=.048 * w + .04)])

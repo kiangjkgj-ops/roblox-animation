@@ -4,7 +4,7 @@ from concurrent.futures import ProcessPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__)); T = os.path.join(H, "..", "..", "bounce", "tools"); sys.path[:0] = [T, H]; os.chdir(H)
 from PIL import Image
 import post, grade, story, captions
-FPS = story.FPS; COL = dict(narr=(255, 255, 255), chet=(255, 205, 60), noah=(120, 200, 255), kai=(255, 170, 90), santa=(255, 110, 100))
+FPS = story.FPS; COL = dict(narr=(255, 255, 255), chet=(255, 205, 60), noah=(120, 200, 255), kai=(255, 170, 90), santa=(140, 240, 150))
 for k, c in COL.items(): post.STYLES["sp_" + k] = dict(post.STYLES["word"], cap=29.0 / 540, stroke=4.8 / 540, wrap=.94, color=c)
 SCENES = [("1_christmas_eve", 0, 3), ("2_the_final_task", 4, 8), ("3_the_preparation", 9, 13), ("4_the_heist", 14, 21), ("5_the_wrong_house", 22, 25), ("6_santa_arrives", 26, 31), ("7_the_twist", 32, 36), ("8_christmas_morning", 37, 40)]
 SRC = {}

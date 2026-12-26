@@ -161,6 +161,13 @@ def build_model(kind, root):
     elif kind == "jacket":                                                                       # folded navy varsity jacket; origin in the middle
         B.box((0, 0, 0), (1.7, 1.15, .42), m("jk_n", "#1f2f5c", .85)); [B.box((sx * .72, .1, .12), (.5, 1.0, .36), m("jk_g", "#e9a92c", .8)) for sx in (-1, 1)]
         g = m("jk_l", "#e9a92c", .7); B.box((-.16, 0, .225), (.09, .55, .03), g); B.box((.16, 0, .225), (.09, .55, .03), g); B.box((0, 0, .225), (.09, .62, .03), g, 32)
+    elif kind == "jacket_up":                                                                    # the same jacket held up by its shoulders, front to +y
+        n, au, cr = m("jk_up", "#34509c", .85), m("jk_g", "#e9a92c", .8), m("jk_c", "#f2e3cf", .8)
+        B.box((0, 0, 0), (1.5, .34, 1.9), n); B.box((0, 0, -.98), (1.54, .38, .16), au)
+        for sx in (-1, 1): B.box((sx * .98, 0, -.02), (.46, .32, 1.8), au); B.box((sx * .98, 0, -.92), (.5, .36, .14), n)
+        B.box((0, .18, .72), (.34, .04, .5), cr, 45); [B.box((0, .19, .2 - .36 * q), (.1, .05, .1), au) for q in range(3)]
+        for dx in (.24, .54): B.box((dx, .19, .32), (.09, .05, .5), au)
+        for q in range(5): B.box((.49 - .05 * q, .19, .50 - .09 * q), (.10, .05, .13), au)
     elif kind.startswith("door"): 
         w = m("dr_w" + kind, {"door_red": "#a3161f"}.get(kind, "#6a3f26"), .7); B.box((1.6, 0, 3.4), (3.2, .28, 6.8), w)       # hinge at the origin, opens around z
         for z in (1.9, 4.9): B.box((1.6, .16, z), (2.2, .08, 2.2), m("dr_p", "#54301c", .7)); B.box((1.6, -.16, z), (2.2, .08, 2.2), m("dr_p", "#54301c", .7))

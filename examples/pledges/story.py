@@ -151,10 +151,10 @@ def _(F):
 @seg("walk", p1, p2, "pledge_house", snow=SNOW, stars=True, look="xm_night")
 def _(F):
     S, D = F.S, F.D; v = 3.4
-    for i, (x, y) in enumerate(((0.0, 9.0), (4.1, 7.6), (-4.1, 7.4), (8.0, 6.0))):
+    for i, (x, y) in enumerate(((0.0, 9.0), (3.8, 7.8), (-3.8, 7.6), (7.5, 6.6))):
         a = F.actor("p%d" % i, x, y, 0, ("angry", "sus", "neutral", "smug")[i], avatar=HATS[i]); slide(a, [(0, x, y, 0), (D, x, y + v * D, 0)]); stride(a, 0, D, v, amp=30, arms=16, lean=2); sack(F, a, "Right Arm" if i % 2 else "Left Arm")
         if i == 3: P(a, D * .45, .2, torso_pitch=24, head_nod=-10); P(a, D * .45 + .25, .3, torso_pitch=0, head_nod=0); a.face(D * .45, "shock"); a.face(D * .45 + .6, "smug")
-    shot(S, 0, D, ((-.6, 28.5, 1.6), (1.7, 9, 4.9), 60), ((2.4, 36.5, 2.0), (1.8, 9 + v * D, 4.5), 57), roll=(-3, 3)); F.light((0, 26, 9), "#ffd2a0", 900, 1.2); F.sfx(0, "whoosh", .3)
+    shot(S, 0, D, ((.6, 32, 1.8), (1.85, 9, 4.6), 63), ((2.6, 40, 2.2), (1.85, 9 + v * D, 4.3), 61), roll=(-3, 3)); F.light((0, 26, 9), "#ffd2a0", 900, 1.2); F.sfx(0, "whoosh", .3)
 
 
 @seg("load", p2, A_("k1", -.12), "pledge_house", snow=SNOW, stars=True)
@@ -381,10 +381,10 @@ def yaw_to(a, x, y): return math.degrees(math.atan2(-(x - a.ch["root.x"].default
 @seg("point", pt, A_("h5", -.15), "pledge_den", look=IN)
 def _(F):
     S, D = F.S, F.D; d = line_up(F); N = d["noah"]; N.face(0, "worried")
-    for n, x, y, w in (("noah", 1.7, 3.6, 0), ("b0", 5.3, -1.4, 0), ("b1", 3.3, -5.4, 0), ("b2", -8.6, -1.0, 0), ("b3", -5.6, -4.6, 0), ("chet", -4.2, .6, 0), ("santa", -1.2, -4.4, 0)): [d[n].ch["root." + c].__setattr__("default", v) for c, v in (("x", x), ("y", y), ("yaw", w))]
-    for i, n in enumerate(("b0", "b1", "b2", "b3", "chet")): a = d[n]; a.ch["root.yaw"].default = yaw_to(a, 1.7, 3.6); P(a, .12 + .03 * i, .10, rarm_swing=92, rarm_raise=-4, torso_pitch=5); a.face(.1, ("blank", "blank", "neutral", "sus", "smug")[i])
+    for n, x, y, w in (("noah", 0, 2.6, 0), ("b0", 5.0, .4, 0), ("b1", 5.4, -4.4, 0), ("b2", 2.9, -7.6, 0), ("b3", -5.4, -4.4, 0), ("chet", -5.0, .4, 0), ("santa", -.9, -6.4, 0)): [d[n].ch["root." + c].__setattr__("default", v) for c, v in (("x", x), ("y", y), ("yaw", w))]
+    for i, n in enumerate(("b0", "b1", "b2", "b3", "chet")): a = d[n]; a.ch["root.yaw"].default = yaw_to(a, 0, 2.6); P(a, .12 + .03 * i, .10, rarm_swing=92, rarm_raise=-4, torso_pitch=5); a.face(.1, ("blank", "blank", "neutral", "sus", "smug")[i])
     P(N, .45, .16, head_turn=42); P(N, .72, .16, head_turn=-42); P(N, .98, .14, head_turn=0); N.face(.45, "shock")
-    shot(S, 0, D, ((-.4, 15.4, 7.6), (.2, -.4, 3.7), 60), ((.2, 14.4, 6.9), (.2, 0, 3.8), 60)); F.sfx(.14, "whoosh", .7); F.sfx(.2, "cloth", .6); F.light((1, 6, 9), "#ffe6c4", 500, 1)
+    shot(S, 0, D, ((0, 18.0, 10.4), (0, -.6, 2.5), 57), ((0, 17.2, 10.0), (0, -.6, 2.6), 57)); F.sfx(.14, "whoosh", .7); F.sfx(.2, "cloth", .6); F.light((1, 6, 9), "#ffe6c4", 500, 1)
 
 
 @seg("mandatory", A_("h5", -.15), Z("h5", .30), "pledge_den", look=IN, stage=dict(front=True))
@@ -447,8 +447,8 @@ def _(F):
 def _(F):
     S, D = F.S, F.D; a0 = F.t(A_("s4")); g = a0 + .55; h = Z("s4") - F.base + .25; T_ = F.actor("pl_santa", 3.4, -2.2, -78, "smile", scale=1.16); N = F.actor("pl_noah_hat", 8.0, -1.7, 82, "worried") ; B_ = F.actor("noahb", 8.0, -1.7, 40, "joy", avatar="pl_noah_bro"); B_.show(0, False)
     say(F, T_, "s4"); T_.noblink = True; P(T_, 0, .02, arms_swing=66, arms_raise=-14); F.item_fn("photo", lambda t: (-5.0, -9.86, 6.4, 0, 0, 0)); F.item_fn("door_brown", lambda t: (-1.6, -9.95, 0, 0, 0, 0))
-    def jk(t): u = min(1, max(0, (t - g) / .3)); u = u * u * (3 - 2 * u); return (5.45 + .85 * u, -2.0, 4.15 - .35 * u, 0, 0, 100)
-    F.item_fn("jacket", jk, t=(-1, h)); P(N, g - .25, .25, arms_swing=72, arms_raise=-14); N.face(g, "shock"); N.face(g + .5, "teary"); P(T_, g + .3, .3, arms_swing=8, arms_raise=2)
+    def jk(t): u = min(1, max(0, (t - g) / .3)); u = u * u * (3 - 2 * u); return (5.45 + .55 * u, -1.55, 3.55, 0, 0, 0)
+    F.item_fn("jacket_up", jk, t=(-1, h)); P(N, g - .25, .25, arms_swing=72, arms_raise=-14); N.face(g, "shock"); N.face(g + .5, "teary"); P(T_, g + .3, .3, arms_swing=8, arms_raise=2)
     N.show(h, False); B_.show(h, True); P(B_, h + .02, .16, arms_swing=150, arms_raise=14); J.hop(B_, h + .05)
     shot(S, 0, h, ((3.0, 9.4, 5.2), (5.6, -2, 4.3), 54), ((3.6, 8.6, 4.9), (5.8, -2, 4.4), 52), fit=(T_, N), lim=1.02); shot(S, h, D, ((5.6, 7.0, 3.4), (7.9, -1.7, 4.4), 48), ((6.0, 5.8, 3.6), (7.9, -1.7, 4.6), 46)); T_.show(h, False); F.light((5, 4, 9), "#ffe6c4", 520, .8); F.sfx(h, "sparkle", .5); F.sfx(g, "cloth", .5)
 
