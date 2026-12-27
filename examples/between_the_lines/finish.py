@@ -7,13 +7,18 @@ COOL = set("H_walk I_pull J_fall K_question L_think M_write".split()); TOTAL = r
 CAP = [(w, a, b, i) for i in story.VO if i != "laugh" for w, a, b in story.words(i)]
 for k in range(len(CAP) - 1):
     w, a, b, i = CAP[k]; nx = CAP[k + 1]; CAP[k] = (w, a, nx[1] if nx[3] == i and nx[1] - b < .5 else b + .18, i)
+for k, (w, a, b, i) in enumerate(CAP):                                # a word never hangs over into the next shot
+    for c in story.CUTS:
+        if a < c - .12 and c - .03 < b <= c + .45: CAP[k] = (w, a, c, i)
 def font(name, size, wt=None):
     f = ImageFont.truetype(os.path.join(F, name), size)
     if wt:
         try: ax = f.get_variation_axes(); f.set_variation_by_axes([wt if a["name"] in (b"Weight", "Weight") else a["default"] for a in ax])
         except Exception: pass
     return f
-def src(k): n = [q for q in story.NAMES if START[q] <= k][-1]; return n, os.path.join("frames", n, "%04d.png" % (k - START[n]))
+def src(k):
+    n = [q for q in story.NAMES if START[q] <= k][-1]; i = k - START[n]; full = round(story.SHOTS[n][1] * FPS) - START[n]; f = lambda j: os.path.join("frames", n, "%04d.png" % j)
+    return n, f(i - 1) if i == full - 1 and i and not os.path.exists(f(i)) else f(i)      # rounding can leave a shot one picture short: hold its last one
 def grade(x, cool):
     x = x.astype(np.float32) / 255; g = cv2.GaussianBlur(np.clip(x - .62, 0, 1), (0, 0), 22); x = 1 - (1 - x) * (1 - g * .55); x = np.clip((x - .025) * 1.05, 0, 1); x = x ** .86 if cool else x; x = x + (.24 if cool else .38) * (x * x * (3 - 2 * x) - x)
     l = x.mean(2, keepdims=True); sat = 1.10 if cool else 1.16; x = l + (x - l) * sat; sh, hi = ((.97, .995, 1.06), (1.0, 1.0, 1.0)) if cool else ((1.0, .985, 1.02), (1.045, 1.01, .945)); t = np.clip(l, 0, 1); x = x * (np.float32(sh) * (1 - t) + np.float32(hi) * t)
@@ -45,7 +50,7 @@ def frame(k):
     if .25 < q < 1.95: a = min(1, (q - .25) / .2, (1.95 - q) / .25); im = text(im, (540, 330), "THREE WEEKS EARLIER", font("Montserrat-800.ttf", 56), (255, 255, 255), 0, 1, a, 14, track=8)
     for w, a, b, i in CAP:
         if a <= t + 1e-6 < b:
-            p = min(1, (t - a) / .1); sc = .82 + .18 * p + .07 * np.sin(np.pi * p); col = {"m1": (255, 214, 226), "b1": (196, 224, 255)}.get(i, (255, 255, 255)); im = text(im, (540, 1590 if n == "F_letter" and t < story.SHOTS[n][0] + 1.35 else CAPY.get(n, 1370)), w, font("NotoSans.ttf", 100, 800), col, 11, sc, 1, 0)
+            p = min(1, (t - a) / .1); sc = .82 + .18 * p + .07 * np.sin(np.pi * p); col = (255, 255, 255); im = text(im, (540, 1590 if n == "F_letter" and t < story.SHOTS[n][0] + 1.35 else CAPY.get(n, 1370)), w, font("NotoSans.ttf", 100, 800), col, 11, sc, 1, 0)
     return im
 CAPY = dict(R_table=1500, S_stranger=1560, G_reveal=1400)
 def work(k): im = frame(k); return None if im is None else im.tobytes()
@@ -58,7 +63,7 @@ if __name__ == "__main__":
     K = range(TOTAL); out = "between_the_lines_scenes_1-2.mp4"; snd = "audio/final_audio.wav"
     if "--range" in a:                                                  # --range 3.3,13.7 test.mp4 = one piece of the film
         i = a.index("--range"); t0, t1 = map(float, a[i + 1].split(",")); out = a[i + 2]; K = range(round(t0 * FPS), round(t1 * FPS)); snd = "audio/part.wav"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "audio/final_audio.wav", "-af", "atrim=%.4f:%.4f,asetpts=PTS-STARTPTS,afade=t=in:d=.03,afade=t=out:st=%.3f:d=.25" % (t0, t1, t1 - t0 - .25), snd], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "audio/final_audio.wav", "-af", "atrim=%.4f:%.4f,asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st=%.3f:d=0.25" % (t0, t1, t1 - t0 - .25), snd], check=True)
     gone = [k for k in K if not os.path.exists(src(k)[1])]; assert not gone, "%d pictures not drawn yet, first %s" % (len(gone), src(gone[0])[1])
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", "30", "-i", "-", "-i", snd, "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     with ProcessPoolExecutor(4) as ex:

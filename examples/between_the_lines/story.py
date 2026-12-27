@@ -61,7 +61,7 @@ def C_exams(s, st):
     m = s.actor("mira", x0 - 1.3, 4.45, 180, face="smug"); m.key(0, {"rarm.swing": 100, "rarm.raise": 14, "torso.pitch": 4}); m.move(.18, .16, {"rarm.swing": 47, "rarm.raise": 4, "torso.pitch": 17}, ease="in"); m.move(1.35, .35, {"rarm.swing": 34, "torso.pitch": 10})
     def f(t):
         u = max(0, min(1, (t - .1) / .24)); u = 1 - (1 - u) ** 3; e.location = (x0 - .64, y0 + 1.7 * (1 - u), 2.475 + .9 * (1 - u)); e.rotation_euler = (math.radians(90 + 25 * (1 - u)), 0, math.radians(-5 + 14 * (1 - u)))
-    s.hooks.append(f); s.cam = Cam(K(0, (x0 + .15, 4.9, 7.0), (x0, 1.75, 2.45), 45, (x0, y0, 2.45), 2.2, -3), K(s.D, (x0 + .05, 4.5, 6.6), (x0, 1.72, 2.45), 43, (x0, y0, 2.45), 2.2, -1))
+    s.hooks.append(f); s.cam = Cam(K(0, (x0 + .05, 4.9, 7.0), (x0 - .08, 1.75, 2.45), 50, (x0, y0, 2.45), 2.2, -3), K(s.D, (x0 - .05, 4.6, 6.75), (x0 - .08, 1.74, 2.45), 48, (x0, y0, 2.45), 2.2, -1))
 def D_smug(s, st):
     st.classroom(); s.st.area((6.2, 0, 7), (4.8, 4, 4), 3, 3, 170, "#ffe6c4"); m = s.actor("mira", 4.9, 4.4, 168, face="smug", look=(0, .25)); m.talk = [(a, b) for _, a, b in words("m1")]; m.key(0, {"torso.pitch": 9, "head.nod": 0, "arms.swing": -28, "arms.raise": -8, "head.tilt": -3}); m.move(.15, .3, {"head.tilt": 9, "torso.pitch": 15, "head.nod": -5}); m.move(1.05, .25, {"head.tilt": -5, "head.turn": 8})
     s.cam = Cam(K(0, (6.2, -1.2, 3.9), (4.72, 4.0, 3.9), 37, (4.95, 3.7, 4.2), .9, 2), K(s.D, (6.05, -.6, 3.85), (4.72, 4.0, 4.0), 35, (4.95, 3.7, 4.2), .9, 0))
