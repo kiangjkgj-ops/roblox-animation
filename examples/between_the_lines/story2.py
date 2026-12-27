@@ -21,6 +21,13 @@ def lerp(t, a, b): return ease(max(0, min(1, (t - a) / (b - a))))
 def hold(s, st, a, img, w=1.0, asp=1.25, loc=(0, 1.62, .50), rot=(44, 0, 180)):
     """a sheet in both hands (arms.swing 88, twist 24)"""
     e = st.empty("letter", s.rig[a.name].joints["Torso"], loc, rot); st.plane_img(st.img(img, .8), w, w * asp, e, bend=.05); st.plane_img(st.mat("#f3e8cc", .85, .05), w, w * asp, e, (0, -.012, 0), bend=.05); return e
+def clear(x, y, r=.9, zmin=-1, zmax=9, big=5):
+    """take the set pieces standing around (x, y) out of the picture"""
+    import bpy, mathutils; bpy.context.view_layer.update()
+    for o in bpy.data.objects:
+        if o.type == "MESH":
+            q = [o.matrix_world @ mathutils.Vector(c) for c in o.bound_box]; m = sum(q, mathutils.Vector()) / 8
+            if abs(m.x - x) < r and abs(m.y - y) < r and zmin < m.z < zmax and max(max(v[i] for v in q) - min(v[i] for v in q) for i in (0, 1)) < big: o.hide_render = True
 def headless(s, n): J = s.rig[n].joints["Head"]; [setattr(o, "hide_render", True) for o in J.children_recursive if o.type == "MESH"]
 def key_light(st, a, tgt, e=70, c="#ffe6c4", s=2.5): st.area(a, tgt, s, s, e, c)
 READ = {"arms.swing": 88, "arms.twist": 24, "head.nod": 14}; LOW = {"arms.swing": 50, "arms.twist": 24, "head.nod": 12}
@@ -48,7 +55,7 @@ def T_stare(s, st):
 def T_seat(s, st):
     st.classroom(); classmates(s, 9); m = s.actor("mira", st.NX, 0, 8, face="smug", look=(.1, 0), sit=SITZ); m.key(0, {"arms.swing": 40, "arms.twist": 14}); m.move(.25, .3, {"arms.swing": 66, "arms.twist": 58, "torso.pitch": -7, "head.nod": -8, "head.tilt": -6}); s.face(m, .75, "proud"); m.move(.75, .3, {"head.tilt": 7, "head.nod": -12})
     n = s.actor("noah", 2.9, 4.7, -46, face="shock", look=(.5, -.2)); n.key(0, {"head.turn": -14}); n.move(1.0, .25, {"head.turn": 34, "head.nod": 3, "torso.pitch": 4}); s.face(n, 1.05, "deadpan", (-.2, 0)); key_light(st, (4, 11, 7), (5, 1, 3.5), 200)
-    s.cam = Cam(K(0, (6.6, 15.2, 5.0), (4.55, 1.5, 3.7), 48, (5, 2.5, 4), 2.4), K(s.D, (6.2, 14.2, 4.8), (4.45, 1.5, 3.8), 46, (5, 2.5, 4), 2.4))
+    s.cam = Cam(K(0, (6.5, 14.5, 5.0), (4.55, 1.5, 3.7), 49, (5, 2.5, 4), 2.4), K(s.D, (6.2, 14.0, 4.8), (4.45, 1.5, 3.8), 46, (5, 2.5, 4), 2.4))
 def tapping(s, st, n):
     e = st.pencil(s.rig["noah"].joints["Right Arm"], (.5, -.46, -1.64), (-88, 0, 8), 1.15)
 def tap_arm(n, t0=0): n.layer(lambda a, t: {"rarm.swing": 7 * abs(math.sin((t + t0) * 14))})
@@ -57,7 +64,7 @@ def T_tap(s, st):
     s.cam = Cam(K(0, (6.0, 6.6, 3.7), (7.05, .6, 3.0), 48, (7.0, 1.4, 3.2), 2.2, -3), K(s.D, (6.1, 6.0, 3.8), (7.0, .5, 3.2), 45, (7.0, 1.2, 3.4), 2.2, 0))
 def vein(s, st, n, t0):
     """the red anime anger mark, popping up beside the hair"""
-    e = st.empty("vein", s.rig[n].joints["Head"], (-.66, .72, 1.28), (0, 0, 0)); M = st.Mesh(); m = st.emit("#e02433", 1.5)
+    e = st.empty("vein", s.rig[n].joints["Head"], (.10, .74, 1.30), (0, 0, 0)); M = st.Mesh(); m = st.emit("#e02433", 1.5)
     for a in (-1, 1):
         for b in (-1, 1): p = [(a * .27, b * .08), (a * .12, b * .10), (a * .10, b * .12), (a * .08, b * .27)]; [M.cyl(m, (u[0], 0, u[1]), (v[0], 0, v[1]), .035, n=6) for u, v in zip(p, p[1:])]
     M.build("vein", e, 0); s.hooks.append(lambda t: setattr(e, "scale", (max(1e-3, (1 + .16 * math.sin(t * 30)) * min(1, max(0, (t - t0) / .1))),) * 3))
@@ -133,7 +140,7 @@ def V_fade(s, st):
     st.classroom("cool"); classmates(s, 9); m = s.actor("mira", st.MX, 0, -4, face="smug", look=(0, .6), sit=SITZ); m.key(0, {**READ, "head.nod": 10, "torso.pitch": -2}); s.face(m, .7, "fading", (0, .6), "smile"); s.face(m, 1.15, "fading", (0, .6)); s.face(m, 1.8, "hurt", (0, .7)); m.move(.8, 1.3, {"head.nod": 15, "torso.pitch": 5, "arms.swing": 82}); s.late = lambda: hold(s, st, m, "exam_84.png", .9, 1.3, (0, 1.62, .36)); key_light(st, (4.4, 6, 6.5), (st.MX, 0, 3.8), 80, "#dfe8ff")
     s.cam = Cam(K(0, (4.3, 7.2, 4.4), (3.1, 0, 3.75), 38, (3.1, .55, 4.0), .9), K(s.D, (3.9, 5.2, 4.3), (3.1, 0, 3.9), 34, (3.1, .55, 4.0), .9))
 def V_whisper(s, st):
-    st.classroom("cool"); m = s.actor("mira", st.MX, 0, 0, face="hurt", look=(0, .7), sit=SITZ); m.key(0, {"head.nod": 18, "torso.pitch": 7, "arms.swing": 24})
+    st.classroom("cool")
     for k, (x, y, w, f, kd) in enumerate(((3.0, -4.2, -36, "curious", 5), (6.4, -4.2, 38, "shock", 1), (-2.6, -4.2, -30, "sad", 3), (3.1, -8.4, 0, "curious", 2), (6.6, -8.4, 10, "neutral", 4))):
         a = s.actor("c%d" % k, x, y, w * .4, kind=("bg", kd), face=f, look=(.6 if w < 0 else -.6, .1), sit=SITZ); a.key(0, {"head.turn": w * .45, "arms.swing": 46, "arms.twist": 14})
         if k < 2: q = 1 if k == 0 else -1; arm = "rarm" if q > 0 else "larm"; a.move(.05, .25, {"torso.roll": 7 * q, "head.tilt": 6 * q}); a.talk = [(s.t0 + .15 + .6 * k, s.t0 + .75 + .7 * k)]
@@ -150,7 +157,7 @@ def V_find(s, st):
         s.hooks.append(f)
     s.late = late; s.cam = Cam(K(0, (-2.0, 7.4, 5.0), (2.0, -1, 3.9), 43, (2.2, -.4, 4.4), 1.1), K(s.D, (-1.0, 6.0, 4.9), (2.0, -1, 4.05), 39, (2.2, -.4, 4.4), 1.1))
 def V_ins(s, st):
-    st.library("rain"); rain(s, st); n = s.actor("noah", 1.6, st.SY, 0, face="soft"); n.key(0, READ); s.late = lambda: (hold(s, st, n, "note_dis.png"), headless(s, "noah")); pov(s, 1.6, st.SY, 0, -2, .16, 57, 52); key_light(st, (1.6, -3.6, 7), (1.6, .6, 3.5), 60, "#ffe8cc", 2)
+    st.library("rain"); rain(s, st); n = s.actor("noah", 1.6, st.SY, 0, face="soft"); n.key(0, READ); s.late = lambda: (hold(s, st, n, "note_dis.png"), headless(s, "noah")); pov(s, 1.6, st.SY, 0, -2, .08, 58, 56); key_light(st, (1.6, -3.6, 7), (1.6, .6, 3.5), 60, "#ffe8cc", 2)
 def V_stop(s, st):
     st.library("rain"); rain(s, st); n = s.actor("noah", 1.6, st.SY, -10, face="soft", look=(0, .7)); n.key(0, LOW); s.face(n, .5, "fading", (0, .7), "flat"); s.face(n, 1.5, "hurt", (0, .7)); n.move(.6, 1.2, {"head.nod": 17, "torso.pitch": 4}); s.late = lambda: hold(s, st, n, "note_dis.png", 1.0, 1.25, (0, 1.62, .02), (38, 0, 180)); key_light(st, (-1, 6, 7), (1.6, -1, 4.2), 280, "#ffdcb4")
     s.cam = Cam(K(0, (-.4, 5.6, 4.6), (1.5, -1, 4.2), 38, (1.6, -.5, 4.5), .8), K(s.D, (.1, 4.2, 4.5), (1.5, -1, 4.35), 34, (1.6, -.5, 4.5), .8))
@@ -169,7 +176,7 @@ def writing(s, st, pens, folder, w, dur, sunny=False):
     s.hooks.append(f)
 def V_pen(s, st): writing(s, st, "pens_v.json", "v", 1.75, 1.6); topcam(s, 4.9, 4.6, 2, 0, dy=.05)
 def V_read(s, st):
-    st.classroom("sunset"); m = s.actor("mira", st.MX, 0, -6, face="fading", look=(0, .7), sit=SITZ); m.key(0, READ); s.face(m, 1.4, "teary", (0, .6)); m.move(1.2, .6, {"head.tilt": 5}); s.late = lambda: hold(s, st, m, "note_owe.png"); key_light(st, (8.8, 5, 5.5), (st.MX, 0, 3.8), 100, "#ffb070")
+    st.classroom("sunset"); clear(9.4, -11); m = s.actor("mira", st.MX, 0, -6, face="fading", look=(0, .7), sit=SITZ); m.key(0, READ); s.face(m, 1.4, "teary", (0, .6)); m.move(1.2, .6, {"head.tilt": 5}); s.late = lambda: hold(s, st, m, "note_owe.png"); key_light(st, (8.8, 5, 5.5), (st.MX, 0, 3.8), 100, "#ffb070")
     s.cam = Cam(K(0, (-3.2, 12.2, 5.8), (4.0, 0, 4.0), 46, (3.1, .4, 3.8), 3), K(s.D, (-1.8, 10.4, 5.3), (3.8, 0, 3.95), 42, (3.1, .4, 3.8), 3))
 def V_tear(s, st):
     st.classroom("sunset"); m = s.actor("mira", st.MX, 0, -14, face="teary", look=(0, .4), sit=SITZ); m.key(0, {"arms.swing": 72, "arms.twist": 24, "head.nod": 9}); m.noblink = 1; [s.face(m, .5 + .13 * k, "cry%d" % k, (0, .4 - .05 * k), "wobble") for k in range(5)]
@@ -187,7 +194,7 @@ def W_pick(s, st):
     def f(t): u = lerp(t, .05, .5); w = lerp(t, .62, 1.15); e.location = (x + .98 + .9 * (1 - u) + .1 * w, y + .15 + 1.2 * (1 - u), .42 + 2.2 * (1 - u) + 1.3 * w); e.rotation_euler = (R_(-28), R_(24), 0); p.location = (x + .1 * w, y, .07 + 1.3 * w); p.rotation_euler = (R_(90 - 26 * w), 0, R_(8 - 8 * w))
     s.hooks.append(f); key_light(st, (x - 1, y + 3, 6), (x, y, .3), 90, "#ffe6c4", 2); s.cam = Cam(K(0, (x - .1, y + 3.5, 4.6), (x - .1, y - .15, .2), 40, (x, y, .2), 3), K(s.D, (x, y + 3.0, 4.6), (x, y, .75), 38, (x, y, 1.0), 3))
 def W_note(s, st):
-    st.classroom(); n = s.actor("noah", 4.6, 4.4, 0, face="curious"); n.key(0, READ); n.layer(lambda a, t: {"arms.swing": .5 * math.sin(t * 40)} if t > 1.3 else {}); s.late = lambda: (hold(s, st, n, "note_too.png", 1.1), headless(s, "noah")); pov(s, 4.6, 4.4, 0, 3, .16, 58, 50, (0, .04)); key_light(st, (4.8, 3.2, 7), (4.6, 6, 3.4), 45, "#ffecd0", 2)
+    st.classroom(); n = s.actor("noah", 4.6, 4.4, 0, face="curious"); n.key(0, READ); n.layer(lambda a, t: {"arms.swing": .5 * math.sin(t * 40)} if t > 1.3 else {}); s.late = lambda: (hold(s, st, n, "note_too.png", 1.1), headless(s, "noah")); pov(s, 4.6, 4.4, 0, 3, .12, 58, 53, (0, .04)); key_light(st, (4.8, 3.2, 7), (4.6, 6, 3.4), 45, "#ffecd0", 2)
 def W_shock(s, st):
     st.classroom(); classmates(s, 9); n = s.actor("noah", 4.8, 4.4, -6, face="curious", look=(0, .6)); n.key(0, LOW); s.face(n, .45, "shock", (0, .5)); s.face(n, .95, "shock", (0, 0)); n.move(.5, .9, {"head.nod": 0, "torso.pitch": -4}); n.noblink = 1; s.face(n, 1.12, "horror", (0, 0), "o"); n.layer(lambda a, t: {"head.tilt": 1.3 * math.sin(t * 44)} if t > 1.1 else {}); s.late = lambda: hold(s, st, n, "note_too.png", 1.0, 1.25, (0, 1.62, .02), (38, 0, 180)); key_light(st, (3.4, 10, 6), (4.8, 4.4, 4.5), 110)
     s.cam = Cam(K(0, (3.7, 11.8, 4.7), (4.8, 4.4, 4.2), 40, (4.7, 5, 4.5), 1.0), K(s.D, (4.4, 8.3, 4.6), (4.8, 4.4, 4.5), 30, (4.7, 5, 4.5), 1.0))
@@ -219,7 +226,7 @@ def X_open(s, st):
     evening(s, st); n = s.actor("noah", *NP, 0, face="curious", look=(0, .7), sit=-.35); n.key(0, {"arms.swing": 58, "arms.twist": 16, "head.nod": 16, "torso.pitch": 8}); n.move(.05, .35, {"arms.swing": 66, "arms.twist": 4}); s.face(n, .8, "shock", (0, .7)); n.move(.8, .14, {"head.nod": 9, "torso.pitch": 2, "arms.swing": 56}); s.face(n, 1.2, "shock", (0, .5)); table_book(st, "note_took.png"); key_light(st, (-3, -14, 7), (.3, -21, 3.6), 280, "#ffc890", 3); key_light(st, (.3, -18.6, 4.4), (.3, -21.4, 4.2), 14, "#ffe2b0", 1); s.cam = Cam(K(0, (-1.5, -15.2, 4.9), (.3, -21.4, 3.6), 40, (.3, -21.4, 4), 1.4), K(s.D, (-1.0, -16.2, 4.7), (.3, -21.4, 3.8), 36, (.3, -21.4, 4), 1.2))
 def ots(s, st, face="blank"):
     evening(s, st); n = s.actor("noah", *NP, 0, face=face, sit=-.35); n.key(0, {"arms.swing": 56, "arms.twist": 4, "head.nod": 12, "torso.pitch": 6}); s.late = lambda: headless(s, "noah"); table_book(st, "note_took.png"); return n
-def X_msg(s, st): ots(s, st); key_light(st, (1.6, -21.5, 6.6), (.3, -19.7, 2.7), 60, "#ffe0b4", 1.6); s.cam = Cam(K(0, (.3, -21.9, 5.7), (.3, -19.72, 2.7), 41, (.3, -19.75, 2.8), 4, 2), K(s.D, (.3, -21.7, 5.25), (.3, -19.72, 2.75), 38, (.3, -19.75, 2.8), 4))
+def X_msg(s, st): ots(s, st); key_light(st, (1.6, -21.5, 6.6), (.3, -19.7, 2.7), 60, "#ffe0b4", 1.6); s.cam = Cam(K(0, (.3, -21.9, 5.7), (.3, -19.72, 2.7), 41, (.3, -19.75, 2.8), 4, 2), K(s.D, (.3, -21.75, 5.35), (.3, -19.72, 2.75), 41, (.3, -19.75, 2.8), 4))
 MP = (-.5, -9.6)
 def X_rise(s, st):
     ots(s, st); m = s.actor("mira", *MP, 176, face="smug", look=(0, 0)); m.key(0, {"arms.swing": -30, "arms.twist": -8, "head.tilt": 5}); m.move(2.4, .4, {"head.tilt": -6, "torso.roll": -3}); key_light(st, (-1.2, -17, 6.5), (MP[0], MP[1], 4), 210, "#ffc890", 2.5); a = (.3, -22.0, 5.4)
@@ -231,8 +238,8 @@ def X_red(s, st):
 def X_soft(s, st):
     evening(s, st); m = s.actor("mira", *MP, 172, face="smug", look=(0, 0)); m.key(0, {"arms.swing": -30, "arms.twist": -8, "head.tilt": -4}); s.face(m, .45, "shy", (.5, .3), "small"); m.move(.45, .4, {"head.turn": 14, "head.nod": 7}); s.face(m, 1.15, "tender", (0, 0)); m.move(1.05, .4, {"head.turn": 0, "head.nod": 2, "head.tilt": 6}); key_light(st, (-2.5, -15, 6.5), (MP[0], MP[1], 4.2), 130, "#ffc898", 2.5); s.cam = Cam(K(0, (.35, -15.6, 4.6), (-.4, -9.6, 4.45), 32, (-.5, -10.1, 4.5), .8), K(s.D, (.15, -14.9, 4.6), (-.4, -9.6, 4.5), 30, (-.5, -10.1, 4.5), .8))
 def X_eyes(s, st):
-    import bpy, mathutils; bpy.context.view_layer.update(); st.library("eve"); bpy.context.view_layer.update(); [setattr(o, "hide_render", True) for o in bpy.data.objects if o.name.startswith("chair")]; [setattr(o, "hide_render", True) for o in bpy.data.objects if o.type == "MESH" and -3 < sum((o.matrix_world @ mathutils.Vector(c)).x for c in o.bound_box) / 8 < 3 and -21.5 < sum((o.matrix_world @ mathutils.Vector(c)).y for c in o.bound_box) / 8 < -17 and 2.6 < sum((o.matrix_world @ mathutils.Vector(c)).z for c in o.bound_box) / 8 < 5]; n = s.actor("noah", .4, -22.1, 42, face="flush", look=(-.3, 0)); m = s.actor("mira", .4, -16.4, 138, face="tender", look=(.3, 0)); n.key(0, {"arms.swing": 6, "head.turn": -10}); m.key(0, {"arms.swing": -22, "head.turn": 10, "head.tilt": 4}); s.face(n, 1.3, "love", (-.4, 0), "wobble"); n.move(1.2, .5, {"head.tilt": -5}); m.move(2.2, .5, {"head.tilt": -4}); s.face(m, 2.9, "relief", (.3, 0)); s.face(n, 3.0, "love", (-.4, 0)); table_book(st, "note_took.png"); key_light(st, (-8, -19.2, 7), (.6, -19.2, 4), 380, "#ffc890", 3.5)
-    s.cam = Cam(K(0, (-14.6, -19.2, 4.9), (.6, -19.2, 4.2), 54, (.4, -19.2, 4.5), 2.2), K(s.D, (-13.6, -19.2, 4.8), (.6, -19.2, 4.3), 52, (.4, -19.2, 4.5), 2.2))
+    import bpy, mathutils; bpy.context.view_layer.update(); st.library("eve"); bpy.context.view_layer.update(); [setattr(o, "hide_render", True) for o in bpy.data.objects if o.name.startswith("chair")]; [setattr(o, "hide_render", True) for o in bpy.data.objects if o.type == "MESH" and -3 < sum((o.matrix_world @ mathutils.Vector(c)).x for c in o.bound_box) / 8 < 3 and -21.5 < sum((o.matrix_world @ mathutils.Vector(c)).y for c in o.bound_box) / 8 < -17 and 2.6 < sum((o.matrix_world @ mathutils.Vector(c)).z for c in o.bound_box) / 8 < 5]; clear(-3.7, -16.6, 1.2); n = s.actor("noah", -3.3, -21.6, 38, face="flush", look=(-.3, 0)); m = s.actor("mira", -3.3, -16.8, 142, face="tender", look=(.3, 0)); n.key(0, {"arms.swing": 6, "head.turn": -10}); m.key(0, {"arms.swing": -22, "head.turn": 10, "head.tilt": 4}); s.face(n, 1.3, "love", (-.4, 0), "wobble"); n.move(1.2, .5, {"head.tilt": -5}); m.move(2.2, .5, {"head.tilt": -4}); s.face(m, 2.9, "relief", (.3, 0)); s.face(n, 3.0, "love", (-.4, 0)); table_book(st, "note_took.png"); key_light(st, (-9, -19.2, 7.5), (-3.2, -19.2, 4), 300, "#ffc890", 3.5)
+    s.cam = Cam(K(0, (-14.8, -19.2, 4.9), (-3, -19.2, 4.1), 57, (-3.4, -19.2, 4.5), 2.2), K(s.D, (-13.8, -19.2, 4.8), (-3, -19.2, 4.25), 55, (-3.4, -19.2, 4.5), 2.2))
 def W_flash(s, st): raise SystemExit("made of finished pictures in finish.py")
 X_black = W_flash
 _s.__dict__.update({k: v for k, v in globals().items() if k[:2] in ("T_", "U_", "V_", "W_", "X_") and callable(v)})
