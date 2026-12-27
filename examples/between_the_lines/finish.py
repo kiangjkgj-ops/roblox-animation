@@ -10,6 +10,7 @@ for k in range(len(CAP) - 1):
 for k, (w, a, b, i) in enumerate(CAP):                                # a word never hangs over into the next shot
     for c in story.CUTS:
         if a < c - .12 and c - .03 < b <= c + .45: CAP[k] = (w, a, c, i)
+DUSK = set("V_read V_tear X_alone X_open X_red X_eyes".split())          # sunset shots: lift the shadows
 def font(name, size, wt=None):
     f = ImageFont.truetype(os.path.join(F, name), size)
     if wt:
@@ -53,7 +54,7 @@ def frame(k):
     n, fp = src(k); t = k / FPS
     if n == "X_black": return card(k)
     if not os.path.exists(fp): return None
-    x = np.asarray(Image.open(fp).convert("RGB").resize((W, Hh), Image.LANCZOS)); b = cv2.GaussianBlur(x, (0, 0), 1.5).astype(np.float32); x = np.clip(x + .45 * (x - b), 0, 255); x = grade(x, n in COOL)
+    x = np.asarray(Image.open(fp).convert("RGB").resize((W, Hh), Image.LANCZOS)); b = cv2.GaussianBlur(x, (0, 0), 1.5).astype(np.float32); x = np.clip(x + .45 * (x - b), 0, 255); x = (x / 255) ** .80 * 255 if n in DUSK else x; x = grade(x, n in COOL)
     v = t - story.SHOTS[n][0]
     if n in ("U_horn", "U_horm") and v > .08: x = speed(x, min(1, (v - .08) / .08), k // 2, .85)
     if n == "T_stare" and v > .52: x = speed(x, min(1, (v - .52) / .1), k // 2, .5)
