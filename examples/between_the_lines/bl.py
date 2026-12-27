@@ -190,7 +190,7 @@ class Student:
                 vs, fs = [], []; n, m = 12, 7
                 for i in range(m + 1):
                     u = i / m; h, dp = .085 + .20 * math.sin(min(1, u * 1.15) * 1.65), .07 + .11 * math.sin(math.pi * min(1, u * .92 + .06))
-                    for k in range(n): a = 2 * math.pi * k / n; vs.append((q * (.05 + .50 * u), .74 + dp * math.cos(a), .66 - .05 * u + h * math.sin(a) * (1 + .12 * math.cos(3 * a))))
+                    for k in range(n): a = 2 * math.pi * k / n; vs.append((q * (.05 + .40 * u), .74 + dp * math.cos(a), .66 - .05 * u + h * math.sin(a) * (1 + .12 * math.cos(3 * a))))
                 for i in range(m): fs += [(i * n + k, i * n + (k + 1) % n, (i + 1) * n + (k + 1) % n, (i + 1) * n + k)[::q] for k in range(n)]
                 fs += [tuple(range(n))[::-q], tuple(range(m * n, m * n + n))[::q]]; b(Mesh().add(burg, vs, fs), T, 0)
                 M = Mesh(); M.poly(burg, [(q * .02, .62), (q * .15, .60), (q * .40, .02), (q * .24, .08), (q * .13, -.02)], .66, .72); b(M, T, .015)
@@ -223,6 +223,10 @@ class Student:
         for a in d["accessories"][:1]:
             hr = RI.make_mesh(name + "_acc", a, hair_mat(os.path.join(av, a["texture"]), lo, hi), col); hr.parent = ho; O.append(hr)
             if main == "noah": hr.location = (0, -.05, .17); hr.scale = (1.05, 1.03, 1.0)
+            if main == "mira":                                          # long front locks lie on the cardigan instead of inside it
+                for v in hr.data.vertices:
+                    if v.co.y > -.15:
+                        u = max(0, min(1, (-.20 - v.co.z) / .34)); v.co.y += (.34 + .10 * max(0, min(1, (-.8 - v.co.z) / 1.0))) * u * u * (3 - 2 * u)
             if main == "mira":                                          # soft fringe: thin curved locks
                 M = Mesh(); hmt = hr.data.materials[0]
                 for x0, x1, z1, w in ((.10, .30, .13, .10), (-.02, .13, .17, .09), (-.12, -.06, .15, .09), (-.22, -.27, .12, .10), (.20, .44, .06, .09), (-.30, -.46, .05, .09), (-.40, -.58, -.02, .13), (.32, .50, .0, .10)):

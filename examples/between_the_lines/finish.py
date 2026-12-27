@@ -55,8 +55,12 @@ if __name__ == "__main__":
         os.makedirs("stills", exist_ok=True)
         for k in map(int, a[a.index("--stills") + 1].split(",")): im = frame(k); im and im.save("stills/%04d.png" % k)
         sys.exit()
-    gone = [k for k in range(TOTAL) if not os.path.exists(src(k)[1])]; assert not gone, "%d pictures not drawn yet, first %s" % (len(gone), src(gone[0])[1])
-    out = "between_the_lines_scenes_1-2.mp4"; p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", "30", "-i", "-", "-i", "audio/final_audio.wav", "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    K = range(TOTAL); out = "between_the_lines_scenes_1-2.mp4"; snd = "audio/final_audio.wav"
+    if "--range" in a:                                                  # --range 3.3,13.7 test.mp4 = one piece of the film
+        i = a.index("--range"); t0, t1 = map(float, a[i + 1].split(",")); out = a[i + 2]; K = range(round(t0 * FPS), round(t1 * FPS)); snd = "audio/part.wav"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "audio/final_audio.wav", "-af", "atrim=%.4f:%.4f,asetpts=PTS-STARTPTS,afade=t=in:d=.03,afade=t=out:st=%.3f:d=.25" % (t0, t1, t1 - t0 - .25), snd], check=True)
+    gone = [k for k in K if not os.path.exists(src(k)[1])]; assert not gone, "%d pictures not drawn yet, first %s" % (len(gone), src(gone[0])[1])
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", "30", "-i", "-", "-i", snd, "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     with ProcessPoolExecutor(4) as ex:
-        for q in ex.map(work, range(TOTAL), chunksize=4): p.stdin.write(q)
+        for q in ex.map(work, K, chunksize=4): p.stdin.write(q)
     p.stdin.close(); assert p.wait() == 0; print("FINISHED", out)
