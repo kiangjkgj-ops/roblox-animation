@@ -159,10 +159,11 @@ class Student:
     """who: noah | mira | (hair avatar, girl?, hair colours, skin)"""
     def __init__(s, name, kind, outline=.022):
         s.name = name; main = kind if isinstance(kind, str) else None
-        hair, girl, (lo, hi), skin = dict(noah=("remy", False, ("#2c1a12", "#6a4229"), SKIN), mira=("nora", True, ("#35201a", "#8a5a3e"), "#f5cbab"))[main] if main else kind
-        s.face_kind = "mira" if girl else "noah"; root = s.root = empty(name + "_root"); J = s.joints = {}; J["Torso"] = empty("t", root, (0, 0, 3)); T = J["Torso"]
+        hair, girl, (lo, hi), skin = dict(noah=("remy", False, ("#2c1a12", "#6a4229"), SKIN), mira=("nora", True, ("#35201a", "#8a5a3e"), "#f5cbab"), old=("grandma", True, ("#8c8a90", "#e8e6ea"), "#eec4a4"))[main] if main else kind
+        s.face_kind = "old" if main == "old" else "mira" if girl else "noah"; root = s.root = empty(name + "_root"); J = s.joints = {}; J["Torso"] = empty("t", root, (0, 0, 3)); T = J["Torso"]
         for n, p in (("Head", (0, 0, 1)), ("Left Arm", (-1, 0, .5)), ("Right Arm", (1, 0, .5)), ("Left Leg", (-.5, 0, -1)), ("Right Leg", (.5, 0, -1))): J[n] = empty(n, T, p)
-        navy, wh, sk, gold = cloth(NAVY), cloth(WHITE), mat(skin, .55, .05, 1.2), mat(GOLD, .3, .1, metal=.85); lap = cloth("#1b2647"); cream = cloth(CREAM, rib=5.5); rib = cloth("#e6cf a5".replace(" ", ""), rib=11); burg = cloth(BURG); card = girl
+        navy, wh, sk, gold = cloth(NAVY), cloth(WHITE), mat(skin, .55, .05, 1.2), mat(GOLD, .3, .1, metal=.85); lap = cloth("#1b2647"); cream = cloth(CREAM, rib=5.5); rib = cloth("#e6cf a5".replace(" ", ""), rib=11); burg = cloth(BURG); card = girl; old = main == "old"
+        if old: cream, rib, burg = cloth("#6a7a5c", rib=5.5), cloth("#55644a", rib=11), cloth("#b08848")
         O = []; b = lambda M, par, bv=.05, sg=3: O.extend(M.build(name, par, bv, sg))
         # torso
         M = Mesh(); M.box(wh, (0, 0, 0), (2, 1, 2)); b(M, T, .08)
@@ -180,7 +181,7 @@ class Student:
         M = Mesh()
         for z in ((-.18, -.5, -.82) if card else (-.28, -.58)): M.cyl(gold if not card else mat("#8a5a34", .35, .1), (.185 if card else .2, .56, z), (.185 if card else .2, .66 if card else .625, z), .06, n=14)
         b(M, T, .012, 2)
-        O.append(plane_img(img("crest.png", .6, alpha=True), .34, .39, T, (-.68, .60 if not card else .645, .30 if not card else .28)))
+        if not old: O.append(plane_img(img("crest.png", .6, alpha=True), .34, .39, T, (-.68, .60 if not card else .645, .30 if not card else .28)))
         # collar + neckwear
         M = Mesh()
         for q in (-1, 1): M.poly(wh, [(q * .04, .93), (q * .46, 1.14), (q * .60, .92), (q * .42, .62)] if main != "noah" else [(q * .12, .84), (q * .46, 1.14), (q * .66, .92), (q * .46, .56)], .5, .66 if card else .60)
@@ -213,7 +214,7 @@ class Student:
                 for k in range(n):
                     t = 2 * math.pi * k / n; cx, sy = math.cos(t), math.sin(t); r = 1 / (abs(cx) ** 6 + abs(sy) ** 6) ** (1 / 6); f = 1 + amp * ((k % 4) / 3 - .5); o.append((a * cx * r * f, c * sy * r * f, z))
                 return o
-            for m_, z0, z1, off in ((cloth(NAVY), -.80, -1.98, 0), (gold, -1.78, -1.83, .012)):
+            for m_, z0, z1, off in ((cloth("#5c4038" if old else NAVY), -.80, -1.98, 0), (gold, -1.78, -1.83, .012)):
                 g = lambda z: (z + .80) / -1.18; a, c = ring(z0, 1.045 + .34 * g(z0) + off, .545 + .34 * g(z0) + off, .02 + .06 * g(z0)), ring(z1, 1.045 + .34 * g(z1) + off, .545 + .34 * g(z1) + off, .02 + .06 * g(z1)); n = len(a); b(Mesh().add(m_, a + c, [(k, k + n, (k + 1) % n + n, (k + 1) % n) for k in range(n)]), T, 0)
         else: M = Mesh(); M.box(mat("#2a1a14", .4), (0, 0, -.98), (2.02, 1.03, .14)); b(M, T, .02)
         # head and hair: the real Roblox meshes
@@ -238,6 +239,12 @@ class Student:
                 b(M, ho, 0); M = Mesh(); M.box(hmt, (0, -.12, .17), (1.225, 1.12, .80)); b(M, ho, .22, 4)
         if main == "mira":                                              # small gold star clip above the fringe
             p = [((.17 if k % 2 == 0 else .075) * math.sin(k * math.pi / 5), (.17 if k % 2 == 0 else .075) * math.cos(k * math.pi / 5)) for k in range(10)]; e = empty("clip", ho, (-.44, .70, .36), (-12, 0, 24)); p = [(x * .72, z * .72) for x, z in p]; b(Mesh().poly(mat("#f2c25a", .25, .05, metal=.7), p, 0, .07), e, .015)
+        if old:                                                         # round reading glasses on a gold chain
+            gm = mat("#c89a48", .25, .05, metal=.8); M = Mesh()
+            for k in (-1, 1):
+                for i in range(20): a0, a1 = i * math.pi / 10, (i + 1) * math.pi / 10; M.cyl(gm, (k * .175 + .135 * math.cos(a0), .665, .0 + .135 * math.sin(a0)), (k * .175 + .135 * math.cos(a1), .665, .0 + .135 * math.sin(a1)), .014, n=6)
+                M.cyl(gm, (k * .31, .66, .02), (k * .60, .2, .04), .014, n=6)
+            M.cyl(gm, (-.05, .675, .02), (.05, .675, .02), .014, n=6); M.build(name, ho, 0)
         s.objs = O
         if outline: s.ink = [ink(o, outline) for o in O if not o.name.startswith("sheet")]
     def set_face(s, expr, look=(0, 0), mouth=None, blink=False): s.face_node.image = bpy.data.images.load(art.face(s.face_kind, expr, look, mouth, blink), check_existing=True)
