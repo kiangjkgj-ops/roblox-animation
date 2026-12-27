@@ -50,11 +50,14 @@ def card(k):
     t = k / FPS - story.SHOTS["X_black"][0]; im = Image.new("RGB", (W, Hh), (0, 0, 0)); u = min(1, max(0, (t - .35) / .45)); v = min(1, max(0, (story.D - k / FPS) / .4))
     if u > 0: im = text(im, (540, 900), "TO BE", font("DMSerifDisplay-Italic.ttf", 150), (255, 250, 238), 0, .94 + .06 * u, u * v); im = text(im, (540, 1060), "CONTINUED.", font("DMSerifDisplay-Italic.ttf", 150), (255, 250, 238), 0, .94 + .06 * u, u * v)
     return im
+def golden(x):                                                          # scene 7: keep the golden light, but hair, eyes and ribbon stay their own colours
+    x = x.astype(np.float32) * np.float32([.93, 1.0, 1.13]); g = x.mean(2, keepdims=True); x = g + (x - g) * .88
+    d = np.clip((x[..., 0] - 2.45 * x[..., 1]) / 30, 0, 1) * np.clip((x[..., 0] - 120) / 50, 0, 1); return np.clip(x * (1 - cv2.GaussianBlur(d, (0, 0), 1.2)[..., None] * np.float32([.12, .50, .12])), 0, 255)
 def frame(k):
     n, fp = src(k); t = k / FPS
     if n == "X_black": return card(k)
     if not os.path.exists(fp): return None
-    x = np.asarray(Image.open(fp).convert("RGB").resize((W, Hh), Image.LANCZOS)); b = cv2.GaussianBlur(x, (0, 0), 1.5).astype(np.float32); x = np.clip(x + .45 * (x - b), 0, 255); x = (x / 255) ** .80 * 255 if n in DUSK else x; x = grade(x, n in COOL)
+    x = np.asarray(Image.open(fp).convert("RGB").resize((W, Hh), Image.LANCZOS)); b = cv2.GaussianBlur(x, (0, 0), 1.5).astype(np.float32); x = np.clip(x + .45 * (x - b), 0, 255); x = (x / 255) ** .80 * 255 if n in DUSK else x; x = golden(x) if n[:2] == 'X_' else x; x = grade(x, n in COOL)
     v = t - story.SHOTS[n][0]
     if n in ("U_horn", "U_horm") and v > .08: x = speed(x, min(1, (v - .08) / .08), k // 2, .85)
     if n == "T_stare" and v > .52: x = speed(x, min(1, (v - .52) / .1), k // 2, .5)
