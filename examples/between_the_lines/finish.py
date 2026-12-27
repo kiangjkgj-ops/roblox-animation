@@ -15,8 +15,10 @@ def font(name, size, wt=None):
     return f
 def src(k): n = [q for q in story.NAMES if START[q] <= k][-1]; return n, os.path.join("frames", n, "%04d.png" % (k - START[n]))
 def grade(x, cool):
-    x = x.astype(np.float32) / 255; g = cv2.GaussianBlur(np.clip(x - .62, 0, 1), (0, 0), 22); x = 1 - (1 - x) * (1 - g * .55); x = np.clip((x - .025) * 1.05, 0, 1); x = x + .42 * (x * x * (3 - 2 * x) - x)
+    x = x.astype(np.float32) / 255; g = cv2.GaussianBlur(np.clip(x - .62, 0, 1), (0, 0), 22); x = 1 - (1 - x) * (1 - g * .55); x = np.clip((x - .025) * 1.05, 0, 1); x = x ** .86 if cool else x; x = x + (.24 if cool else .38) * (x * x * (3 - 2 * x) - x)
     l = x.mean(2, keepdims=True); sat = 1.10 if cool else 1.16; x = l + (x - l) * sat; sh, hi = ((.97, .995, 1.06), (1.0, 1.0, 1.0)) if cool else ((1.0, .985, 1.02), (1.045, 1.01, .945)); t = np.clip(l, 0, 1); x = x * (np.float32(sh) * (1 - t) + np.float32(hi) * t)
+    hsv = cv2.cvtColor(np.clip(x, 0, 1).astype(np.float32), cv2.COLOR_RGB2HSV); h = (hsv[..., 0] + 180) % 360 - 180       # strong reds (ribbon, tie, crest, carpet) become burgundy
+    m = np.clip((13 - np.abs(h + 3)) / 5, 0, 1) * np.clip((hsv[..., 1] - .50) / .12, 0, 1); m = cv2.GaussianBlur(m, (0, 0), 1.2)[..., None]; bur = np.stack([x[..., 0] * .68, x[..., 1] * .62 + .01, x[..., 0] * .13 + x[..., 2] * .26], 2); x = x * (1 - m) + bur * m
     yy, xx = np.mgrid[-1:1:Hh * 1j, -1:1:W * 1j]; x = x * (1 - .17 * np.clip(xx ** 2 * .7 + yy ** 2 * .8, 0, 1.5) ** 1.5)[..., None]; return np.clip(x * 255 + .5, 0, 255).astype(np.uint8)
 def text(im, xy, s, f, fill, stroke=0, sc=1.0, al=1.0, shadow=0, sf=(20, 10, 14), track=0):
     L = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(L)
@@ -38,12 +40,12 @@ def frame(k):
     if t > story.D - .3: x = (x * max(0, (story.D - t) / .3)).astype(np.uint8)
     im = Image.fromarray(x); T0, T1 = story.TITLE
     if T0 - .02 <= t < T1:
-        u = min(1, (t - T0 + .02) / .28); u = 1 - (1 - u) ** 3; f = font("DMSerifDisplay-Italic.ttf", 176); im = text(im, (540, 390), "Between", f, (255, 250, 238), 0, .86 + .14 * u, u, 22); im = text(im, (540, 560), "the Lines", f, (255, 250, 238), 0, .86 + .14 * u, u, 22)
+        u = min(1, (t - T0 + .02) / .28); u = 1 - (1 - u) ** 3; g = np.clip((960 - np.arange(Hh)) / 420, 0, 1)[:, None, None] * .62 * u; im = Image.fromarray((np.asarray(im) * (1 - g) + np.float32([38, 14, 22]) * g).astype(np.uint8)); f = font("DMSerifDisplay-Italic.ttf", 168); im = text(im, (540, 390), "BETWEEN", f, (255, 250, 238), 0, .86 + .14 * u, u, 22); im = text(im, (540, 560), "THE LINES", f, (255, 250, 238), 0, .86 + .14 * u, u, 22)
         w = int(330 * u); a = np.asarray(im).copy(); a[672:676, 540 - w:540 + w] = (244, 196, 120); im = Image.fromarray(a); im = text(im, (540, 724), "EPISODE 1", font("Montserrat-800.ttf", 38), (255, 232, 196), 0, 1, u, 12, track=12)
     if .25 < q < 1.95: a = min(1, (q - .25) / .2, (1.95 - q) / .25); im = text(im, (540, 330), "THREE WEEKS EARLIER", font("Montserrat-800.ttf", 56), (255, 255, 255), 0, 1, a, 14, track=8)
     for w, a, b, i in CAP:
         if a <= t + 1e-6 < b:
-            p = min(1, (t - a) / .1); sc = .82 + .18 * p + .07 * np.sin(np.pi * p); col = {"m1": (255, 214, 226), "b1": (196, 224, 255)}.get(i, (255, 255, 255)); im = text(im, (540, CAPY.get(n, 1370)), w, font("NotoSans.ttf", 100, 800), col, 11, sc, 1, 0)
+            p = min(1, (t - a) / .1); sc = .82 + .18 * p + .07 * np.sin(np.pi * p); col = {"m1": (255, 214, 226), "b1": (196, 224, 255)}.get(i, (255, 255, 255)); im = text(im, (540, 1590 if n == "F_letter" and t < story.SHOTS[n][0] + 1.35 else CAPY.get(n, 1370)), w, font("NotoSans.ttf", 100, 800), col, 11, sc, 1, 0)
     return im
 CAPY = dict(R_table=1500, S_stranger=1560, G_reveal=1400)
 def work(k): im = frame(k); return None if im is None else im.tobytes()
