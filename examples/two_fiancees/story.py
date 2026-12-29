@@ -4,9 +4,17 @@ H = os.path.dirname(os.path.abspath(__file__)); B = os.path.join(H, "../../bounc
 import kit; from kit import P, slide, stride, reach; import anim
 FPS = 30
 # voice line -> start in the film. Swap audio/vo/ID.wav + words.json + vo.json to change a voice; pictures follow these times
-VO = dict(n1a=.35, n1b=2.8, s1=8.15, n1c=9.95, n1d=13.15, v1=17.1, n2a=19.95, v2=22.5, n2b=26.15, v3=28.35, n2c=29.4, n3a=30.7, n3b=34.45, n3c=37.05, n3d=39.55, n3e=42.35, n3f=45.2, i1=49.2, s2=51.75, e1=54.1, i2=55.75, e2=57.15, n4=59.0, e3=65.5, n5a=67.45, n5b=69.9, e4=72.7, n5c=74.0, e5=78.95, n5d=80.4, n6a=83.2, n6b=92.8, n6c=95.2, n6d=98.4, i3=104.3, i4=113.7, e6=115.45, n8a=116.35, n8b=120.75)
+VO0 = dict(n1a=.35, n1b=2.8, s1=8.15, n1c=9.95, n1d=13.15, v1=17.1, n2a=19.95, v2=22.5, n2b=26.15, v3=28.35, n2c=29.4, n3a=30.7, n3b=34.45, n3c=37.05, n3d=39.55, n3e=42.35, n3f=45.2, i1=49.2, s2=51.75, e1=54.1, i2=55.75, e2=57.15, n4=59.0, e3=65.5, n5a=67.45, n5b=69.9, e4=72.7, n5c=74.0, e5=78.95, n5d=80.4, n6a=83.2, n6b=92.8, n6c=95.2, n6d=98.4, i3=104.3, i4=113.7, e6=115.45, n8a=116.35, n8b=120.75)
 W_ = json.load(open(os.path.join(H, "audio/words.json"))); DUR = json.load(open(os.path.join(H, "audio/vo.json"))); NAR = {l["id"] for l in json.load(open(os.path.join(H, "audio/lines.json"))) if l.get("nar")}
 def dur(i): d = DUR[i]; return d["dur"] if isinstance(d, dict) else d
+# the shots are staged on the clock of the temporary voices (VO0, vo_temp.json); tmap() turns that clock into the finished film's, so the pictures always follow the real voices
+D0 = json.load(open(os.path.join(H, "audio/vo_temp.json"))); KN = [(0.0, 0.0)]
+for i_, t_ in sorted(VO0.items(), key=lambda q: q[1]):
+    (o0, n0) = KN[-1]; gap = max(0, t_ - o0); a_ = n0 + gap * (.8 if t_ < 87 and gap > .3 else 1); KN += [(max(t_, o0 + 1e-6), a_), (max(t_, o0 + 1e-6) + D0[i_], a_ + dur(i_))]
+KN.append((KN[-1][0] + 100, KN[-1][1] + 100))
+def tmap(t):
+    k = max(0, min(len(KN) - 2, sum(t >= q[0] for q in KN) - 1)); (a, b), (c, d) = KN[k], KN[k + 1]; return b + (t - a) * (d - b) / (c - a)
+VO = {i_: tmap(t_ + 1e-5) for i_, t_ in VO0.items()}
 def words(i): q = W_[i]; return [(w[0], VO[i] + w[1], VO[i] + (q[k + 1][1] if k + 1 < len(q) else dur(i))) for k, w in enumerate(q)]
 PLAN = [("A_cafe", 0), ("A_city", 2.7), ("A_boss", 4.05), ("A_vault", 5.6), ("A_bump", 7.25), ("A_exist", 9.9), ("A_pick", 12.6),
     ("B_walk", 14.4), ("B_gate", 15.6), ("B_vin1", 17.0), ("B_wide", 18.3), ("B_noah1", 19.85), ("B_photos", 22.35), ("B_vin2", 24.25), ("B_noah2", 26.05), ("B_no", 28.1), ("B_unf", 29.2),
@@ -16,7 +24,7 @@ PLAN = [("A_cafe", 0), ("A_city", 2.7), ("A_boss", 4.05), ("A_vault", 5.6), ("A_
     ("F_walk", 83.1), ("F_smile", 85.2), ("F_shatter", 87.2), ("F_freeze", 88.2), ("F_shadow", 89.1), ("F_chaos", 90.15), ("F_rush", 91.4), ("F_hands", 92.6), ("F_guard", 94.0), ("F_n1", 95.1), ("F_n2", 98.25),
     ("G_lib", 100.8), ("G_phone", 102.1), ("G_int", 103.25), ("G_room", 105.4), ("G_ph2", 106.55), ("G_file", 107.6), ("G_look", 109.2), ("G_mem", 110.3), ("G_tear", 111.25), ("G_isa", 112.35),
     ("H_isa", 113.55), ("H_sit", 115.1), ("H_sigh", 116.25), ("H_both", 118.15), ("H_smile", 120.6), ("X_title", 121.75), ("END", 126.0)]
-NAMES = [n for n, _ in PLAN[:-1]]; CUTS = [t for _, t in PLAN]; SHOTS = {n: (CUTS[i], CUTS[i + 1]) for i, n in enumerate(NAMES)}; D = CUTS[-1]; DRAW = [n for n in NAMES if n not in ("G_mem", "X_title")]
+NAMES = [n for n, _ in PLAN[:-1]]; CUTS0 = [t for _, t in PLAN]; CUTS = [round(tmap(t) * FPS) / FPS for t in CUTS0]; LEN0 = {n: CUTS0[i + 1] - CUTS0[i] for i, n in enumerate(NAMES)}; SHOTS = {n: (CUTS[i], CUTS[i + 1]) for i, n in enumerate(NAMES)}; STRETCH = {n: (b - a) / LEN0[n] for n, (a, b) in SHOTS.items()}; at = lambda n, d=0: SHOTS[n][0] + d * STRETCH[n]; D = CUTS[-1]; DRAW = [n for n in NAMES if n not in ("G_mem", "X_title")]
 ease = lambda u: u * u * (3 - 2 * u)
 class Cam:
     """keys: (t, pos, target, fov, focus point or None, f-stop, roll)"""
@@ -28,7 +36,7 @@ class Cam:
         return pos, tg, a[3] + (b[3] - a[3]) * u, math.dist(pos, fo), a[5] + (b[5] - a[5]) * u, a[6] + (b[6] - a[6]) * u
 def K(t, pos, tgt, fov, focus=None, fs=0, roll=0): return (t, pos, tgt, fov, focus, fs, roll)
 class Shot:
-    def __init__(s, name): s.name = name; s.D = SHOTS[name][1] - SHOTS[name][0]; s.t0 = SHOTS[name][0]; s.S = anim.Scene(name, duration=s.D); s.A = {}; s.hooks = []; s.kind = {}
+    def __init__(s, name): s.name = name; s.D = LEN0[name]; s.k = STRETCH[name]; s.t0 = SHOTS[name][0]; s.S = anim.Scene(name, duration=s.D); s.A = {}; s.hooks = []; s.kind = {}
     def actor(s, n, x, y, yaw, kind=None, face="neutral", look=(0, 0), sit=None, z=0):
         a = s.S.actor(n, x=x, y=y, yaw=yaw); s.kind[n] = kind or n; a.f = [(-1, face, look, None)]; a.talk = []; a._dur = s.D; kit.alive(a, s.t0); s.A[n] = a
         if sit is not None: a.key(0, {"root.ground": 0, "root.z": sit, "legs.swing": 90})
@@ -36,7 +44,7 @@ class Shot:
         return a
     def face(s, a, t, e, look=(0, 0), m=None): a.f = sorted([q for q in a.f if abs(q[0] - t) > 1e-6] + [(t, e, look, m)], key=lambda q: q[0])
     def face_at(s, a, t):
-        q = [q for q in a.f if q[0] <= t][-1]; T = t + s.t0; m = q[3]
+        q = [q for q in a.f if q[0] <= t][-1]; T = t * s.k + s.t0; m = q[3]
         for w0, w1 in a.talk:
             if w0 - .03 <= T < w1: m = ("t1", "t2", "t1", None)[int((T - w0) / .085) % 4]
         sd = sum(map(ord, a.name)) % 17 * .37; return q[1], q[2], m, (T + sd) % 2.9 < .12 and not getattr(a, "noblink", 0)

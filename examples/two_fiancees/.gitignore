@@ -9,3 +9,6 @@ audio/score.mid
 preview*
 *.log
 frames*
+audio/cand/
+audio/vo_temp/
+logs/

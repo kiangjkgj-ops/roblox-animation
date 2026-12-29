@@ -9,12 +9,12 @@ def run(name):
     s = story.Shot(name); s.st = sets; s.late = None; s.rig = {}; getattr(story, name)(s, sets)
     for n, k in s.kind.items(): s.rig[n] = bl.Student(n, k if isinstance(k, str) else bl.BG[k[1]] if k[0] == "bg" else bl.X[k[1]], .022 if isinstance(k, str) else .02)
     if s.late: s.late()
-    d = s.S.bake(story.FPS); F = d["frames"]; order = d.get("joint_order", {}); N = len(F); out = os.path.join(H, a.out, name); os.makedirs(out, exist_ok=True)
+    d = s.S.bake(story.FPS * s.k); F = d["frames"]; order = d.get("joint_order", {}); N = len(F); out = os.path.join(H, a.out, name); os.makedirs(out, exist_ok=True)
     fr = [int(q) for q in a.frames.split(",")] if a.frames else [round(i * (N - 1) / max(1, a.n - 1)) for i in range(a.n)] if a.n else range(N); print(name, "build %.1fs" % (time.time() - t), N, "frames", flush=True); t = time.time(); c = 0
     for i in fr:
         fp = os.path.join(out, "%04d.png" % i)
         if i >= N or (os.path.exists(fp) and os.path.getsize(fp) > 1000 and not a.redo): continue
-        T = i / story.FPS
+        T = i / story.FPS / s.k
         for n, r in s.rig.items(): r.pose(F[i]["actors"][n], order); r.set_face(*s.face_at(s.A[n], T))
         for h in s.hooks: h(T)
         pos, tg, fov, foc, fs, roll = s.cam.at(T); bl.aim(cam, pos, tg, fov, foc, fs, roll); sc.cycles.seed = i; sc.render.filepath = fp + ".tmp.png"; bpy.ops.render.render(write_still=True); os.replace(fp + ".tmp.png", fp); c += 1

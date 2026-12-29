@@ -59,7 +59,7 @@ SPEED = dict(D_student=(.58, .7, .5), D_gl1=(.0, 9, .5), D_gl2=(.0, 9, .5), F_sh
 FLASHES = [("C_tear", 1.25, (255, 248, 236), .9, .16), ("F_shatter", .2, (225, 238, 255), 1, .14), ("G_mem", 0, (255, 232, 200), .95, .22), ("G_tear", 0, (30, 20, 50), .9, .2), ("G_phone", 0, (160, 180, 255), .4, .15), ("G_ph2", 0, (160, 180, 255), .4, .15)]
 DIP = [("E_door", .0, .25), ("F_walk", .28, .3), ("G_lib", .3, .3), ("D_sleep", .22, .25), ("H_isa", .22, .25), ("C_pal", 0, .15), ("B_walk", .15, .2)]        # fade through black: (shot that starts, seconds before, seconds after)
 def frame(k):
-    n, fp = src(k); t = k / FPS; v = t - story.SHOTS[n][0]
+    n, fp = src(k); t = k / FPS; v = (t - story.SHOTS[n][0]) / story.STRETCH[n]
     if n == "X_title": return card(k)
     if not fp or not os.path.exists(fp): return None
     x = Image.open(fp).convert("RGB"); x = np.asarray(x.resize((W, Hh), Image.LANCZOS)); b = cv2.GaussianBlur(x, (0, 0), 1.5).astype(np.float32); x = np.clip(x + .45 * (x - b), 0, 255)
@@ -71,7 +71,7 @@ def frame(k):
     if n == "F_shatter" and .2 <= v < .55: s = (1 - (v - .2) / .35) * 26; M = np.float32([[1.05, 0, -27 + s * np.sin(k * 2.7)], [0, 1.05, -48 + s * np.cos(k * 3.3)]]); x = cv2.warpAffine(x, M, (W, Hh), borderMode=cv2.BORDER_REPLICATE)
     if n == "D_bag" and .3 <= v < .5: s = (1 - (v - .3) / .2) * 16; x = np.roll(x, int(s * np.cos(k * 3)), 0)
     for q, t0, c, a, d in FLASHES:
-        e = t - story.SHOTS[q][0] - t0
+        e = t - story.at(q, t0)
         if -.01 <= e < d: x = (x + (np.float32(c) - x) * a * (1 - max(0, e) / d)).astype(np.uint8)
     for q, a, z in DIP:
         e = t - story.SHOTS[q][0]
@@ -79,7 +79,7 @@ def frame(k):
     e = story.SHOTS["E_door"][0] - t                                       # the comic close: a circle shuts round Noah
     if 0 < e < .34: yy, xx = np.mgrid[0:Hh, 0:W]; r = 1150 * ease(e / .34); x = (x * np.clip((r - np.hypot(xx - 540, yy - 1120)) / 4, 0, 1)[..., None]).astype(np.uint8)
     im = Image.fromarray(x); c = LAB.get(n)
-    if c and .12 < v < 1.5: im = text(im, (540, 330), c, font("Montserrat-800.ttf", 60), (255, 255, 255), 0, 1, min(1, (v - .12) / .15, max(0, min(1.5, story.SHOTS[n][1] - story.SHOTS[n][0]) - v) / .15), 14, track=8)
+    if c and .12 < v < 1.5: im = text(im, (540, 330), c, font("Montserrat-800.ttf", 60), (255, 255, 255), 0, 1, min(1, (v - .12) / .15, max(0, min(1.5, story.LEN0[n]) - v) / .15), 14, track=8)
     for w, a, b, i in CAP:
         if a <= t + 1e-6 < b:
             f = ImageFont.truetype(os.path.join(F, "Fredoka-var.ttf"), 112); f.set_variation_by_axes([700, 100] if f.get_variation_axes()[0]["name"] in (b"Weight", "Weight") else [100, 700]); p = min(1, (t - a) / .1); im = text(im, (540, CAPY.get(n, 1400)), w, f, (255, 255, 255), 12, .82 + .18 * p + .07 * np.sin(np.pi * p), 1, 0)
