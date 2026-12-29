@@ -1,0 +1,8 @@
+__pycache__/
+frames/
+stills/
+preview/
+art/
+audio/*.wav
+audio/score.mid
+*.mp4
