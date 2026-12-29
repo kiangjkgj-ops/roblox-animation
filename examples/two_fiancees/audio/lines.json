@@ -1,0 +1,252 @@
+[
+{
+"id": "n1a",
+"who": "noah",
+"nar": 1,
+"text": "In this town, everyone knew the Blackwood family.",
+"speed": 1.09
+},
+{
+"id": "n1b",
+"who": "noah",
+"nar": 1,
+"text": "We owned half the city, controlled the underworld, and had more money than we could ever spend.",
+"speed": 1.15
+},
+{
+"id": "s1",
+"who": "student",
+"text": "Sorry, bro! Didn't see you there.",
+"speed": 1.2
+},
+{
+"id": "n1c",
+"who": "noah",
+"nar": 1,
+"text": "Unfortunately, nobody at school knew I existed.",
+"speed": 1.05
+},
+{
+"id": "n1d",
+"who": "noah",
+"text": "Five-second rule.",
+"speed": 0.95
+},
+{
+"id": "v1",
+"who": "vincent",
+"text": "Noah. You're eighteen. It's time you found a wife.",
+"speed": 1.08
+},
+{
+"id": "n2a",
+"who": "noah",
+"text": "Dad, I can't even find someone to sit with at lunch.",
+"speed": 1.18
+},
+{
+"id": "v2",
+"who": "vincent",
+"text": "The Morettis, or the Volkovs. You'll marry one of their daughters.",
+"speed": 1.1
+},
+{
+"id": "n2b",
+"who": "noah",
+"text": "Is moving to another country an option?",
+"speed": 1.15
+},
+{
+"id": "v3",
+"who": "vincent",
+"text": "No.",
+"speed": 0.9
+},
+{
+"id": "n2c",
+"who": "noah",
+"text": "Unfortunate.",
+"speed": 0.95
+},
+{
+"id": "n3a",
+"who": "noah",
+"nar": 1,
+"text": "The Morettis built their empire on money, influence and reputation.",
+"speed": 1.13
+},
+{
+"id": "n3b",
+"who": "noah",
+"nar": 1,
+"text": "Their daughter, Isabella, was practically perfect.",
+"speed": 1.09
+},
+{
+"id": "n3c",
+"who": "noah",
+"nar": 1,
+"text": "The Volkovs built theirs on strength and loyalty.",
+"speed": 1.13
+},
+{
+"id": "n3d",
+"who": "noah",
+"nar": 1,
+"text": "Their daughter, Elena, hated being told what to do.",
+"speed": 1.11,
+"say": "Their daughter, Elayna, hated being told what to do."
+},
+{
+"id": "n3e",
+"who": "noah",
+"nar": 1,
+"text": "These families had hated each other for decades.",
+"speed": 1.11
+},
+{
+"id": "n3f",
+"who": "noah",
+"nar": 1,
+"text": "And somehow, I was supposed to fix that.",
+"speed": 1.05
+},
+{
+"id": "i1",
+"who": "isabella",
+"text": "Noah, would you accompany me to lunch?",
+"speed": 1.1
+},
+{
+"id": "s2",
+"who": "student2",
+"text": "The student council president?! With HIM?!",
+"speed": 1.22
+},
+{
+"id": "e1",
+"who": "elena",
+"text": "Move. You're sitting with me.",
+"speed": 1.05
+},
+{
+"id": "i2",
+"who": "isabella",
+"text": "I asked him first.",
+"speed": 1.08
+},
+{
+"id": "e2",
+"who": "elena",
+"text": "Congratulations.",
+"speed": 1.0
+},
+{
+"id": "n4",
+"who": "noah",
+"nar": 1,
+"text": "Yesterday, nobody knew my name. Today, I think the entire school wants me dead.",
+"speed": 1.13
+},
+{
+"id": "e3",
+"who": "elena",
+"text": "Running away from your future wife?",
+"speed": 1.05
+},
+{
+"id": "n5a",
+"who": "noah",
+"text": "Both of them, actually.",
+"speed": 1.05
+},
+{
+"id": "n5b",
+"who": "noah",
+"text": "Do you ever wish you were just... normal?",
+"speed": 1.02
+},
+{
+"id": "e4",
+"who": "elena",
+"text": "All the time.",
+"speed": 0.88
+},
+{
+"id": "n5c",
+"who": "noah",
+"text": "I'd rather have one real friend than inherit everything my father owns.",
+"speed": 1.08
+},
+{
+"id": "e5",
+"who": "elena",
+"text": "You're a weird little guy.",
+"speed": 0.98
+},
+{
+"id": "n5d",
+"who": "noah",
+"text": "Thanks. I get that a lot.",
+"speed": 1.08
+},
+{
+"id": "n6a",
+"who": "noah",
+"nar": 1,
+"text": "For the first time in my life, I thought things might actually be getting better.",
+"speed": 1.07
+},
+{
+"id": "n6b",
+"who": "noah",
+"text": "Who would want to kill me?",
+"speed": 0.92
+},
+{
+"id": "n6c",
+"who": "noah",
+"nar": 1,
+"text": "I'd spent my entire life wishing people would notice me.",
+"speed": 1.03
+},
+{
+"id": "n6d",
+"who": "noah",
+"nar": 1,
+"text": "Maybe being invisible wasn't so bad.",
+"speed": 0.99
+},
+{
+"id": "i3",
+"who": "isabella",
+"text": "Interesting.",
+"speed": 0.9
+},
+{
+"id": "i4",
+"who": "isabella",
+"text": "Good morning, darling.",
+"speed": 0.95
+},
+{
+"id": "e6",
+"who": "elena",
+"text": "Sit.",
+"speed": 0.9
+},
+{
+"id": "n8a",
+"who": "noah",
+"nar": 1,
+"text": "I had two beautiful fiancées, zero friends, and someone trying to kill me.",
+"speed": 1.13
+},
+{
+"id": "n8b",
+"who": "noah",
+"nar": 1,
+"text": "If only I knew.",
+"speed": 0.92
+}
+]

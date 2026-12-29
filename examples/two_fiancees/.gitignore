@@ -6,3 +6,6 @@ art/
 audio/*.wav
 audio/score.mid
 *.mp4
+preview*
+*.log
+frames*

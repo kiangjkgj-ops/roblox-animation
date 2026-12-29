@@ -159,11 +159,12 @@ class Student:
     """who: noah | mira | (hair avatar, girl?, hair colours, skin)"""
     def __init__(s, name, kind, outline=.022):
         s.name = name; main = kind if isinstance(kind, str) else None
-        hair, girl, (lo, hi), skin = dict(noah=("remy", False, ("#050508", "#2b2d3c"), "#f7d3b8"), mira=("nora", True, ("#35201a", "#8a5a3e"), "#f5cbab"), isa=("skye", True, ("#c8933f", "#ffe39a"), "#fbdcc4"), elena=("nora", True, ("#050408", "#2a2440"), "#f9d9c6"), old=("grandma", True, ("#8c8a90", "#e8e6ea"), "#eec4a4"))[main] if main else kind
-        s.face_kind = main if main in ("noah", "isa", "elena") else "old" if main == "old" else "mira" if girl else "noah"; root = s.root = empty(name + "_root"); J = s.joints = {}; J["Torso"] = empty("t", root, (0, 0, 3)); T = J["Torso"]
+        hair, girl, (lo, hi), skin, *op = dict(noah=("remy", False, ("#050508", "#2b2d3c"), "#f7d3b8"), mira=("nora", True, ("#35201a", "#8a5a3e"), "#f5cbab"), isa=("skye", True, ("#c8933f", "#ffe39a"), "#fbdcc4"), elena=("nora", True, ("#050408", "#2a2440"), "#f9d9c6"), old=("grandma", True, ("#8c8a90", "#e8e6ea"), "#eec4a4"))[main] if main else kind; op = op[0] if op else {}
+        s.face_kind = main if main in ("noah", "isa", "elena") else "old" if main == "old" else op.get("face") or ("mira" if girl else "noah"); root = s.root = empty(name + "_root"); J = s.joints = {}; J["Torso"] = empty("t", root, (0, 0, 3)); T = J["Torso"]
         for n, p in (("Head", (0, 0, 1)), ("Left Arm", (-1, 0, .5)), ("Right Arm", (1, 0, .5)), ("Left Leg", (-.5, 0, -1)), ("Right Leg", (.5, 0, -1))): J[n] = empty(n, T, p)
         navy, wh, sk, gold = cloth(NAVY), cloth(WHITE), mat(skin, .55, .05, 1.2), mat(GOLD, .3, .1, metal=.85); lap = cloth("#1b2647"); cream = cloth(CREAM, rib=5.5); rib = cloth("#e6cf a5".replace(" ", ""), rib=11); burg = cloth(BURG); card = girl and main != "isa"; old = main == "old"
         if old: cream, rib, burg = cloth("#6a7a5c", rib=5.5), cloth("#55644a", rib=11), cloth("#b08848")
+        if op: navy, lap, burg, card = cloth(op["coat"]), cloth(op.get("lap", op["coat"])), cloth(op.get("tie", "#1a1a20")), False; wh = cloth(op.get("shirt", WHITE))
         if main == "elena": cream, rib = cloth("#4a4058", rib=5.5), cloth("#393046", rib=11)
         O = []; b = lambda M, par, bv=.05, sg=3: O.extend(M.build(name, par, bv, sg))
         # torso
@@ -182,7 +183,7 @@ class Student:
         M = Mesh()
         for z in ((-.18, -.5, -.82) if card else (-.28, -.58)): M.cyl(gold if not card else mat("#8a5a34", .35, .1), (.185 if card else .2, .56, z), (.185 if card else .2, .66 if card else .625, z), .06, n=14)
         b(M, T, .012, 2)
-        if not old: O.append(plane_img(img("crest.png", .6, alpha=True), .34, .39, T, (-.68, .60 if not card else .645, .30 if not card else .28)))
+        if not old and not op: O.append(plane_img(img("crest.png", .6, alpha=True), .34, .39, T, (-.68, .60 if not card else .645, .30 if not card else .28)))
         # collar + neckwear
         M = Mesh()
         for q in (-1, 1): M.poly(wh, [(q * .04, .93), (q * .46, 1.14), (q * .60, .92), (q * .42, .62)] if main != "noah" else [(q * .12, .84), (q * .46, 1.14), (q * .66, .92), (q * .46, .56)], .5, .66 if card else .60)
@@ -198,7 +199,7 @@ class Student:
                 M = Mesh(); M.poly(burg, [(q * .02, .62), (q * .15, .60), (q * .40, .02), (q * .24, .08), (q * .13, -.02)], .66, .72); b(M, T, .015)
             M = Mesh(); M.box(burg, (0, .78, .655), (.17, .2, .22)); b(M, T, .06)
         else:                                                           # loosened tie, hanging a little crooked
-            t = empty("tie", T, (.0, 0, .62), (0, 5 if main else 0, 0)); tm = img("tie.png", .7); M = Mesh(); M.poly(burg, [(-.15, .14), (.15, .14), (.095, -.13), (-.095, -.13)], .52, .70); b(M, t, .04)
+            t = empty("tie", T, (.0, 0, .62), (0, 5 if main else 0, 0)); tm = burg if op else img("tie.png", .7); M = Mesh(); M.poly(burg, [(-.15, .14), (.15, .14), (.095, -.13), (-.095, -.13)], .52, .70); b(M, t, .04)
             vs = [(.085, .64, -.11), (-.085, .64, -.11), (-.19, .66, -1.02), (0, .665, -1.24), (.19, .66, -1.02)]; M = Mesh(); M.add(tm, vs + [(x, y - .06, z) for x, y, z in vs], [(0, 1, 2, 3, 4), (9, 8, 7, 6, 5)] + [(i, i + 5, (i + 1) % 5 + 5, (i + 1) % 5) for i in range(5)], [(.65, 1), (.35, 1), (0, .2), (.5, 0), (1, .2)] * 2 + [(.5, .5)] * 20); b(M, t, 0)
         # arms
         for n, q in (("Left Arm", -1), ("Right Arm", 1)):
@@ -206,7 +207,7 @@ class Student:
             if not card:
                 M = Mesh(); [M.cyl(gold, (q * (1.03), -.2 + k * .14, -.78), (q * 1.06, -.2 + k * .14, -.78), .045, n=10) for k in range(2)]; b(M, J[n], 0)
         # legs
-        leg = cloth("#23222e") if girl else cloth("#3a3d4c"); shoe = mat("#4a2a1c", .28, .15, coat=.5)
+        leg = cloth(op["leg"]) if "leg" in op else cloth("#23222e") if girl else cloth("#3a3d4c"); shoe = mat(op.get("shoe", "#4a2a1c"), .28, .15, coat=.5)
         for n in ("Left Leg", "Right Leg"):
             M = Mesh(); M.box(leg, (0, 0, -.86), (.985, .97, 1.76)); b(M, J[n], .06); M = Mesh(); M.box(shoe, (0, .06, -1.78), (1.03, 1.13, .36)); b(M, J[n], .10, 3); M = Mesh(); M.box(mat("#1e1512", .7), (0, .06, -1.96), (1.06, 1.17, .09)); b(M, J[n], .02)
         if girl:                                                        # pleated skirt with a gold line
@@ -215,7 +216,7 @@ class Student:
                 for k in range(n):
                     t = 2 * math.pi * k / n; cx, sy = math.cos(t), math.sin(t); r = 1 / (abs(cx) ** 6 + abs(sy) ** 6) ** (1 / 6); f = 1 + amp * ((k % 4) / 3 - .5); o.append((a * cx * r * f, c * sy * r * f, z))
                 return o
-            for m_, z0, z1, off in ((cloth("#5c4038" if old else NAVY), -.80, -1.98, 0), (gold, -1.78, -1.83, .012)):
+            for m_, z0, z1, off in ((cloth(op.get("skirt", "#5c4038" if old else NAVY)), -.80, op.get("hem", -1.98), 0), (gold, -1.78, -1.83, .012)):
                 g = lambda z: (z + .80) / -1.18; a, c = ring(z0, 1.045 + .34 * g(z0) + off, .545 + .34 * g(z0) + off, .02 + .06 * g(z0)), ring(z1, 1.045 + .34 * g(z1) + off, .545 + .34 * g(z1) + off, .02 + .06 * g(z1)); n = len(a); b(Mesh().add(m_, a + c, [(k, k + n, (k + 1) % n + n, (k + 1) % n) for k in range(n)]), T, 0)
         else: M = Mesh(); M.box(mat("#2a1a14", .4), (0, 0, -.98), (2.02, 1.03, .14)); b(M, T, .02)
         # head and hair: the real Roblox meshes
@@ -224,6 +225,7 @@ class Student:
         ho = RI.make_mesh(name + "_headmesh", hd, hm, col); ho.parent = J["Head"]; ho.location = RI.conv(hd["center"]) - RI.conv(hd["pivot"]); O.append(ho); s.head = ho
         for a in d["accessories"][:1]:
             hr = RI.make_mesh(name + "_acc", a, hair_mat(os.path.join(av, a["texture"]), lo, hi), col); hr.parent = ho; O.append(hr)
+            if op.get("dz"): hr.location = (0, .02, op["dz"])
             if main == "noah": hr.location = (0, -.05, .25); hr.scale = (1.05, 1.03, 1.0)
             if main == "isa":                                            # longer: falls over the blazer in front and down the back
                 for v in hr.data.vertices:
@@ -250,13 +252,25 @@ class Student:
                 for i in range(20): a0, a1 = i * math.pi / 10, (i + 1) * math.pi / 10; M.cyl(gm, (k * .175 + .135 * math.cos(a0), .665, .0 + .135 * math.sin(a0)), (k * .175 + .135 * math.cos(a1), .665, .0 + .135 * math.sin(a1)), .014, n=6)
                 M.cyl(gm, (k * .31, .66, .02), (k * .60, .2, .04), .014, n=6)
             M.cyl(gm, (-.05, .675, .02), (.05, .675, .02), .014, n=6); M.build(name, ho, 0)
+        if op.get("shades"):
+            M = Mesh(); g = mat("#08080b", .12, .05, coat=1); [M.box(g, (k * .22, .635, .085), (.38, .06, .2)) for k in (-1, 1)]; M.box(g, (0, .645, .1), (.16, .05, .05)); [M.box(g, (k * .52, .4, .1), (.26, .5, .05)) for k in (-1, 1)]; b(M, ho, .025)
         s.objs = O
         if outline: s.ink = [ink(o, outline) for o in O if not o.name.startswith("sheet")]
+    def headphones(s, col="#e8e4ee", acc="#8a5ae0"):
+        e = empty("hp", s.head, (0, 0, .02)); M = Mesh(); c, a_ = mat(col, .35, .05, coat=.4), mat(acc, .4, .05); w = .74 if s.name != "noah" else .82; n = 18
+        for i in range(n): p = lambda k: (w * math.cos(math.pi * k / n), 0, .2 + (.80 if s.name != "noah" else .98) * math.sin(math.pi * k / n)); M.cyl(c, p(i), p(i + 1), .065, n=8)
+        for k in (-1, 1): M.cyl(c, (k * (w - .04), 0, .04), (k * (w + .13), 0, .04), .27, .24, 18); M.cyl(a_, (k * (w + .12), 0, .04), (k * (w + .15), 0, .04), .17, .17, 16)
+        [ink(o, .014) for o in M.build("hp", e, .02)]; return e
     def set_face(s, expr, look=(0, 0), mouth=None, blink=False): s.face_node.image = bpy.data.images.load(art.face(s.face_kind, expr, look, mouth, blink), check_existing=True)
     def pose(s, st, order, f=None):
         s.root.location = st["loc"]; s.root.rotation_euler = (0, 0, st["yaw"])
         for p, e in st["joints"].items(): j = s.joints[p]; j.rotation_mode = order.get(p, "XYZ"); j.rotation_euler = e; f and j.keyframe_insert("rotation_euler", frame=f)
         if f: s.root.keyframe_insert("location", frame=f); s.root.keyframe_insert("rotation_euler", frame=f)
+X = dict(shadow=("principal", False, ("#050507", "#0a0a0e"), "#08080c", dict(coat="#08080c", lap="#060609", tie="#060609", leg="#08080c", shoe="#060609", shirt="#08080c", shades=1)), vincent=("principal", False, ("#0c0b0e", "#4a4850"), "#e9bf9e", dict(coat="#17161d", lap="#0b0b10", tie="#5a1220", leg="#17161d", shoe="#0c0a0a", face="vincent")),
+    guard=("principal", False, ("#0c0b0e", "#33323a"), "#d9a883", dict(coat="#1c1d24", lap="#101116", tie="#0c0c10", leg="#1c1d24", shoe="#0c0a0a", shades=1)), guard2=("doctor", False, ("#15100e", "#3c2c24"), "#9a6a48", dict(coat="#1c1d24", lap="#101116", tie="#0c0c10", leg="#1c1d24", shoe="#0c0a0a", shades=1)),
+    gent=("teacher", False, ("#8a868c", "#e6e2e6"), "#f0c8a8", dict(coat="#2c2a36", lap="#1a1922", tie="#c9a24a", leg="#2c2a36", shoe="#0c0a0a")), gent2=("jax", False, ("#6a4422", "#b98448"), "#f2c8a6", dict(coat="#5a1f30", lap="#3c1220", tie="#e6dcc8", leg="#2a2430", shoe="#0c0a0a")), gent3=("kai", False, ("#141014", "#3c3038"), "#8a5a3c", dict(coat="#e9e2d2", lap="#cfc4ac", tie="#1c1c24", leg="#26242c", shoe="#0c0a0a")),
+    lady=("mom", True, ("#7a3420", "#c86a40"), "#f6cdb0", dict(coat="#1f5a4a", tie="#d9b45a", skirt="#1f5a4a", hem=-2.7)), lady2=("tess", True, ("#241418", "#5a3440"), "#e8b48c", dict(coat="#8c2440", tie="#e8c878", skirt="#8c2440", hem=-2.7)), lady3=("skye", True, ("#8a6a3a", "#e8cf98"), "#f6d4bc", dict(coat="#38509a", tie="#e6e0f0", skirt="#38509a", hem=-2.7)),
+    moretti=("wilson_suit", False, ("#8c8a90", "#f0eef2"), "#f2caa8", dict(coat="#efe6d2", lap="#d8c9a4", tie="#c9a24a", leg="#efe6d2", shoe="#3a2418", dz=-.15)), volkov=("gary", False, ("#1a1412", "#4a3a34"), "#e2b392", dict(coat="#3a1116", lap="#1c080b", tie="#0c0c10", leg="#1c1418", shoe="#0c0a0a", dz=-.15)))
 BG = [("kai", False, ("#1c1412", "#4a342a"), "#8a5a3c"), ("lily", True, ("#8a5c30", "#d8a860"), SKIN), ("jax", False, ("#7a5230", "#c89858"), SKIN), ("mia", True, ("#17121a", "#3e3444"), "#e8b48c"), ("theo", True, ("#241612", "#5a3c2c"), "#7a4c32"), ("tess", True, ("#5a2418", "#a8563a"), SKIN), ("milo", False, ("#1a1210", "#40302a"), "#6e4630"), ("mom", True, ("#4a2e20", "#8a6044"), "#f0c6a4"), ("ben", False, ("#3a2418", "#7a5238"), "#e2ae84"), ("rosa", True, ("#141014", "#38303a"), "#c08a60")]
 def setup(w=540, h=960, spp=16, look="AgX - Medium High Contrast", exposure=0.0):
     bpy.ops.wm.read_factory_settings(use_empty=True); M_.clear(); s = bpy.context.scene; s.render.engine = "CYCLES"; c = s.cycles; c.device = "CPU"; c.samples = spp; c.use_adaptive_sampling = False; c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"; c.denoising_quality = "FAST"; c.max_bounces = 3; c.diffuse_bounces = 1; c.glossy_bounces = 1; c.transmission_bounces = 1; c.transparent_max_bounces = 14; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 3

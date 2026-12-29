@@ -11,7 +11,7 @@ def font(n, s, w=None):
         except Exception: pass
     return f
 # ---------------------------------------------------------------- faces (1024 decal; the flat front of the head is x 210..814)
-IRIS = dict(isa=((20, 58, 124), (92, 176, 236)), elena=((58, 26, 112), (164, 108, 232)), noah=((58, 34, 26), (112, 66, 44)), mira=((62, 31, 24), (134, 82, 54)), old=((66, 62, 60), (120, 116, 112)))
+IRIS = dict(vincent=((34, 38, 46), (112, 122, 136)), old_m=((40, 60, 84), (120, 150, 176)), isa=((20, 58, 124), (92, 176, 236)), elena=((58, 26, 112), (164, 108, 232)), noah=((58, 34, 26), (112, 66, 44)), mira=((62, 31, 24), (134, 82, 54)), old=((66, 62, 60), (120, 116, 112)))
 def bez(p, n=26):
     out = []
     for i in range(n + 1):
@@ -27,6 +27,7 @@ def stroke(d, p, w0, w1=None, col=INK):
     for i in range(n - 1):
         k = i / max(1, n - 1); d.line([p[i][0] * SS, p[i][1] * SS, p[i + 1][0] * SS, p[i + 1][1] * SS], fill=col, width=max(1, int((w0 + (w1 - w0) * k) * SS)))
 E_ = dict(  # eyes: open amount, brow angle (inner end down +), brow lift, default mouth, blush, lower-lid squeeze
+    boss=(.62, 14, -12, "flat", 0, .1), bosssmile=(.6, 10, -4, "smirk", 0, .15), asleep=("shut", -6, 4, "small", .2, 0), sweet=("arc", -8, 14, "smile", .7, 0),
     neutral=(1, 0, 0, "flat", 0, 0), smug=(.56, -4, 16, "smirk", 0, .1), deadpan=(.5, 2, -6, "flat", 0, 0), annoyed=(.62, 20, -10, "frown", 0, .1), glare=(.55, 24, -14, "wavy", 0, .15),
     soft=(.86, -8, 10, "smile", .55, .12), love=(.92, -10, 16, "smile", 1, .15), think=(.9, -7, 8, "small", 0, 0), curious=(1.08, -6, 22, "o", 0, 0), sad=(.8, -20, 4, "small", 0, 0), laugh=("arc", -8, 18, "open", .7, 0), shy=(.7, -14, 8, "wobble", 1.3, .15), happy=(1, -6, 14, "grin", .3, .1), closed=("shut", 0, 4, "smile", .4, 0),
     shock=(1.2, -14, 40, "o", 0, 0), horror=(1.2, -20, 46, "scream", 0, 0), furious=(.62, 30, -34, "grit", .35, .2), scheme=(.6, 14, 4, "smirk", 0, .15), proud=("shut", -4, 18, "grin", .35, 0), sus=(.40, 16, -10, "small", 0, .3), narrow=(.30, 20, -14, "flat", 0, .35),
@@ -52,6 +53,10 @@ def face(who, expr, look=(0, 0), mouth=None, blink=False):
         for k in range(60): bd.rectangle([0, (180 + k * 6) * SS, 1024 * SS, (186 + k * 6) * SS], fill=(70, 84, 150, int((150 if expr == "horror" else 90) * (1 - k / 60))))
         for k in range(13): x = 236 + k * 46; bd.line([x * SS, 180 * SS, x * SS, (330 + 46 * (k * 7 % 3)) * SS], fill=(44, 50, 104, 170), width=6 * SS)
         im = Image.alpha_composite(im, b)
+    if who in ("vincent", "old_m"):                                         # grown men: tired lines, moustache and beard
+        b = ImageDraw.Draw(im); hc = (26, 22, 26, 255) if who == "vincent" else (222, 218, 220, 255)
+        for s in (-1, 1): stroke(b, bez([(512 + s * 92, 610), (512 + s * 146, 634), (512 + s * 206, 612)]), 6, 3, (120, 72, 58, 170)); stroke(b, bez([(512 + s * 104, 646), (512 + s * 140, 690), (512 + s * 122, 736)]), 6, 3, (120, 72, 58, 170)); b.polygon([(p[0] * SS, p[1] * SS) for p in bez([(512, 652), (512 + s * 50, 630), (512 + s * 88, 664), (512 + s * 104, 690)]) + bez([(512 + s * 104, 690), (512 + s * 60, 682), (512, 676)])], fill=hc)
+        b.polygon([(p[0] * SS, p[1] * SS) for p in bez([(466, 730), (490, 722), (534, 722), (558, 730)]) + bez([(558, 730), (556, 790), (512, 812), (468, 790), (466, 730)])], fill=hc)
     if who == "old":
         b = ImageDraw.Draw(im)
         for s in (-1, 1): stroke(b, bez([(512 + s * 96, 602), (512 + s * 150, 628), (512 + s * 214, 604)]), 7, 4, (120, 72, 58, 200)); stroke(b, bez([(512 + s * 92, 640), (512 + s * 128, 682), (512 + s * 112, 730)]), 7, 4, (120, 72, 58, 200))
